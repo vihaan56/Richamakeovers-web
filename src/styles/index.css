@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-ivory: #FAF7F2;
+  --color-champagne: #F3ECE1;
+  --color-sand: #E6DACB;
+  --color-nude: #C8B49E;
+  --color-gold: #B08D57;
+  --color-gold-dark: #8A6938;
+  --color-ink: #161412;
+  --color-ink-muted: #4E4842;
+  --color-ink-subtle: #787068;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-dark);
+    outline-offset: 3px;
+  }
+}
+
+/* Visually hidden utility keeping content accessible to screen readers */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native modal <dialog> scroll containment & backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(16, 13, 10, 0.86);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.nav-drawer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+dialog.nav-drawer::backdrop {
+  background-color: rgba(16, 13, 10, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+/* Accessible form validation after user interaction */
+.editorial-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+:is(.editorial-input:user-invalid, .editorial-input.user-invalid-fallback) {
+  border-color: #B42318;
+  background-color: #FEF3F2;
+}
+
+:is(.editorial-input:user-invalid, .editorial-input.user-invalid-fallback) + .field-error {
+  display: flex;
+}
+
+.editorial-input:user-valid {
+  border-color: #8A6938;
+}
+
+.field-error {
+  display: none;
+}
+
+/* Subtle editorial hover zoom on portfolio frames */
+.editorial-photo-wrap img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .editorial-photo-wrap:hover img {
+    transform: scale(1.035);
+  }
+}

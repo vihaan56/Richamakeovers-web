@@ -1,0 +1,179 @@
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowRight, Check, MessageCircle, Sparkles } from 'lucide-react';
+import { fadeUp, VIEWPORT_ONCE } from '../animations/variants';
+import SectionHeading from '../components/SectionHeading';
+import {
+  BUSINESS,
+  CONSULTATION_SERVICES,
+  PRICING_PACKAGES,
+} from '../data/siteData';
+
+export default function PricesPage() {
+  return (
+    <>
+      <section className="border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-10">
+          <motion.div variants={fadeUp} initial={false} animate="visible">
+            <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#8A6938]">
+              Priced Beauty Solutions
+            </span>
+            <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#161412] sm:text-5xl lg:text-6xl">
+              PRICING
+            </h1>
+            <p className="mt-5 text-sm leading-relaxed text-[#4E4842] sm:text-base">
+              Published starting studio rates for bridal, engagement, and party makeup in Agra.
+              For customized HD, airbrush, or out-of-studio venue requirements, connect with our
+              team for an accurate personalized quote.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="bg-[#FAF7F2] py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <div className="grid gap-8 lg:grid-cols-3">
+            {PRICING_PACKAGES.map((pkg, idx) => (
+              <motion.article
+                key={pkg.id}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT_ONCE}
+                custom={idx * 0.08}
+                className={`flex flex-col justify-between border p-8 sm:p-10 ${
+                  pkg.featured
+                    ? 'border-[#B08D57] bg-[#161412] text-[#FAF7F2]'
+                    : 'border-[#E6DACB] bg-[#FAF7F2] text-[#161412]'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`text-[11px] font-medium uppercase tracking-[0.22em] ${
+                        pkg.featured ? 'text-[#D9B982]' : 'text-[#8A6938]'
+                      }`}
+                    >
+                      {pkg.category}
+                    </span>
+                    {pkg.featured && (
+                      <span className="inline-flex items-center gap-1 border border-[#B08D57]/50 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.18em] text-[#D9B982]">
+                        <Sparkles className="h-3 w-3" aria-hidden="true" />
+                        Signature
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 className="mt-4 font-serif text-3xl font-medium">{pkg.name}</h2>
+
+                  <div className="mt-6 border-y border-current/15 py-5">
+                    <p className="font-serif text-4xl font-medium sm:text-5xl">{pkg.price}</p>
+                    <p
+                      className={`mt-1 text-xs uppercase tracking-[0.18em] ${
+                        pkg.featured ? 'text-[#D9B982]' : 'text-[#8A6938]'
+                      }`}
+                    >
+                      {pkg.priceNote}
+                    </p>
+                  </div>
+
+                  <p
+                    className={`mt-6 text-sm leading-relaxed ${
+                      pkg.featured ? 'text-[#E6DACB]' : 'text-[#4E4842]'
+                    }`}
+                  >
+                    {pkg.summary}
+                  </p>
+
+                  <ul className="mt-6 space-y-3 text-sm">
+                    {pkg.verifiedFacts.map((fact) => (
+                      <li key={fact} className="flex items-start gap-2.5">
+                        <Check
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${
+                            pkg.featured ? 'text-[#D9B982]' : 'text-[#8A6938]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span className={pkg.featured ? 'text-[#F3ECE1]' : 'text-[#4E4842]'}>
+                          {fact}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-9">
+                  <Link
+                    to={`/contact/?service=${encodeURIComponent(
+                      pkg.id === 'bridal-studio'
+                        ? 'Bridal Makeup'
+                        : pkg.id === 'engagement-studio'
+                          ? 'Engagement Makeup'
+                          : 'Party Makeup'
+                    )}`}
+                    className={`inline-flex min-h-12 w-full items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors ${
+                      pkg.featured
+                        ? 'bg-[#B08D57] text-[#161412] hover:bg-[#D9B982]'
+                        : 'border border-[#161412] bg-[#161412] text-[#FAF7F2] hover:bg-[#8A6938]'
+                    }`}
+                  >
+                    Book This Package
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+
+          {/* Consultation-quoted services (without inventing fake prices) */}
+          <div className="mt-16 border border-[#E6DACB] bg-[#F3ECE1]/60 p-8 sm:p-10">
+            <SectionHeading
+              align="left"
+              eyebrow="Additional Services"
+              title="HD, Airbrush & Hair Styling"
+              subtitle="Final pricing varies based on event schedule, studio vs. venue travel, and finish selection. Reach out directly for a transparent custom quote."
+            />
+
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {CONSULTATION_SERVICES.map((item) => (
+                <div key={item.name} className="border border-[#E6DACB] bg-[#FAF7F2] p-6">
+                  <h3 className="font-serif text-2xl font-medium text-[#161412]">{item.name}</h3>
+                  <p className="mt-2 text-xs font-medium uppercase tracking-[0.16em] text-[#8A6938]">
+                    Custom Quote on Consultation
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#4E4842]">{item.note}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#E6DACB] pt-8 sm:flex-row sm:items-center">
+              <div>
+                <p className="font-serif text-2xl text-[#161412]">{BUSINESS.promoBanner}</p>
+                <p className="mt-1 text-sm text-[#4E4842]">
+                  Studio address: {BUSINESS.address} · Hours: {BUSINESS.hours}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={BUSINESS.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 border border-[#161412] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#161412] hover:bg-[#161412] hover:text-[#FAF7F2]"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  Ask on WhatsApp
+                </a>
+                <Link
+                  to="/contact/"
+                  className="inline-flex min-h-11 items-center gap-2 bg-[#161412] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] hover:bg-[#8A6938]"
+                >
+                  Request Custom Quote
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

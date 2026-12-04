@@ -1,0 +1,667 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  Instagram,
+  Mail,
+  MapPin,
+  Phone,
+  Sparkles,
+  Star,
+} from 'lucide-react';
+import {
+  fadeIn,
+  fadeUp,
+  imageReveal,
+  staggerContainer,
+  VIEWPORT_ONCE,
+} from '../animations/variants';
+import SectionHeading from '../components/SectionHeading';
+import LightboxDialog from '../components/LightboxDialog';
+import {
+  BUSINESS,
+  PRICING_PACKAGES,
+  SERVICES,
+  TESTIMONIALS,
+  WHY_CHOOSE,
+} from '../data/siteData';
+import { ABOUT_IMAGES, HERO_IMAGE, PORTFOLIO_ITEMS } from '../data/portfolioData';
+
+const HOME_CATEGORIES = ['All', 'Bridal', 'Engagement & Reception', 'Party & Glam'];
+
+export default function HomePage() {
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [reviewProof, setReviewProof] = useState(null);
+
+  const featuredPortfolio =
+    activeCategory === 'All'
+      ? PORTFOLIO_ITEMS.slice(0, 8)
+      : PORTFOLIO_ITEMS.filter((item) => item.category === activeCategory).slice(0, 8);
+
+  const lightboxItems = reviewProof
+    ? [
+        {
+          title: `${reviewProof.name} — Verified Review`,
+          category: reviewProof.date,
+          src: reviewProof.screenshot,
+          fullSrc: reviewProof.screenshot,
+          alt: `Verified 5-star review screenshot from ${reviewProof.name} for Richa Makeovers`,
+          width: 900,
+          height: 900,
+        },
+      ]
+    : featuredPortfolio;
+
+  const activeLightboxIdx = reviewProof ? 0 : lightboxIndex;
+
+  return (
+    <>
+      {/* A. HERO SECTION */}
+      <section className="relative isolate overflow-hidden bg-[#161412] text-[#FAF7F2]">
+        <div className="mx-auto grid min-h-[88svh] max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-16">
+          <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-6">
+            <motion.span
+              variants={fadeIn}
+              initial={false}
+              animate="visible"
+              custom={0.05}
+              className="inline-flex items-center gap-2 border border-[#B08D57]/40 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.26em] text-[#D9B982]"
+            >
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              Agra&apos;s Bespoke Bridal Atelier
+            </motion.span>
+
+            <motion.h1
+              variants={fadeUp}
+              initial={false}
+              animate="visible"
+              custom={0.12}
+              className="mt-6 font-serif text-4xl leading-[1.06] font-medium tracking-tight text-[#FAF7F2] sm:text-6xl lg:text-[4.1rem]"
+            >
+              Richamakeovers
+              <span className="mt-2 block text-2xl font-normal italic text-[#D9B982] sm:text-3xl lg:text-4xl">
+                Bridal &amp; Editorial Makeup Artist in Agra
+              </span>
+            </motion.h1>
+
+            <motion.p
+              variants={fadeUp}
+              initial={false}
+              animate="visible"
+              custom={0.22}
+              className="mt-6 max-w-xl text-sm leading-relaxed text-[#E6DACB] sm:text-base"
+            >
+              Top-rated bridal makeup artist in Agra providing professional bridal, engagement,
+              and party makeup services. Expert in HD and long-lasting makeup for all skin
+              types — transforming every face into a timeless masterpiece with precision and
+              passion.
+            </motion.p>
+
+            <motion.div
+              variants={fadeUp}
+              initial={false}
+              animate="visible"
+              custom={0.32}
+              className="mt-9 flex flex-wrap items-center gap-4"
+            >
+              <Link
+                to="/contact/"
+                className="inline-flex min-h-12 items-center gap-2.5 bg-[#B08D57] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#161412] transition-colors duration-300 hover:bg-[#D9B982]"
+              >
+                <Calendar className="h-4 w-4" aria-hidden="true" />
+                Book Your Appointment
+              </Link>
+              <Link
+                to="/portfolio/"
+                className="inline-flex min-h-12 items-center gap-2.5 border border-[#FAF7F2]/35 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#FAF7F2] transition-colors duration-300 hover:border-[#D9B982] hover:text-[#D9B982]"
+              >
+                Explore Portfolio
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </motion.div>
+
+            <motion.div
+              variants={fadeIn}
+              initial="hidden"
+              animate="visible"
+              custom={0.42}
+              className="mt-10 grid w-full max-w-lg grid-cols-3 gap-4 border-t border-[#FAF7F2]/15 pt-6 text-xs"
+            >
+              <div>
+                <p className="font-serif text-xl text-[#D9B982] sm:text-2xl">₹18,000/-</p>
+                <p className="mt-0.5 text-[#C8B49E]">Studio Bridal</p>
+              </div>
+              <div>
+                <p className="font-serif text-xl text-[#D9B982] sm:text-2xl">HD &amp; Airbrush</p>
+                <p className="mt-0.5 text-[#C8B49E]">All Skin Types</p>
+              </div>
+              <div>
+                <p className="font-serif text-xl text-[#D9B982] sm:text-2xl">10 AM – 10 PM</p>
+                <p className="mt-0.5 text-[#C8B49E]">Open All Days</p>
+              </div>
+            </motion.div>
+          </div>
+
+          <motion.div
+            variants={imageReveal}
+            initial={false}
+            animate="visible"
+            custom={0.1}
+            className="order-1 lg:order-2 lg:col-span-6"
+          >
+            <div className="relative mx-auto aspect-[3/4] max-w-md overflow-hidden border border-[#B08D57]/30 bg-[#231F1B] lg:max-w-lg">
+              <img
+                src={HERO_IMAGE.src}
+                alt={HERO_IMAGE.alt}
+                width={HERO_IMAGE.width}
+                height={HERO_IMAGE.height}
+                fetchPriority="high"
+                loading="eager"
+                decoding="sync"
+                className="h-full w-full object-cover object-top"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161412]/50 via-transparent to-transparent"
+              />
+              <div className="absolute right-4 bottom-4 left-4 border border-[#FAF7F2]/20 bg-[#161412]/75 px-4 py-3 backdrop-blur-sm">
+                <p className="text-[10px] uppercase tracking-[0.24em] text-[#D9B982]">
+                  {BUSINESS.promoBanner}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* B. ABOUT RICHA */}
+      <section className="bg-[#FAF7F2] py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
+          <motion.div
+            variants={imageReveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_ONCE}
+            className="lg:col-span-5"
+          >
+            <div className="relative aspect-[3/4] overflow-hidden border border-[#E6DACB] bg-[#F3ECE1] p-3">
+              <img
+                src={ABOUT_IMAGES.primary.src}
+                alt={ABOUT_IMAGES.primary.alt}
+                width={ABOUT_IMAGES.primary.width}
+                height={ABOUT_IMAGES.primary.height}
+                loading="lazy"
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+          </motion.div>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_ONCE}
+            className="lg:col-span-7"
+          >
+            <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#8A6938]">
+              Welcome To My Beauty Studio
+            </span>
+            <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-medium text-[#161412] sm:text-4xl lg:text-5xl">
+              Personalized Artistry by Richa Chhabra
+            </h2>
+            <div aria-hidden="true" className="mt-5 h-px w-14 bg-[#B08D57]" />
+
+            <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#4E4842] sm:text-base">
+              <p>
+                Richa Makeovers is a professional bridal makeup studio in Agra, known for
+                creating flawless, long-lasting, and natural-looking bridal transformations.
+                Specializing in HD makeup, airbrush makeup, engagement makeup, and party makeup
+                services in Agra, every look is crafted with years of hands-on beauty industry
+                expertise.
+              </p>
+              <p>
+                Understanding each bride&apos;s unique skin type, facial structure, and personal
+                style is at the heart of our studio. Using high-end, skin-friendly products, we
+                customize every detail—from soft, timeless elegance to bold glamorous
+                makeovers—so you feel confident, radiant, and comfortable on your special day.
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <Link
+                to="/about/"
+                className="inline-flex min-h-11 items-center gap-2 border border-[#161412] px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#161412] transition-colors duration-300 hover:bg-[#161412] hover:text-[#FAF7F2]"
+              >
+                Know More About Richa
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/contact/"
+                className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A6938] underline decoration-[#B08D57] underline-offset-8 transition-colors hover:text-[#161412]"
+              >
+                Schedule a Studio Consultation
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* C. MAKEUP SERVICES */}
+      <section className="border-y border-[#E6DACB] bg-[#F3ECE1]/60 py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <SectionHeading
+            eyebrow="Curated Services"
+            title="Professional Makeup Services in Agra"
+            subtitle="Thoughtfully designed bridal, pre-wedding, and occasion services tailored to Indian skin tones, lighting, and multi-hour celebrations."
+          />
+
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_ONCE}
+            className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {SERVICES.map((service) => (
+              <motion.article
+                key={service.id}
+                variants={fadeUp}
+                className="flex flex-col justify-between border border-[#E6DACB] bg-[#FAF7F2] p-8 transition-colors duration-300 hover:border-[#B08D57]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4">
+                    <img
+                      src={service.icon}
+                      alt=""
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                      className="h-11 w-11 object-contain opacity-85"
+                    />
+                    <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8A6938]">
+                      {service.startingPrice}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-serif text-2xl font-medium text-[#161412]">
+                    {service.title}
+                  </h3>
+                  <p className="mt-1 text-xs uppercase tracking-[0.16em] text-[#787068]">
+                    {service.subtitle}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-[#4E4842]">
+                    {service.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 border-t border-[#E6DACB]/70 pt-4">
+                  <Link
+                    to="/contact/"
+                    className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#161412] transition-colors hover:text-[#8A6938]"
+                  >
+                    Inquire Now
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </motion.article>
+            ))}
+          </motion.div>
+
+          {/* Priced Beauty Solutions Highlight Strip */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_ONCE}
+            className="mt-14 border border-[#E6DACB] bg-[#161412] p-8 text-[#FAF7F2] lg:p-10"
+          >
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div>
+                <span className="text-[11px] uppercase tracking-[0.24em] text-[#D9B982]">
+                  Priced Beauty Solutions
+                </span>
+                <h3 className="mt-2 font-serif text-2xl font-medium sm:text-3xl">
+                  Transparent Studio Starting Rates
+                </h3>
+              </div>
+              <Link
+                to="/prices/"
+                className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#D9B982] hover:underline"
+              >
+                View Full Pricing Details
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-8 grid gap-6 border-t border-[#FAF7F2]/15 pt-8 md:grid-cols-3">
+              {PRICING_PACKAGES.map((pkg) => (
+                <div key={pkg.id} className="space-y-1.5">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#C8B49E]">{pkg.name}</p>
+                  <p className="font-serif text-3xl text-[#FAF7F2]">{pkg.price}</p>
+                  <p className="text-xs text-[#D9B982]">{pkg.priceNote}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* D. BRIDAL PORTFOLIO */}
+      <section className="bg-[#FAF7F2] py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <div className="flex flex-col items-center justify-between gap-8 lg:flex-row lg:items-end">
+            <SectionHeading
+              align="left"
+              eyebrow="Editorial Lookbook"
+              title="Bridal & Occasion Portfolio"
+              subtitle="Real brides and clients styled at Richa Makeovers in Agra."
+            />
+
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter portfolio preview">
+              {HOME_CATEGORIES.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActiveCategory(category)}
+                  aria-pressed={activeCategory === category}
+                  className={`min-h-10 px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
+                    activeCategory === category
+                      ? 'bg-[#161412] text-[#FAF7F2]'
+                      : 'border border-[#E6DACB] bg-transparent text-[#4E4842] hover:border-[#161412] hover:text-[#161412]'
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            {featuredPortfolio.map((item, idx) => (
+              <motion.button
+                key={item.id}
+                type="button"
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT_ONCE}
+                custom={(idx % 4) * 0.06}
+                onClick={() => {
+                  setReviewProof(null);
+                  setLightboxIndex(idx);
+                }}
+                aria-label={`View ${item.title} — ${item.category}`}
+                className="editorial-photo-wrap group relative aspect-[3/4] overflow-hidden border border-[#E6DACB] bg-[#F3ECE1] text-left"
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#161412]/85 via-[#161412]/35 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#D9B982]">
+                    {item.category}
+                  </p>
+                  <p className="mt-0.5 font-serif text-lg text-[#FAF7F2]">{item.title}</p>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+
+          <div className="mt-12 text-center">
+            <Link
+              to="/portfolio/"
+              className="inline-flex min-h-12 items-center gap-2.5 border border-[#161412] bg-[#161412] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#FAF7F2] transition-colors duration-300 hover:border-[#8A6938] hover:bg-[#8A6938]"
+            >
+              Explore Full Bridal Portfolio
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* E. WHY CHOOSE RICHA MAKEOVERS */}
+      <section className="border-y border-[#E6DACB] bg-[#F3ECE1] py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <SectionHeading
+            eyebrow="The Studio Standard"
+            title="Why Brides Choose Richa Makeovers"
+            subtitle="An unhurried, detail-oriented experience built around skin comfort, authentic listening, and enduring finish."
+          />
+
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {WHY_CHOOSE.map((reason, index) => (
+              <motion.div
+                key={reason.title}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT_ONCE}
+                custom={index * 0.08}
+                className="border border-[#E6DACB] bg-[#FAF7F2] p-7"
+              >
+                <span className="font-serif text-3xl text-[#B08D57]">0{index + 1}</span>
+                <h3 className="mt-4 font-serif text-2xl font-medium text-[#161412]">
+                  {reason.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#4E4842]">{reason.detail}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-12 flex flex-col items-center justify-between gap-6 border border-[#B08D57]/40 bg-[#FAF7F2] px-8 py-8 sm:flex-row">
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#8A6938]">
+                Limited Seasonal Offer
+              </p>
+              <p className="mt-1 font-serif text-2xl font-medium text-[#161412] sm:text-3xl">
+                {BUSINESS.promoBanner}
+              </p>
+            </div>
+            <Link
+              to="/contact/"
+              className="inline-flex min-h-12 shrink-0 items-center gap-2 bg-[#161412] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#FAF7F2] transition-colors hover:bg-[#8A6938]"
+            >
+              Book An Appointment
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* F. CLIENT TESTIMONIALS */}
+      <section className="bg-[#FAF7F2] py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <SectionHeading
+            eyebrow="Verified Reviews"
+            title="Kind Words From Our Brides"
+            subtitle="Authentic 5-star reviews shared by real brides and makeup clients at Richa Makeovers in Agra."
+          />
+
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {TESTIMONIALS.map((review, index) => (
+              <motion.article
+                key={review.id}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT_ONCE}
+                custom={(index % 3) * 0.07}
+                className="flex flex-col justify-between border border-[#E6DACB] bg-[#FAF7F2] p-7"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-1 text-[#B08D57]" aria-label="5 out of 5 stars">
+                      {Array.from({ length: review.rating }).map((_, sIdx) => (
+                        <Star key={sIdx} className="h-4 w-4 fill-current" aria-hidden="true" />
+                      ))}
+                    </div>
+                    <span className="text-[11px] uppercase tracking-[0.16em] text-[#787068]">
+                      {review.date}
+                    </span>
+                  </div>
+
+                  {review.headline && (
+                    <p className="mt-4 font-serif text-xl font-medium text-[#161412]">
+                      &ldquo;{review.headline}&rdquo;
+                    </p>
+                  )}
+
+                  <blockquote className="mt-3 text-sm leading-relaxed text-[#4E4842]">
+                    &ldquo;{review.quote}&rdquo;
+                  </blockquote>
+
+                  {review.tags && (
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {review.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="inline-flex items-center gap-1 bg-[#F3ECE1] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#4E4842]"
+                        >
+                          <CheckCircle2 className="h-3 w-3 text-[#8A6938]" aria-hidden="true" />
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-6 flex items-center justify-between border-t border-[#E6DACB]/80 pt-4">
+                  <div>
+                    <p className="font-serif text-lg font-medium text-[#161412]">{review.name}</p>
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#787068]">
+                      {review.source}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setReviewProof(review)}
+                    className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8A6938] underline underline-offset-4 hover:text-[#161412]"
+                  >
+                    View Proof
+                  </button>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* G. LOCATION AND CONTACT */}
+      <section className="border-t border-[#E6DACB] bg-[#F3ECE1]/60 py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
+          <div className="flex flex-col justify-between border border-[#E6DACB] bg-[#FAF7F2] p-8 sm:p-10 lg:col-span-5">
+            <div>
+              <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#8A6938]">
+                Connect With Us
+              </span>
+              <h2 className="mt-3 font-serif text-3xl font-medium text-[#161412] sm:text-4xl">
+                Visit Our Agra Studio
+              </h2>
+              <div aria-hidden="true" className="mt-5 h-px w-14 bg-[#B08D57]" />
+
+              <dl className="mt-8 space-y-5 text-sm">
+                <div className="flex items-start gap-3.5">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
+                  <div>
+                    <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
+                      Find Us Here
+                    </dt>
+                    <dd className="mt-1 text-[#161412]">{BUSINESS.address}</dd>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
+                  <div>
+                    <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
+                      Give Us a Call
+                    </dt>
+                    <dd className="mt-1">
+                      <a href={BUSINESS.phoneHref} className="font-medium text-[#161412] hover:text-[#8A6938]">
+                        {BUSINESS.phoneDisplay}
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
+                  <div>
+                    <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
+                      Drop Us an Email
+                    </dt>
+                    <dd className="mt-1">
+                      <a href={BUSINESS.emailHref} className="text-[#161412] hover:text-[#8A6938]">
+                        {BUSINESS.email}
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
+                  <div>
+                    <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
+                      Our Hours
+                    </dt>
+                    <dd className="mt-1 text-[#161412]">{BUSINESS.hours}</dd>
+                  </div>
+                </div>
+              </dl>
+            </div>
+
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link
+                to="/contact/"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 bg-[#161412] px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] transition-colors hover:bg-[#8A6938]"
+              >
+                Book Appointment
+              </Link>
+              <a
+                href={BUSINESS.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#161412] px-5 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#161412] transition-colors hover:bg-[#161412] hover:text-[#FAF7F2]"
+              >
+                <Instagram className="h-4 w-4" aria-hidden="true" />
+                Instagram
+              </a>
+            </div>
+          </div>
+
+          <div className="min-h-[340px] overflow-hidden border border-[#E6DACB] bg-[#FAF7F2] lg:col-span-7">
+            <iframe
+              src={BUSINESS.mapEmbedHome}
+              title="Richamakeovers Makeup Studio in Agra on Google Maps"
+              width="800"
+              height="520"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-full min-h-[340px] w-full border-0"
+            />
+          </div>
+        </div>
+      </section>
+
+      <LightboxDialog
+        items={lightboxItems}
+        currentIndex={activeLightboxIdx}
+        onClose={() => {
+          setLightboxIndex(null);
+          setReviewProof(null);
+        }}
+        onNavigate={(nextIdx) => {
+          if (!reviewProof) setLightboxIndex(nextIdx);
+        }}
+      />
+    </>
+  );
+}
