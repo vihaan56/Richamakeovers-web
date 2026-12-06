@@ -187,7 +187,7 @@ export default function ContactPage() {
               Reservations &amp; Inquiries
             </span>
             <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#161412] sm:text-5xl lg:text-6xl">
-              CONTACT
+              Book Your Appointment — Richamakeovers
             </h1>
             <p className="mt-5 text-sm leading-relaxed text-[#4E4842] sm:text-base">
               Book your bridal, engagement, or party makeup appointment at Richa Makeovers in
