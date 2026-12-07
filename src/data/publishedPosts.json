@@ -1,5 +1,492 @@
 {
-  "generatedAt": "2026-12-06T09:52:45.278Z",
-  "categories": [],
-  "posts": []
+  "generatedAt": "2026-12-07T20:13:59.899Z",
+  "categories": [
+    {
+      "_id": "cat-bridal-makeup",
+      "title": "Bridal Makeup",
+      "slug": "bridal-makeup",
+      "description": "Everything about bridal beauty for your big day in Agra",
+      "order": 1,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "_id": "cat-skincare",
+      "title": "Skincare",
+      "slug": "skincare",
+      "description": "Pre-bridal skincare preparation and glow routines",
+      "order": 2,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "_id": "cat-wedding-preparation",
+      "title": "Wedding Preparation",
+      "slug": "wedding-preparation",
+      "description": "Planning your wedding timeline and beauty prep",
+      "order": 3,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "_id": "cat-makeup-tips",
+      "title": "Makeup Tips",
+      "slug": "makeup-tips",
+      "description": "Expert beauty tips from Richa Chhabra",
+      "order": 4,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "_id": "cat-wedding-trends",
+      "title": "Wedding Trends",
+      "slug": "wedding-trends",
+      "description": "Latest bridal and wedding trends for 2026",
+      "order": 5,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "_id": "cat-makeup-education",
+      "title": "Makeup Education",
+      "slug": "makeup-education",
+      "description": "Learn bridal makeup techniques and basics",
+      "order": 6,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  ],
+  "posts": [
+    {
+      "_id": "post-hd-vs-airbrush",
+      "title": "HD vs. Airbrush Makeup: Which Bridal Finish Is Right for You?",
+      "slug": "hd-vs-airbrush-makeup",
+      "excerpt": "Confused between HD and airbrush bridal makeup? We break down the difference, longevity, and which finish works best for Indian wedding lighting and photography in Agra.",
+      "mainImage": {
+        "alt": "Bridal close-up with luminous HD bridal makeup and kundan jewelry by Richa Makeovers Agra",
+        "asset": {
+          "_id": "img-post-hd-vs-airbrush",
+          "url": "/wp-content/uploads/2025/12/DSC00361-copy-683x1024.jpg",
+          "metadata": {
+            "dimensions": {
+              "width": 683,
+              "height": 1024
+            }
+          }
+        },
+        "fallbackPath": "/wp-content/uploads/2025/12/DSC00361-copy-683x1024.jpg"
+      },
+      "category": {
+        "_id": "cat-bridal-makeup",
+        "title": "Bridal Makeup",
+        "slug": "bridal-makeup",
+        "description": "Everything about bridal beauty for your big day in Agra"
+      },
+      "author": {
+        "_id": "author-richa",
+        "name": "Richa Chhabra",
+        "role": "Bridal Makeup Artist · Agra",
+        "bio": "Founder of Richa Makeovers in Agra, specializing in personalized bridal, HD, airbrush, and party makeup.",
+        "instagram": "https://www.instagram.com/richa_makeovers_/",
+        "image": {
+          "alt": "Richa Chhabra",
+          "asset": {
+            "url": "/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-03-at-16.04.20.webp"
+          }
+        }
+      },
+      "body": [
+        {
+          "_type": "block",
+          "_key": "b-1",
+          "style": "h2",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "s-1",
+              "text": "Understanding HD Bridal Makeup"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "b-2",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "s-2",
+              "text": "HD (High-Definition) makeup is formulated to look seamless under both natural daylight and studio flash photography. It uses light-diffusing pigments that blur pores and fine lines without appearing cakey, making it ideal for Indian brides whose ceremonies span from morning rituals to evening receptions."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "b-3",
+          "style": "h2",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "s-3",
+              "text": "What Is Airbrush Makeup?"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "b-4",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "s-4",
+              "text": "Airbrush makeup is sprayed onto the skin using an airbrush machine, creating a weightless, breathable layer of coverage. It is smudge-resistant and long-wear, which is why it is often chosen for humid wedding days and multi-hour celebrations."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "b-5",
+          "style": "h2",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "s-5",
+              "text": "Key Differences at a Glance"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "b-6",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "s-6",
+              "text": "HD makeup gives a soft, skin-true finish that blends naturally with your complexion. Airbrush offers buildable, matte-velvet coverage that holds up under heat and humidity. For traditional Indian bridal lighting—often warm and directional—HD tends to photograph more luminous, while airbrush excels in outdoor or destination settings."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "b-7",
+          "style": "h2",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "s-7",
+              "text": "How to Choose for Your Wedding"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "b-8",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "s-8",
+              "text": "Book a studio consultation in Agra to test both finishes on your skin. We will match the right option to your skin type, outfit, venue, and photography style."
+            }
+          ]
+        }
+      ],
+      "isPublished": true,
+      "isFeatured": true,
+      "isPopular": true,
+      "relatedArticles": [],
+      "publishedAt": "2026-11-20T04:30:00.000Z",
+      "createdAt": "2026-11-20T10:00:00.000Z",
+      "updatedAt": "2026-12-07T19:53:01.192Z",
+      "seo": {
+        "seoTitle": "HD vs Airbrush Bridal Makeup - Richa Makeovers Agra",
+        "seoDescription": "Compare HD and airbrush bridal makeup finishes for your Indian wedding in Agra. Expert guidance from Richa Chhabra.",
+        "canonicalUrl": "https://richamakeovers.com/blog/hd-vs-airbrush-makeup/"
+      }
+    },
+    {
+      "_id": "post-pre-bridal-skincare",
+      "title": "Pre-Bridal Skincare: Your 6-Week Glow Plan",
+      "slug": "pre-bridal-skincare-glow-plan",
+      "excerpt": "Start your bridal skincare journey six weeks before the wedding. A step-by-step plan for clear, radiant skin on your big day at Richa Makeovers Agra.",
+      "mainImage": {
+        "alt": "Bride with glowing natural skin preparing for bridal makeup at Richa Makeovers",
+        "asset": {
+          "_id": "img-post-pre-bridal-skincare",
+          "url": "/wp-content/uploads/2025/12/IMG_4113.jpg",
+          "metadata": {
+            "dimensions": {
+              "width": 1179,
+              "height": 1429
+            }
+          }
+        },
+        "fallbackPath": "/wp-content/uploads/2025/12/IMG_4113.jpg"
+      },
+      "category": {
+        "_id": "cat-skincare",
+        "title": "Skincare",
+        "slug": "skincare",
+        "description": "Pre-bridal skincare preparation and glow routines"
+      },
+      "author": {
+        "_id": "author-richa",
+        "name": "Richa Chhabra",
+        "role": "Bridal Makeup Artist · Agra",
+        "bio": "Founder of Richa Makeovers in Agra, specializing in personalized bridal, HD, airbrush, and party makeup.",
+        "instagram": "https://www.instagram.com/richa_makeovers_/",
+        "image": {
+          "alt": "Richa Chhabra",
+          "asset": {
+            "url": "/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-03-at-16.04.20.webp"
+          }
+        }
+      },
+      "body": [
+        {
+          "_type": "block",
+          "_key": "block-9",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "c5",
+              "text": "Week 1: Skin Assessment & Cleansing"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-10",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "t5",
+              "text": "Begin by identifying your skin type—oily, dry, combination, or sensitive. Switch to a gentle cleanser suited to your skin and cleanse twice daily. Avoid harsh scrubs that can compromise your skin barrier before the wedding."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-11",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "c6",
+              "text": "Weeks 2-3: Hydration & Barrier Repair"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-12",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "t6",
+              "text": "Introduce a hydrating serum and moisturizer. Look for ingredients like hyaluronic acid and ceramides. Well-hydrated skin holds makeup better and prevents patchiness under HD foundation."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-13",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "c7",
+              "text": "Weeks 4-5: Targeted Treatments"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-14",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "t7",
+              "text": "Address specific concerns such as pigmentation or dullness with targeted serums. Avoid introducing strong actives like retinoids or chemical peels less than four weeks before the wedding."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-15",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "c8",
+              "text": "Week 6: Maintenance & Trial"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-16",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "t8",
+              "text": "Maintain your routine without trying new products. Schedule your bridal makeup trial at our Agra studio to finalize your look and confirm your skin reacts well to the products we will use."
+            }
+          ]
+        }
+      ],
+      "isPublished": true,
+      "isFeatured": false,
+      "isPopular": true,
+      "relatedArticles": [],
+      "publishedAt": "2026-11-10T10:00:00.000Z",
+      "createdAt": "2026-11-10T10:00:00.000Z",
+      "updatedAt": "2026-11-25T00:00:00.000Z",
+      "seo": {
+        "seoTitle": "Pre-Bridal Skincare 6-Week Glow Plan - Richa Makeovers Agra",
+        "seoDescription": "A 6-week pre-bridal skincare plan for radiant wedding-day skin. From Richa Makeovers, Agra's trusted bridal makeup artist.",
+        "canonicalUrl": "https://richamakeovers.com/blog/pre-bridal-skincare-glow-plan/"
+      }
+    },
+    {
+      "_id": "post-wedding-trends-2026",
+      "title": "Indian Wedding Makeup Trends 2026: What Brides Are Choosing",
+      "slug": "indian-wedding-makeup-trends-2026",
+      "excerpt": "From dewy bridal bases to statement eyes and soft-glam receptions, explore the bridal makeup trends shaping Indian weddings in 2026, curated by Richa Chhabra in Agra.",
+      "mainImage": {
+        "alt": "Modern bridal makeup with dewy base and soft glam eyes by Richa Makeovers",
+        "asset": {
+          "_id": "img-post-wedding-trends-2026",
+          "url": "/wp-content/uploads/2025/12/DSC00372-copy-683x1024.jpg",
+          "metadata": {
+            "dimensions": {
+              "width": 683,
+              "height": 1024
+            }
+          }
+        },
+        "fallbackPath": "/wp-content/uploads/2025/12/DSC00372-copy-683x1024.jpg"
+      },
+      "category": {
+        "_id": "cat-wedding-trends",
+        "title": "Wedding Trends",
+        "slug": "wedding-trends",
+        "description": "Latest bridal and wedding trends for 2026"
+      },
+      "author": {
+        "_id": "author-richa",
+        "name": "Richa Chhabra",
+        "role": "Bridal Makeup Artist · Agra",
+        "bio": "Founder of Richa Makeovers in Agra, specializing in personalized bridal, HD, airbrush, and party makeup.",
+        "instagram": "https://www.instagram.com/richa_makeovers_/",
+        "image": {
+          "alt": "Richa Chhabra",
+          "asset": {
+            "url": "/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-03-at-16.04.20.webp"
+          }
+        }
+      },
+      "body": [
+        {
+          "_type": "block",
+          "_key": "block-17",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "c9",
+              "text": "Dewy, Skin-True Bridal Base"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-18",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "t9",
+              "text": "Matte, heavy coverage is out. Brides in 2026 are asking for luminous, skin-true finishes that look like healthy skin enhanced rather than masked. HD makeup with a dewy finish is leading bridal requests at our Agra studio."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-19",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "c10",
+              "text": "Soft Smokey Eyes with a Modern Twist"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-20",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "t10",
+              "text": "Terracotta, bronze, and rose-gold shades are replacing classic black smokey eyes. These warmer tones complement Indian skin tones and lehenga palettes beautifully, especially under warm wedding lighting."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-21",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "c11",
+              "text": "Glossy, Nude-Brown Lips"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-22",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "t11",
+              "text": "Glossy nude-brown and berry-nude lips are trending over traditional matte reds. They photograph softly and pair effortlessly with kundan jewelry and embroidered dupattas."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-23",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "c12",
+              "text": "Floral Hair & Fresh Gajra"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "block-24",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "t12",
+              "text": "Fresh flower hair adornments—gajra, rose buns, and jasmine accents—are making a strong comeback for mehendi, sangeet, and wedding morning looks."
+            }
+          ]
+        }
+      ],
+      "isPublished": true,
+      "isFeatured": false,
+      "isPopular": false,
+      "relatedArticles": [],
+      "publishedAt": "2026-10-25T10:00:00.000Z",
+      "createdAt": "2026-10-25T10:00:00.000Z",
+      "updatedAt": "2026-11-01T00:00:00.000Z",
+      "seo": {
+        "seoTitle": "Indian Wedding Makeup Trends 2026 - Richa Makeovers Agra",
+        "seoDescription": "2026 bridal makeup trends for Indian weddings. Dewy bases, soft smokey eyes, glossy lips and floral hair by Richa Chhabra, Agra.",
+        "canonicalUrl": "https://richamakeovers.com/blog/indian-wedding-makeup-trends-2026/"
+      }
+    }
+  ]
 }

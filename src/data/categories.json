@@ -1,0 +1,46 @@
+{
+  "categories": [
+    {
+      "_id": "cat-bridal-makeup",
+      "title": "Bridal Makeup",
+      "slug": "bridal-makeup",
+      "description": "Everything about bridal beauty for your big day in Agra",
+      "createdAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "_id": "cat-skincare",
+      "title": "Skincare",
+      "slug": "skincare",
+      "description": "Pre-bridal skincare preparation and glow routines",
+      "createdAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "_id": "cat-wedding-preparation",
+      "title": "Wedding Preparation",
+      "slug": "wedding-preparation",
+      "description": "Planning your wedding timeline and beauty prep",
+      "createdAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "_id": "cat-makeup-tips",
+      "title": "Makeup Tips",
+      "slug": "makeup-tips",
+      "description": "Expert beauty tips from Richa Chhabra",
+      "createdAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "_id": "cat-wedding-trends",
+      "title": "Wedding Trends",
+      "slug": "wedding-trends",
+      "description": "Latest bridal and wedding trends for 2026",
+      "createdAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "_id": "cat-makeup-education",
+      "title": "Makeup Education",
+      "slug": "makeup-education",
+      "description": "Learn bridal makeup techniques and basics",
+      "createdAt": "2026-12-01T00:00:00.000Z"
+    }
+  ]
+}

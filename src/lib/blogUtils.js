@@ -61,13 +61,127 @@ export function formatEditorialDate(isoDate) {
 }
 
 export function resolveArticleImage(imageObj, width = 1200) {
-  const cdnUrl = imageObj?.asset?.url;
-  if (cdnUrl) {
-    const separator = cdnUrl.includes('?') ? '&' : '?';
-    return `${cdnUrl}${separator}auto=format&fit=max&w=${width}`;
+  const assetUrl = imageObj?.asset?.url;
+  if (assetUrl) {
+    if (assetUrl.includes('cdn.sanity.io')) {
+      const separator = assetUrl.includes('?') ? '&' : '?';
+      return `${assetUrl}${separator}auto=format&fit=max&w=${width}`;
+    }
+    return assetUrl;
   }
   if (imageObj?.fallbackPath) {
     return imageObj.fallbackPath;
   }
   return '/wp-content/uploads/2025/12/DSC00361-copy-683x1024.jpg';
+}
+
+/**
+ * Convert human-readable markdown-like text into Portable Text blocks.
+ * If text already looks like a JSON array, parse it directly.
+ */
+export function textToPortableText(input) {
+  const trimmed = String(input || '').trim();
+  if (!trimmed) return [];
+
+  if (trimmed.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) return parsed;
+    } catch {
+      // Fall through to plain-text conversion
+    }
+  }
+
+  const lines = trimmed.replace(/\r\n/g, '\n').split('\n');
+  const blocks = [];
+  let paragraphLines = [];
+  let blockIdx = 1;
+
+  const flushParagraph = () => {
+    const text = paragraphLines.join(' ').trim();
+    paragraphLines = [];
+    if (!text) return;
+    blocks.push({
+      _type: 'block',
+      _key: `b-${blockIdx}`,
+      style: 'normal',
+      children: [{ _type: 'span', _key: `s-${blockIdx}`, text }],
+    });
+    blockIdx += 1;
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      flushParagraph();
+      continue;
+    }
+
+    if (line.startsWith('## ')) {
+      flushParagraph();
+      blocks.push({
+        _type: 'block',
+        _key: `b-${blockIdx}`,
+        style: 'h2',
+        children: [{ _type: 'span', _key: `s-${blockIdx}`, text: line.slice(3).trim() }],
+      });
+      blockIdx += 1;
+    } else if (line.startsWith('### ')) {
+      flushParagraph();
+      blocks.push({
+        _type: 'block',
+        _key: `b-${blockIdx}`,
+        style: 'h3',
+        children: [{ _type: 'span', _key: `s-${blockIdx}`, text: line.slice(4).trim() }],
+      });
+      blockIdx += 1;
+    } else if (line.startsWith('> ')) {
+      flushParagraph();
+      blocks.push({
+        _type: 'block',
+        _key: `b-${blockIdx}`,
+        style: 'blockquote',
+        children: [{ _type: 'span', _key: `s-${blockIdx}`, text: line.slice(2).trim() }],
+      });
+      blockIdx += 1;
+    } else if (line.startsWith('- ') || line.startsWith('* ')) {
+      flushParagraph();
+      blocks.push({
+        _type: 'block',
+        _key: `b-${blockIdx}`,
+        style: 'normal',
+        listItem: 'bullet',
+        children: [{ _type: 'span', _key: `s-${blockIdx}`, text: line.slice(2).trim() }],
+      });
+      blockIdx += 1;
+    } else {
+      paragraphLines.push(line);
+    }
+  }
+
+  flushParagraph();
+  return blocks;
+}
+
+/**
+ * Convert Portable Text blocks back into clean editable text for the dashboard editor.
+ */
+export function portableTextToPlain(blocks = []) {
+  if (!Array.isArray(blocks) || blocks.length === 0) return '';
+  return blocks
+    .map((block) => {
+      if (block?._type === 'studioNote') {
+        return `> ${block.title ? `${block.title}: ` : ''}${block.body || ''}`;
+      }
+      if (block?._type !== 'block') return '';
+      const text = (block.children || []).map((c) => c.text || '').join('').trim();
+      if (!text) return '';
+      if (block.style === 'h2') return `## ${text}`;
+      if (block.style === 'h3') return `### ${text}`;
+      if (block.style === 'blockquote') return `> ${text}`;
+      if (block.listItem === 'bullet' || block.listItem === 'number') return `- ${text}`;
+      return text;
+    })
+    .filter(Boolean)
+    .join('\n\n');
 }

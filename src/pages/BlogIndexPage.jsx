@@ -14,7 +14,8 @@ import {
 } from 'lucide-react';
 import { fadeUp, VIEWPORT_ONCE } from '../animations/variants';
 import SectionHeading from '../components/SectionHeading';
-import { BUSINESS, INITIAL_BLOG_CATEGORIES } from '../data/siteData';
+import { INITIAL_BLOG_CATEGORIES } from '../data/siteData';
+import { useStudioSettings } from '../hooks/useStudioSettings';
 import {
   calculateReadingTime,
   formatEditorialDate,
@@ -25,6 +26,7 @@ import { getStaticBlogSnapshot, loadBlogData } from '../lib/sanityClient';
 const POSTS_PER_PAGE = 6;
 
 export default function BlogIndexPage() {
+  const { business } = useStudioSettings();
   const initialSnapshot = getStaticBlogSnapshot();
   const [posts, setPosts] = useState(initialSnapshot.posts);
   const [cmsCategories, setCmsCategories] = useState(initialSnapshot.categories);
@@ -36,8 +38,8 @@ export default function BlogIndexPage() {
     let active = true;
     loadBlogData().then((data) => {
       if (!active) return;
-      if (data.posts?.length) setPosts(data.posts);
-      if (data.categories?.length) setCmsCategories(data.categories);
+      if (Array.isArray(data.posts)) setPosts(data.posts);
+      if (Array.isArray(data.categories)) setCmsCategories(data.categories);
     });
     return () => {
       active = false;
@@ -254,8 +256,7 @@ export default function BlogIndexPage() {
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[#4E4842] sm:text-base">
                 Our curated bridal beauty, skincare, and Agra wedding guides are currently in
-                editorial review inside Sanity Studio and will appear here as soon as they are
-                published.
+                editorial review in our studio and will appear here as soon as they are published.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-4">
                 <Link
@@ -458,7 +459,7 @@ export default function BlogIndexPage() {
                     Reserve Your Wedding Dates
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-[#E6DACB]">
-                    {BUSINESS.promoBanner}. Connect directly with Richa Chhabra to discuss HD,
+                    {business.promoBanner}. Connect directly with Richa Chhabra to discuss HD,
                     airbrush, or bridal packages.
                   </p>
                   <div className="mt-6 flex flex-col gap-3">
@@ -469,7 +470,7 @@ export default function BlogIndexPage() {
                       Book Consultation
                     </Link>
                     <a
-                      href={BUSINESS.whatsappUrl}
+                      href={business.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-11 items-center justify-center gap-2 border border-[#FAF7F2]/30 px-5 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] hover:border-[#D9B982] hover:text-[#D9B982]"

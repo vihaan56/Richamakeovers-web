@@ -6,3 +6,9 @@ dist-server
 .env.local
 *.log
 .DS_Store
+data/*.db-wal
+data/*.db-shm
+
+data/*.db
+data/*.sqlite
+data/*.sqlite3

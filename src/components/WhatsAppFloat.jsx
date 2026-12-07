@@ -1,10 +1,11 @@
 import { MessageCircle } from 'lucide-react';
-import { BUSINESS } from '../data/siteData';
+import { useStudioSettings } from '../hooks/useStudioSettings';
 
 export default function WhatsAppFloat() {
+  const { business } = useStudioSettings();
   return (
     <a
-      href={BUSINESS.whatsappUrl}
+      href={business.whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp with Richa Makeovers"

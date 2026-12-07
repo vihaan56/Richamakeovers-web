@@ -3,13 +3,14 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Check, MessageCircle, Sparkles } from 'lucide-react';
 import { fadeUp, VIEWPORT_ONCE } from '../animations/variants';
 import SectionHeading from '../components/SectionHeading';
+import { useStudioSettings } from '../hooks/useStudioSettings';
 import {
-  BUSINESS,
   CONSULTATION_SERVICES,
   PRICING_PACKAGES,
 } from '../data/siteData';
 
 export default function PricesPage() {
+  const { business } = useStudioSettings();
   return (
     <>
       <section className="border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
@@ -148,14 +149,14 @@ export default function PricesPage() {
 
             <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#E6DACB] pt-8 sm:flex-row sm:items-center">
               <div>
-                <p className="font-serif text-2xl text-[#161412]">{BUSINESS.promoBanner}</p>
+                <p className="font-serif text-2xl text-[#161412]">{business.promoBanner}</p>
                 <p className="mt-1 text-sm text-[#4E4842]">
-                  Studio address: {BUSINESS.address} · Hours: {BUSINESS.hours}
+                  Studio address: {business.address} · Hours: {business.hours}
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href={BUSINESS.whatsappUrl}
+                  href={business.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center gap-2 border border-[#161412] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#161412] hover:bg-[#161412] hover:text-[#FAF7F2]"

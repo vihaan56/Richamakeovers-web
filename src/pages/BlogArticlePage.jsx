@@ -12,7 +12,7 @@ import {
   Share2,
 } from 'lucide-react';
 import PortableTextRenderer from '../components/PortableTextRenderer';
-import { BUSINESS } from '../data/siteData';
+import { useStudioSettings } from '../hooks/useStudioSettings';
 import {
   calculateReadingTime,
   extractHeadings,
@@ -23,6 +23,7 @@ import { getStaticBlogSnapshot, loadBlogData } from '../lib/sanityClient';
 import { SITE_URL } from '../seo/metadata';
 
 export default function BlogArticlePage() {
+  const { business } = useStudioSettings();
   const { slug } = useParams();
   const snapshot = getStaticBlogSnapshot();
   const [posts, setPosts] = useState(snapshot.posts);
@@ -34,7 +35,7 @@ export default function BlogArticlePage() {
     let active = true;
     loadBlogData().then((data) => {
       if (!active) return;
-      if (data.posts?.length) setPosts(data.posts);
+      if (Array.isArray(data.posts)) setPosts(data.posts);
       setLoaded(true);
     });
     return () => {
@@ -104,7 +105,7 @@ export default function BlogArticlePage() {
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-[#4E4842]">
             {loaded
-              ? 'This article may still be an unpublished draft in Sanity Studio or its link may have moved.'
+              ? 'This article may still be an unpublished draft or its link may have moved.'
               : 'Fetching the latest published story from Richa Makeovers.'}
           </p>
           <div className="mt-8">
@@ -291,7 +292,7 @@ export default function BlogArticlePage() {
                 </p>
                 <div className="mt-5 flex flex-col gap-2.5">
                   <a
-                    href={`https://wa.me/${BUSINESS.whatsappNumber}?text=${encodeURIComponent(
+                    href={`https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(
                       `Hello Richa Makeovers, I just read "${article.title}" and would like to inquire about booking an appointment.`
                     )}`}
                     target="_blank"
@@ -394,7 +395,7 @@ export default function BlogArticlePage() {
                   Read Full Story
                 </Link>
                 <a
-                  href={article.author?.instagram || BUSINESS.social.instagram}
+                  href={article.author?.instagram || business.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[#2A1E17] hover:text-[#8A6938]"
@@ -410,7 +411,7 @@ export default function BlogArticlePage() {
           <div className="mt-10 flex flex-col items-start justify-between gap-5 border border-[#B08D57]/40 bg-[#2A1E17] p-7 text-[#FAF7F2] sm:flex-row sm:items-center">
             <div>
               <p className="text-[11px] uppercase tracking-[0.22em] text-[#D9B982]">
-                {BUSINESS.promoBanner}
+                {business.promoBanner}
               </p>
               <p className="mt-1 font-serif text-2xl font-medium">
                 Ready to Book Your Bridal or Event Look in Agra?

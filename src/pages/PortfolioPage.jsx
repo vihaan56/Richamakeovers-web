@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Maximize2 } from 'lucide-react';
@@ -6,19 +6,46 @@ import { fadeUp, VIEWPORT_ONCE } from '../animations/variants';
 import SectionHeading from '../components/SectionHeading';
 import LightboxDialog from '../components/LightboxDialog';
 import BeforeAfterSlider from '../components/BeforeAfterSlider';
-import { BUSINESS } from '../data/siteData';
 import { BEFORE_AFTER_PAIRS, PORTFOLIO_ITEMS } from '../data/portfolioData';
+import { loadPortfolioData } from '../lib/sanityClient';
+import { useStudioSettings } from '../hooks/useStudioSettings';
 
 const CATEGORIES = ['All', 'Bridal', 'Engagement & Reception', 'Party & Glam'];
 
 export default function PortfolioPage() {
+  const { business } = useStudioSettings();
+  const [portfolioItems, setPortfolioItems] = useState(PORTFOLIO_ITEMS);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
+  useEffect(() => {
+    let active = true;
+    loadPortfolioData().then((items) => {
+      if (active && Array.isArray(items)) {
+        const normalized = items.map((item) => ({
+          id: item._id || item.slug?.current || item.title,
+          src: item.image?.asset?.url || item.src,
+          fullSrc: item.image?.asset?.fullUrl || item.image?.asset?.url || item.fullSrc || item.src,
+          alt: item.image?.alt || item.alt || item.title,
+          category: item.category,
+          title: item.title,
+          width: item.image?.asset?.metadata?.dimensions?.width || item.width,
+          height: item.image?.asset?.metadata?.dimensions?.height || item.height,
+        }));
+        setPortfolioItems(normalized);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const items = portfolioItems;
+
   const filteredItems = useMemo(() => {
-    if (selectedCategory === 'All') return PORTFOLIO_ITEMS;
-    return PORTFOLIO_ITEMS.filter((item) => item.category === selectedCategory);
-  }, [selectedCategory]);
+    if (selectedCategory === 'All') return items;
+    return items.filter((item) => item.category === selectedCategory);
+  }, [items, selectedCategory]);
 
   return (
     <>
@@ -45,8 +72,8 @@ export default function PortfolioPage() {
             {CATEGORIES.map((category) => {
               const count =
                 category === 'All'
-                  ? PORTFOLIO_ITEMS.length
-                  : PORTFOLIO_ITEMS.filter((i) => i.category === category).length;
+                  ? items.length
+                  : items.filter((i) => i.category === category).length;
 
               return (
                 <button
@@ -142,7 +169,7 @@ export default function PortfolioPage() {
               Bridal &amp; Occasion Bookings Open
             </p>
             <h2 className="mt-2 font-serif text-3xl font-medium sm:text-4xl">
-              {BUSINESS.promoBanner}
+              {business.promoBanner}
             </h2>
           </div>
           <Link

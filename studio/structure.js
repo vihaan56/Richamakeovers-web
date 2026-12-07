@@ -1,4 +1,4 @@
-import { DocumentTextIcon, EditIcon, CheckmarkCircleIcon, TagIcon, UserIcon } from '@sanity/icons';
+import { DocumentTextIcon, EditIcon, CheckmarkCircleIcon, TagIcon, UserIcon, GalleryHorizontalIcon } from '@sanity/icons';
 
 export const studioStructure = (S) =>
   S.list()
@@ -35,4 +35,13 @@ export const studioStructure = (S) =>
         .title('Authors')
         .icon(UserIcon)
         .child(S.documentTypeList('author').title('Authors')),
+      S.divider(),
+      S.listItem()
+        .title('Portfolio Images')
+        .icon(GalleryHorizontalIcon)
+        .child(
+          S.documentTypeList('portfolio')
+            .title('Portfolio Images')
+            .defaultOrdering([{ field: 'order', direction: 'asc' }])
+        ),
     ]);

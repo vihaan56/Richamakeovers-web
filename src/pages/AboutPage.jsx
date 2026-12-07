@@ -3,10 +3,11 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Mail, Phone, Sparkles } from 'lucide-react';
 import { fadeUp, imageReveal, VIEWPORT_ONCE } from '../animations/variants';
 import SectionHeading from '../components/SectionHeading';
-import { BUSINESS } from '../data/siteData';
 import { ABOUT_IMAGES } from '../data/portfolioData';
+import { useStudioSettings } from '../hooks/useStudioSettings';
 
 export default function AboutPage() {
+  const { business } = useStudioSettings();
   return (
     <>
       <section className="border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
@@ -55,15 +56,15 @@ export default function AboutPage() {
               <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8A6938]">
                 Direct Studio Desk
               </p>
-              <p className="mt-2 font-serif text-2xl text-[#161412]">{BUSINESS.legalName}</p>
+              <p className="mt-2 font-serif text-2xl text-[#161412]">{business.legalName}</p>
               <div className="mt-4 space-y-2.5 text-sm text-[#4E4842]">
-                <a href={BUSINESS.phoneHref} className="flex items-center gap-2.5 hover:text-[#161412]">
+                <a href={business.phoneHref} className="flex items-center gap-2.5 hover:text-[#161412]">
                   <Phone className="h-4 w-4 text-[#8A6938]" aria-hidden="true" />
-                  {BUSINESS.phoneDisplay}
+                  {business.phoneDisplay}
                 </a>
-                <a href={BUSINESS.emailHref} className="flex items-center gap-2.5 hover:text-[#161412]">
+                <a href={business.emailHref} className="flex items-center gap-2.5 hover:text-[#161412]">
                   <Mail className="h-4 w-4 text-[#8A6938]" aria-hidden="true" />
-                  {BUSINESS.email}
+                  {business.email}
                 </a>
               </div>
             </div>

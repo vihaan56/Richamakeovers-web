@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -30,18 +30,45 @@ import {
   WHY_CHOOSE,
 } from '../data/siteData';
 import { ABOUT_IMAGES, HERO_IMAGE, PORTFOLIO_ITEMS } from '../data/portfolioData';
+import { loadPortfolioData } from '../lib/sanityClient';
+import { useStudioSettings } from '../hooks/useStudioSettings';
 
 const HOME_CATEGORIES = ['All', 'Bridal', 'Engagement & Reception', 'Party & Glam'];
 
 export default function HomePage() {
+  const { business } = useStudioSettings();
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [reviewProof, setReviewProof] = useState(null);
+  const [portfolioItems, setPortfolioItems] = useState(PORTFOLIO_ITEMS);
+
+  useEffect(() => {
+    let active = true;
+    loadPortfolioData().then((items) => {
+      if (active && Array.isArray(items) && items.length > 0) {
+        setPortfolioItems(
+          items.map((item) => ({
+            id: item._id || item.slug?.current || item.title,
+            src: item.image?.asset?.url || item.src,
+            fullSrc: item.image?.asset?.fullUrl || item.image?.asset?.url || item.fullSrc || item.src,
+            alt: item.image?.alt || item.alt || item.title,
+            category: item.category,
+            title: item.title,
+            width: item.image?.asset?.metadata?.dimensions?.width || item.width,
+            height: item.image?.asset?.metadata?.dimensions?.height || item.height,
+          }))
+        );
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const featuredPortfolio =
     activeCategory === 'All'
-      ? PORTFOLIO_ITEMS.slice(0, 8)
-      : PORTFOLIO_ITEMS.filter((item) => item.category === activeCategory).slice(0, 8);
+      ? portfolioItems.slice(0, 8)
+      : portfolioItems.filter((item) => item.category === activeCategory).slice(0, 8);
 
   const lightboxItems = reviewProof
     ? [
@@ -171,7 +198,7 @@ export default function HomePage() {
               />
               <div className="absolute right-4 bottom-4 left-4 border border-[#FAF7F2]/20 bg-[#161412]/75 px-4 py-3 backdrop-blur-sm">
                 <p className="text-[10px] uppercase tracking-[0.24em] text-[#D9B982]">
-                  {BUSINESS.promoBanner}
+                  {business.promoBanner}
                 </p>
               </div>
             </div>
@@ -462,7 +489,7 @@ export default function HomePage() {
                 Limited Seasonal Offer
               </p>
               <p className="mt-1 font-serif text-2xl font-medium text-[#161412] sm:text-3xl">
-                {BUSINESS.promoBanner}
+                {business.promoBanner}
               </p>
             </div>
             <Link
@@ -574,7 +601,7 @@ export default function HomePage() {
                     <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
                       Find Us Here
                     </dt>
-                    <dd className="mt-1 text-[#161412]">{BUSINESS.address}</dd>
+                    <dd className="mt-1 text-[#161412]">{business.address}</dd>
                   </div>
                 </div>
 
@@ -585,8 +612,8 @@ export default function HomePage() {
                       Give Us a Call
                     </dt>
                     <dd className="mt-1">
-                      <a href={BUSINESS.phoneHref} className="font-medium text-[#161412] hover:text-[#8A6938]">
-                        {BUSINESS.phoneDisplay}
+                      <a href={business.phoneHref} className="font-medium text-[#161412] hover:text-[#8A6938]">
+                        {business.phoneDisplay}
                       </a>
                     </dd>
                   </div>
@@ -599,8 +626,8 @@ export default function HomePage() {
                       Drop Us an Email
                     </dt>
                     <dd className="mt-1">
-                      <a href={BUSINESS.emailHref} className="text-[#161412] hover:text-[#8A6938]">
-                        {BUSINESS.email}
+                      <a href={business.emailHref} className="text-[#161412] hover:text-[#8A6938]">
+                        {business.email}
                       </a>
                     </dd>
                   </div>
@@ -612,7 +639,7 @@ export default function HomePage() {
                     <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
                       Our Hours
                     </dt>
-                    <dd className="mt-1 text-[#161412]">{BUSINESS.hours}</dd>
+                    <dd className="mt-1 text-[#161412]">{business.hours}</dd>
                   </div>
                 </div>
               </dl>
@@ -626,7 +653,7 @@ export default function HomePage() {
                 Book Appointment
               </Link>
               <a
-                href={BUSINESS.social.instagram}
+                href={business.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#161412] px-5 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#161412] transition-colors hover:bg-[#161412] hover:text-[#FAF7F2]"
@@ -639,7 +666,7 @@ export default function HomePage() {
 
           <div className="min-h-[340px] overflow-hidden border border-[#E6DACB] bg-[#FAF7F2] lg:col-span-7">
             <iframe
-              src={BUSINESS.mapEmbedHome}
+              src={business.mapEmbedHome}
               title="Richamakeovers Makeup Studio in Agra on Google Maps"
               width="800"
               height="520"
