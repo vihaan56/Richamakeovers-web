@@ -8,6 +8,7 @@ import {
 } from '../_lib/auth.js';
 
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store, private');
   const route = getRequestRoute(req);
 
   if (route === 'session') {

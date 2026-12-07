@@ -17,6 +17,7 @@ import {
 const ALLOWED_METHODS = ['GET', 'POST', 'PATCH', 'DELETE'];
 
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store, private');
   if (!ALLOWED_METHODS.includes(req.method)) {
     res.setHeader('Allow', ALLOWED_METHODS.join(', '));
     return res.status(405).json({ ok: false, error: 'Method not allowed.' });

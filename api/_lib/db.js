@@ -1,7 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
+import { fileURLToPath } from 'node:url';
 import { PORTFOLIO_ITEMS, BEFORE_AFTER_PAIRS } from '../../src/data/portfolioData.js';
+
+let DatabaseSync = null;
+try {
+  ({ DatabaseSync } = await import('node:sqlite'));
+} catch {
+  DatabaseSync = null;
+}
+
+const SRC_DATA_DIR = fileURLToPath(new URL('../../src/data', import.meta.url));
 import {
   BUSINESS,
   SERVICES,
@@ -48,6 +57,12 @@ function readJsonFile(filePath, fallback) {
 }
 
 function openDatabase() {
+  if (!DatabaseSync) {
+    throw Object.assign(
+      new Error('SQLite runtime (node:sqlite) requires Node.js 22.13+ in Vercel Project Settings.'),
+      { statusCode: 500 }
+    );
+  }
   const candidates = [PRIMARY_DB_PATH, FALLBACK_DB_PATH];
   let lastErr = null;
 
@@ -172,7 +187,7 @@ function seedInitialData(db) {
   // 1. Seed categories if empty
   const catCount = db.prepare('SELECT COUNT(*) AS count FROM categories').get().count;
   if (catCount === 0) {
-    const srcCats = readJsonFile(path.resolve(process.cwd(), 'src/data/categories.json'), { categories: [] });
+    const srcCats = readJsonFile(path.join(SRC_DATA_DIR, 'categories.json'), { categories: [] });
     const dataCats = readJsonFile(path.resolve(process.cwd(), 'data/categories.json'), { categories: [] });
     const mergedMap = new Map();
     for (const c of [...(srcCats.categories || []), ...(dataCats.categories || [])]) {
@@ -201,8 +216,8 @@ function seedInitialData(db) {
   // 2. Seed posts if empty
   const postCount = db.prepare('SELECT COUNT(*) AS count FROM posts').get().count;
   if (postCount === 0) {
-    const srcPosts = readJsonFile(path.resolve(process.cwd(), 'src/data/posts.json'), { posts: [] });
-    const publishedSnap = readJsonFile(path.resolve(process.cwd(), 'src/data/publishedPosts.json'), { posts: [] });
+    const srcPosts = readJsonFile(path.join(SRC_DATA_DIR, 'posts.json'), { posts: [] });
+    const publishedSnap = readJsonFile(path.join(SRC_DATA_DIR, 'publishedPosts.json'), { posts: [] });
     const postMap = new Map();
     for (const p of [...(srcPosts.posts || []), ...(publishedSnap.posts || [])]) {
       if (p?.slug && !postMap.has(p.slug)) {

@@ -92,6 +92,7 @@ async function readRawBody(req) {
 }
 
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store, private');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, error: 'Method not allowed.' });
@@ -122,21 +123,19 @@ export default async function handler(req, res) {
     });
   }
 
-  try {
-    const safeName = path.basename(parsed.filename).replace(/[^a-zA-Z0-9._-]/g, '_');
-    const savedFilename = `${Date.now()}-${safeName}`;
-    const targetDir = path.join(UPLOAD_ROOT, parsed.folder);
+  const safeName = path.basename(parsed.filename).replace(/[^a-zA-Z0-9._-]/g, '_');
+  const savedFilename = `${Date.now()}-${safeName}`;
+  const cleanAlt = safeName.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
 
+  try {
+    const targetDir = path.join(UPLOAD_ROOT, parsed.folder);
     if (!fs.existsSync(targetDir)) {
       fs.mkdirSync(targetDir, { recursive: true });
     }
-
     const filePath = path.join(targetDir, savedFilename);
     fs.writeFileSync(filePath, parsed.data);
 
     const publicUrl = `/uploads/${parsed.folder}/${savedFilename}`;
-    const cleanAlt = safeName.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
-
     recordMediaAsset({
       filename: savedFilename,
       url: publicUrl,
@@ -154,6 +153,32 @@ export default async function handler(req, res) {
       suggestedAlt: cleanAlt,
     });
   } catch (err) {
+    if (err?.code === 'EROFS' || err?.code === 'EACCES' || err?.code === 'EPERM') {
+      const MAX_INLINE_BYTES = 750 * 1024;
+      if (parsed.data.length <= MAX_INLINE_BYTES) {
+        const dataUrl = `data:${parsed.mimeType};base64,${parsed.data.toString('base64')}`;
+        recordMediaAsset({
+          filename: savedFilename,
+          url: dataUrl,
+          mimeType: parsed.mimeType,
+          sizeBytes: parsed.data.length,
+          alt: cleanAlt,
+          folder: parsed.folder,
+        });
+        return res.status(200).json({
+          ok: true,
+          assetId: dataUrl,
+          assetUrl: dataUrl,
+          filename: savedFilename,
+          suggestedAlt: cleanAlt,
+        });
+      }
+      return res.status(413).json({
+        ok: false,
+        error:
+          'Serverless disk storage is read-only. Upload an image under 750 KB or paste an external image URL.',
+      });
+    }
     console.error('Admin upload error:', err);
     return res.status(500).json({ ok: false, error: err.message || 'Upload failed.' });
   }
