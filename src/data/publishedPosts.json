@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T20:13:59.899Z",
+  "generatedAt": "2026-12-07T21:12:37.697Z",
   "categories": [
     {
       "_id": "cat-bridal-makeup",
@@ -247,88 +247,96 @@
       "body": [
         {
           "_type": "block",
-          "_key": "block-9",
+          "_key": "b-1",
           "style": "h2",
           "children": [
             {
-              "_key": "c5",
+              "_type": "span",
+              "_key": "s-1",
               "text": "Week 1: Skin Assessment & Cleansing"
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-10",
+          "_key": "b-2",
           "style": "normal",
           "children": [
             {
-              "_key": "t5",
+              "_type": "span",
+              "_key": "s-2",
               "text": "Begin by identifying your skin type—oily, dry, combination, or sensitive. Switch to a gentle cleanser suited to your skin and cleanse twice daily. Avoid harsh scrubs that can compromise your skin barrier before the wedding."
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-11",
+          "_key": "b-3",
           "style": "h2",
           "children": [
             {
-              "_key": "c6",
+              "_type": "span",
+              "_key": "s-3",
               "text": "Weeks 2-3: Hydration & Barrier Repair"
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-12",
+          "_key": "b-4",
           "style": "normal",
           "children": [
             {
-              "_key": "t6",
+              "_type": "span",
+              "_key": "s-4",
               "text": "Introduce a hydrating serum and moisturizer. Look for ingredients like hyaluronic acid and ceramides. Well-hydrated skin holds makeup better and prevents patchiness under HD foundation."
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-13",
+          "_key": "b-5",
           "style": "h2",
           "children": [
             {
-              "_key": "c7",
+              "_type": "span",
+              "_key": "s-5",
               "text": "Weeks 4-5: Targeted Treatments"
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-14",
+          "_key": "b-6",
           "style": "normal",
           "children": [
             {
-              "_key": "t7",
+              "_type": "span",
+              "_key": "s-6",
               "text": "Address specific concerns such as pigmentation or dullness with targeted serums. Avoid introducing strong actives like retinoids or chemical peels less than four weeks before the wedding."
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-15",
+          "_key": "b-7",
           "style": "h2",
           "children": [
             {
-              "_key": "c8",
+              "_type": "span",
+              "_key": "s-7",
               "text": "Week 6: Maintenance & Trial"
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-16",
+          "_key": "b-8",
           "style": "normal",
           "children": [
             {
-              "_key": "t8",
+              "_type": "span",
+              "_key": "s-8",
               "text": "Maintain your routine without trying new products. Schedule your bridal makeup trial at our Agra studio to finalize your look and confirm your skin reacts well to the products we will use."
             }
           ]
@@ -338,9 +346,9 @@
       "isFeatured": false,
       "isPopular": true,
       "relatedArticles": [],
-      "publishedAt": "2026-11-10T10:00:00.000Z",
+      "publishedAt": "2026-11-10T04:30:00.000Z",
       "createdAt": "2026-11-10T10:00:00.000Z",
-      "updatedAt": "2026-11-25T00:00:00.000Z",
+      "updatedAt": "2026-12-07T20:20:01.449Z",
       "seo": {
         "seoTitle": "Pre-Bridal Skincare 6-Week Glow Plan - Richa Makeovers Agra",
         "seoDescription": "A 6-week pre-bridal skincare plan for radiant wedding-day skin. From Richa Makeovers, Agra's trusted bridal makeup artist.",
@@ -388,88 +396,96 @@
       "body": [
         {
           "_type": "block",
-          "_key": "block-17",
+          "_key": "b-1",
           "style": "h2",
           "children": [
             {
-              "_key": "c9",
+              "_type": "span",
+              "_key": "s-1",
               "text": "Dewy, Skin-True Bridal Base"
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-18",
+          "_key": "b-2",
           "style": "normal",
           "children": [
             {
-              "_key": "t9",
+              "_type": "span",
+              "_key": "s-2",
               "text": "Matte, heavy coverage is out. Brides in 2026 are asking for luminous, skin-true finishes that look like healthy skin enhanced rather than masked. HD makeup with a dewy finish is leading bridal requests at our Agra studio."
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-19",
+          "_key": "b-3",
           "style": "h2",
           "children": [
             {
-              "_key": "c10",
+              "_type": "span",
+              "_key": "s-3",
               "text": "Soft Smokey Eyes with a Modern Twist"
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-20",
+          "_key": "b-4",
           "style": "normal",
           "children": [
             {
-              "_key": "t10",
+              "_type": "span",
+              "_key": "s-4",
               "text": "Terracotta, bronze, and rose-gold shades are replacing classic black smokey eyes. These warmer tones complement Indian skin tones and lehenga palettes beautifully, especially under warm wedding lighting."
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-21",
+          "_key": "b-5",
           "style": "h2",
           "children": [
             {
-              "_key": "c11",
+              "_type": "span",
+              "_key": "s-5",
               "text": "Glossy, Nude-Brown Lips"
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-22",
+          "_key": "b-6",
           "style": "normal",
           "children": [
             {
-              "_key": "t11",
+              "_type": "span",
+              "_key": "s-6",
               "text": "Glossy nude-brown and berry-nude lips are trending over traditional matte reds. They photograph softly and pair effortlessly with kundan jewelry and embroidered dupattas."
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-23",
+          "_key": "b-7",
           "style": "h2",
           "children": [
             {
-              "_key": "c12",
+              "_type": "span",
+              "_key": "s-7",
               "text": "Floral Hair & Fresh Gajra"
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "block-24",
+          "_key": "b-8",
           "style": "normal",
           "children": [
             {
-              "_key": "t12",
+              "_type": "span",
+              "_key": "s-8",
               "text": "Fresh flower hair adornments—gajra, rose buns, and jasmine accents—are making a strong comeback for mehendi, sangeet, and wedding morning looks."
             }
           ]
@@ -479,9 +495,9 @@
       "isFeatured": false,
       "isPopular": false,
       "relatedArticles": [],
-      "publishedAt": "2026-10-25T10:00:00.000Z",
+      "publishedAt": "2026-10-25T04:30:00.000Z",
       "createdAt": "2026-10-25T10:00:00.000Z",
-      "updatedAt": "2026-11-01T00:00:00.000Z",
+      "updatedAt": "2026-12-07T20:20:08.212Z",
       "seo": {
         "seoTitle": "Indian Wedding Makeup Trends 2026 - Richa Makeovers Agra",
         "seoDescription": "2026 bridal makeup trends for Indian weddings. Dewy bases, soft smokey eyes, glossy lips and floral hair by Richa Chhabra, Agra.",

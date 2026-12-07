@@ -78,6 +78,19 @@ function parseMultipartImage(rawBuffer, contentType) {
   return imageFile ? { ...imageFile, folder } : null;
 }
 
+async function readRawBody(req) {
+  if (Buffer.isBuffer(req?.body)) return req.body;
+  if (typeof req?.body === 'string') return Buffer.from(req.body);
+  if (typeof req?.on === 'function') {
+    const chunks = [];
+    for await (const chunk of req) {
+      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    }
+    return Buffer.concat(chunks);
+  }
+  return Buffer.alloc(0);
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -91,7 +104,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'Expected multipart/form-data body.' });
   }
 
-  const raw = Buffer.isBuffer(req.body) ? req.body : Buffer.from(req.body || '');
+  const raw = await readRawBody(req);
   const parsed = parseMultipartImage(raw, contentType);
 
   if (!parsed || !parsed.data || parsed.data.length === 0) {

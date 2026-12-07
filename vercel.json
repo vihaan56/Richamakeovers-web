@@ -38,6 +38,22 @@
   ],
   "rewrites": [
     {
+      "source": "/api/:route(blog|portfolio|site)",
+      "destination": "/api/public?route=:route"
+    },
+    {
+      "source": "/api/admin/:route(login|logout|session)",
+      "destination": "/api/admin/auth?route=:route"
+    },
+    {
+      "source": "/api/admin/:route(blog|blog-categories|portfolio)",
+      "destination": "/api/admin/content?route=:route"
+    },
+    {
+      "source": "/api/admin/:route(inquiries|settings|database)",
+      "destination": "/api/admin/manage?route=:route"
+    },
+    {
       "source": "/blog/:slug/",
       "destination": "/index.html"
     }

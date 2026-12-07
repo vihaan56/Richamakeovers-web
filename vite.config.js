@@ -16,6 +16,20 @@ Object.entries(env).forEach(([key, value]) => {
 
 function localApiPlugin() {
   const apiDir = path.resolve(process.cwd(), 'api');
+  const routeRewrites = {
+    blog: { file: 'public.js', route: 'blog' },
+    portfolio: { file: 'public.js', route: 'portfolio' },
+    site: { file: 'public.js', route: 'site' },
+    'admin/login': { file: 'admin/auth.js', route: 'login' },
+    'admin/logout': { file: 'admin/auth.js', route: 'logout' },
+    'admin/session': { file: 'admin/auth.js', route: 'session' },
+    'admin/blog': { file: 'admin/content.js', route: 'blog' },
+    'admin/blog-categories': { file: 'admin/content.js', route: 'blog-categories' },
+    'admin/portfolio': { file: 'admin/content.js', route: 'portfolio' },
+    'admin/inquiries': { file: 'admin/manage.js', route: 'inquiries' },
+    'admin/settings': { file: 'admin/manage.js', route: 'settings' },
+    'admin/database': { file: 'admin/manage.js', route: 'database' },
+  };
 
   return {
     name: 'local-api-plugin',
@@ -38,7 +52,11 @@ function localApiPlugin() {
           return;
         }
 
-        const file = path.join(apiDir, ...segments) + '.js';
+        const routeKey = segments.join('/');
+        const rewrite = routeRewrites[routeKey];
+        const file = rewrite
+          ? path.join(apiDir, rewrite.file)
+          : path.join(apiDir, ...segments) + '.js';
 
         try {
           if (!fs.existsSync(file)) {
@@ -61,11 +79,15 @@ function localApiPlugin() {
 
           const chunks = [];
           const requestChunks = [];
+          const parsedQuery = Object.fromEntries(new URLSearchParams(queryString));
+          if (rewrite?.route) {
+            parsedQuery.route = rewrite.route;
+          }
           const shimReq = {
             method: req.method,
             headers: req.headers,
             url: req.url,
-            query: Object.fromEntries(new URLSearchParams(queryString)),
+            query: parsedQuery,
             body: null,
           };
           const shimRes = {
