@@ -26,8 +26,16 @@ function RedirectBlogSlug() {
   return <Navigate to={`/blog/${slug}/`} replace />;
 }
 
-function AdminRoute({ authenticated, onLogin, onLogout, children }) {
-  if (authenticated === null) return null;
+function AdminRoute({ authenticated, onLogin, children }) {
+  if (authenticated === null) {
+    return (
+      <section className="min-h-[60vh] flex items-center justify-center bg-[#FAF7F2] px-4">
+        <p className="text-xs uppercase tracking-[0.22em] text-[#8A6938]">
+          Verifying studio session…
+        </p>
+      </section>
+    );
+  }
   if (!authenticated) return <AdminLogin onLogin={onLogin} />;
   return children;
 }
@@ -41,9 +49,10 @@ export default function App() {
     let active = true;
     fetch('/api/admin/session', {
       credentials: 'include',
+      cache: 'no-store',
       headers: { Accept: 'application/json' },
     })
-      .then((res) => res.json())
+      .then((res) => (res.ok ? res.json() : { authenticated: false }))
       .then((json) => {
         if (active) setAuthenticated(!!json.authenticated);
       })
@@ -79,13 +88,13 @@ export default function App() {
               <AdminRoute
                 authenticated={authenticated}
                 onLogin={() => setAuthenticated(true)}
-                onLogout={() => setAuthenticated(false)}
               >
                 <AdminDashboard onLogout={() => setAuthenticated(false)} />
               </AdminRoute>
             }
           />
           <Route path="/admin" element={<Navigate to="/admin/" replace />} />
+          <Route path="/admin/*" element={<Navigate to="/admin/" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>

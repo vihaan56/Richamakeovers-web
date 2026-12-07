@@ -211,6 +211,19 @@ export function getPageSeo(pathname, customPosts = null) {
   const key = normalizeRoute(pathname);
   if (PAGE_SEO[key]) return PAGE_SEO[key];
 
+  if (key.startsWith('/admin/')) {
+    return {
+      title: 'Studio Admin | Richa Makeovers',
+      description: 'Owner studio dashboard for Richa Makeovers.',
+      canonical: `${SITE_URL}/admin/`,
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      keywords: 'Richa Makeovers studio',
+      breadcrumbs: [{ name: 'Home', url: `${SITE_URL}/` }],
+      pageType: 'WebPage',
+    };
+  }
+
   if (key.startsWith('/blog/') && key !== '/blog/') {
     const slug = key.replace(/^\/blog\/|\/$/g, '');
     const posts = customPosts || getStaticBlogSnapshot().posts;

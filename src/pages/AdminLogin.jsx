@@ -17,9 +17,9 @@ export default function AdminLogin({ onLogin }) {
         credentials: 'include',
         body: JSON.stringify({ password }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) {
-        setError(json.error || 'Incorrect password.');
+        setError(json.error || `Login failed (${res.status}).`);
         return;
       }
       onLogin();
