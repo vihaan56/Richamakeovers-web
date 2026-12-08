@@ -194,7 +194,7 @@ export default function BlogIndexPage() {
                 type="button"
                 onClick={() => handleCategorySelect('all')}
                 aria-pressed={selectedCategory === 'all'}
-                className={`min-h-10 px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
+                className={`min-h-11 px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
                   selectedCategory === 'all'
                     ? 'bg-[#2A1E17] text-[#FAF7F2]'
                     : 'border border-[#E6DACB] bg-[#FAF7F2] text-[#3D2B22] hover:border-[#2A1E17]'
@@ -208,7 +208,7 @@ export default function BlogIndexPage() {
                   type="button"
                   onClick={() => handleCategorySelect(cat.slug)}
                   aria-pressed={selectedCategory === cat.slug}
-                  className={`min-h-10 px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
+                  className={`min-h-11 px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
                     selectedCategory === cat.slug
                       ? 'bg-[#2A1E17] text-[#FAF7F2]'
                       : 'border border-[#E6DACB] bg-[#FAF7F2] text-[#3D2B22] hover:border-[#2A1E17]'

@@ -7,7 +7,7 @@ export default function Footer() {
   const { business } = useStudioSettings();
   return (
     <footer className="border-t border-[#E6DACB] bg-[#161412] text-[#F3ECE1]">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 pt-16 pb-24 sm:px-6 sm:pb-16 lg:px-10 lg:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link to="/" className="inline-flex items-center gap-3">

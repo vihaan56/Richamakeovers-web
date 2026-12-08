@@ -328,7 +328,7 @@ export default function BlogArticlePage() {
                 href={whatsappShareUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-[#E6DACB] px-3.5 py-2 text-xs uppercase tracking-[0.14em] text-[#2A1E17] hover:border-[#2A1E17]"
+                className="inline-flex min-h-11 items-center border border-[#E6DACB] px-3.5 py-2 text-xs uppercase tracking-[0.14em] text-[#2A1E17] hover:border-[#2A1E17]"
               >
                 WhatsApp
               </a>
@@ -336,7 +336,7 @@ export default function BlogArticlePage() {
                 href={facebookShareUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-[#E6DACB] px-3.5 py-2 text-xs uppercase tracking-[0.14em] text-[#2A1E17] hover:border-[#2A1E17]"
+                className="inline-flex min-h-11 items-center border border-[#E6DACB] px-3.5 py-2 text-xs uppercase tracking-[0.14em] text-[#2A1E17] hover:border-[#2A1E17]"
               >
                 Facebook
               </a>
@@ -344,14 +344,14 @@ export default function BlogArticlePage() {
                 href={xShareUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-[#E6DACB] px-3.5 py-2 text-xs uppercase tracking-[0.14em] text-[#2A1E17] hover:border-[#2A1E17]"
+                className="inline-flex min-h-11 items-center border border-[#E6DACB] px-3.5 py-2 text-xs uppercase tracking-[0.14em] text-[#2A1E17] hover:border-[#2A1E17]"
               >
                 X
               </a>
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex items-center gap-1.5 border border-[#E6DACB] px-3.5 py-2 text-xs uppercase tracking-[0.14em] text-[#2A1E17] hover:border-[#2A1E17]"
+                className="inline-flex min-h-11 items-center gap-1.5 border border-[#E6DACB] px-3.5 py-2 text-xs uppercase tracking-[0.14em] text-[#2A1E17] hover:border-[#2A1E17]"
               >
                 {copied ? (
                   <>

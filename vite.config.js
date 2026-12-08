@@ -161,6 +161,7 @@ export default defineConfig(({ isSsrBuild }) => ({
               vendor: ['react', 'react-dom', 'react-router-dom'],
               motion: ['framer-motion'],
               icons: ['lucide-react'],
+              three: ['three'],
             },
           },
         },

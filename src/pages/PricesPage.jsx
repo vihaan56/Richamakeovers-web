@@ -42,7 +42,7 @@ export default function PricesPage() {
                 whileInView="visible"
                 viewport={VIEWPORT_ONCE}
                 custom={idx * 0.08}
-                className={`flex flex-col justify-between border p-8 sm:p-10 ${
+                className={`luxury-card flex flex-col justify-between border p-8 sm:p-10 ${
                   pkg.featured
                     ? 'border-[#B08D57] bg-[#161412] text-[#FAF7F2]'
                     : 'border-[#E6DACB] bg-[#FAF7F2] text-[#161412]'
@@ -103,7 +103,7 @@ export default function PricesPage() {
                   </ul>
                 </div>
 
-                <div className="mt-9">
+                <div className="mt-9 space-y-2.5">
                   <Link
                     to={`/contact/?service=${encodeURIComponent(
                       pkg.id === 'bridal-studio'
@@ -121,6 +121,21 @@ export default function PricesPage() {
                     Book This Package
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
+                  <a
+                    href={`https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(
+                      `Hello Richa Makeovers, I would like to inquire about the ${pkg.name} package (${pkg.price}).`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex min-h-11 w-full items-center justify-center gap-2 border px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                      pkg.featured
+                        ? 'border-[#FAF7F2]/25 text-[#FAF7F2] hover:border-[#D9B982] hover:text-[#D9B982]'
+                        : 'border-[#C8B49E] text-[#161412] hover:border-[#161412]'
+                    }`}
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    Inquire on WhatsApp
+                  </a>
                 </div>
               </motion.article>
             ))}
@@ -137,7 +152,7 @@ export default function PricesPage() {
 
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {CONSULTATION_SERVICES.map((item) => (
-                <div key={item.name} className="border border-[#E6DACB] bg-[#FAF7F2] p-6">
+                <div key={item.name} className="luxury-card border border-[#E6DACB] bg-[#FAF7F2] p-6">
                   <h3 className="font-serif text-2xl font-medium text-[#161412]">{item.name}</h3>
                   <p className="mt-2 text-xs font-medium uppercase tracking-[0.16em] text-[#8A6938]">
                     Custom Quote on Consultation

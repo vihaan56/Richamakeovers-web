@@ -6,6 +6,7 @@ import { fadeUp, VIEWPORT_ONCE } from '../animations/variants';
 import SectionHeading from '../components/SectionHeading';
 import LightboxDialog from '../components/LightboxDialog';
 import BeforeAfterSlider from '../components/BeforeAfterSlider';
+import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { BEFORE_AFTER_PAIRS, PORTFOLIO_ITEMS } from '../data/portfolioData';
 import { loadPortfolioData } from '../lib/sanityClient';
 import { useStudioSettings } from '../hooks/useStudioSettings';
@@ -49,8 +50,9 @@ export default function PortfolioPage() {
 
   return (
     <>
-      <section className="border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-10">
+      <section className="relative isolate overflow-hidden border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
+        <AmbientFloralLayer variant="light" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-10">
           <motion.div variants={fadeUp} initial={false} animate="visible" className="mx-auto max-w-3xl">
             <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#8A6938]">
               Real Brides &amp; Editorial Transformations
@@ -112,7 +114,7 @@ export default function PortfolioPage() {
                 custom={(idx % 3) * 0.06}
                 onClick={() => setLightboxIndex(idx)}
                 aria-label={`Open full preview of ${item.title}`}
-                className="editorial-photo-wrap group relative flex flex-col overflow-hidden border border-[#E6DACB] bg-[#F3ECE1] text-left"
+                className="editorial-photo-wrap luxury-card group relative flex flex-col overflow-hidden border border-[#E6DACB] bg-[#F3ECE1] text-left"
               >
                 <div className="relative aspect-[3/4] w-full overflow-hidden">
                   <img

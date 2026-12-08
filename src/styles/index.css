@@ -23,6 +23,10 @@
     color: var(--color-ink);
   }
 
+  body {
+    overflow-x: clip;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -105,13 +109,25 @@ dialog.nav-drawer::backdrop {
   display: none;
 }
 
-/* Subtle editorial hover zoom on portfolio frames */
+/* Subtle editorial hover zoom & luxury card depth */
 .editorial-photo-wrap img {
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-card {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .editorial-photo-wrap:hover img {
     transform: scale(1.035);
+  }
+
+  .luxury-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 44px -22px rgba(42, 30, 23, 0.22);
   }
 }
