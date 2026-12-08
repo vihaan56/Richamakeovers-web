@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import Layout from './components/Layout';
@@ -9,6 +9,8 @@ import PricesPage from './pages/PricesPage';
 import BlogIndexPage from './pages/BlogIndexPage';
 import BlogArticlePage from './pages/BlogArticlePage';
 import ContactPage from './pages/ContactPage';
+import AdminLogin from './pages/AdminLogin';
+import AdminDashboard from './pages/AdminDashboard';
 import { usePageSeo } from './hooks/usePageSeo';
 
 function ScrollToTop() {
@@ -24,9 +26,43 @@ function RedirectBlogSlug() {
   return <Navigate to={`/blog/${slug}/`} replace />;
 }
 
+function AdminRoute({ authenticated, onLogin, children }) {
+  if (authenticated === null) {
+    return (
+      <section className="min-h-[60vh] flex items-center justify-center bg-[#FAF7F2] px-4">
+        <p className="text-xs uppercase tracking-[0.22em] text-[#8A6938]">
+          Verifying studio session…
+        </p>
+      </section>
+    );
+  }
+  if (!authenticated) return <AdminLogin onLogin={onLogin} />;
+  return children;
+}
+
 export default function App() {
   const location = useLocation();
+  const [authenticated, setAuthenticated] = useState(null);
   usePageSeo(location.pathname);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/admin/session', {
+      credentials: 'include',
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+    })
+      .then((res) => (res.ok ? res.json() : { authenticated: false }))
+      .then((json) => {
+        if (active) setAuthenticated(!!json.authenticated);
+      })
+      .catch(() => {
+        if (active) setAuthenticated(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -46,6 +82,19 @@ export default function App() {
           <Route path="/blog/:slug" element={<RedirectBlogSlug />} />
           <Route path="/contact/" element={<ContactPage />} />
           <Route path="/contact" element={<Navigate to="/contact/" replace />} />
+          <Route
+            path="/admin/"
+            element={
+              <AdminRoute
+                authenticated={authenticated}
+                onLogin={() => setAuthenticated(true)}
+              >
+                <AdminDashboard onLogout={() => setAuthenticated(false)} />
+              </AdminRoute>
+            }
+          />
+          <Route path="/admin" element={<Navigate to="/admin/" replace />} />
+          <Route path="/admin/*" element={<Navigate to="/admin/" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>

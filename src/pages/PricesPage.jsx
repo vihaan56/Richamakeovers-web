@@ -3,13 +3,14 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Check, MessageCircle, Sparkles } from 'lucide-react';
 import { fadeUp, VIEWPORT_ONCE } from '../animations/variants';
 import SectionHeading from '../components/SectionHeading';
+import { useStudioSettings } from '../hooks/useStudioSettings';
 import {
-  BUSINESS,
   CONSULTATION_SERVICES,
   PRICING_PACKAGES,
 } from '../data/siteData';
 
 export default function PricesPage() {
+  const { business } = useStudioSettings();
   return (
     <>
       <section className="border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
@@ -41,7 +42,7 @@ export default function PricesPage() {
                 whileInView="visible"
                 viewport={VIEWPORT_ONCE}
                 custom={idx * 0.08}
-                className={`flex flex-col justify-between border p-8 sm:p-10 ${
+                className={`luxury-card flex flex-col justify-between border p-8 sm:p-10 ${
                   pkg.featured
                     ? 'border-[#B08D57] bg-[#161412] text-[#FAF7F2]'
                     : 'border-[#E6DACB] bg-[#FAF7F2] text-[#161412]'
@@ -102,7 +103,7 @@ export default function PricesPage() {
                   </ul>
                 </div>
 
-                <div className="mt-9">
+                <div className="mt-9 space-y-2.5">
                   <Link
                     to={`/contact/?service=${encodeURIComponent(
                       pkg.id === 'bridal-studio'
@@ -120,6 +121,21 @@ export default function PricesPage() {
                     Book This Package
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
+                  <a
+                    href={`https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(
+                      `Hello Richa Makeovers, I would like to inquire about the ${pkg.name} package (${pkg.price}).`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex min-h-11 w-full items-center justify-center gap-2 border px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                      pkg.featured
+                        ? 'border-[#FAF7F2]/25 text-[#FAF7F2] hover:border-[#D9B982] hover:text-[#D9B982]'
+                        : 'border-[#C8B49E] text-[#161412] hover:border-[#161412]'
+                    }`}
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    Inquire on WhatsApp
+                  </a>
                 </div>
               </motion.article>
             ))}
@@ -136,7 +152,7 @@ export default function PricesPage() {
 
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {CONSULTATION_SERVICES.map((item) => (
-                <div key={item.name} className="border border-[#E6DACB] bg-[#FAF7F2] p-6">
+                <div key={item.name} className="luxury-card border border-[#E6DACB] bg-[#FAF7F2] p-6">
                   <h3 className="font-serif text-2xl font-medium text-[#161412]">{item.name}</h3>
                   <p className="mt-2 text-xs font-medium uppercase tracking-[0.16em] text-[#8A6938]">
                     Custom Quote on Consultation
@@ -148,14 +164,14 @@ export default function PricesPage() {
 
             <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#E6DACB] pt-8 sm:flex-row sm:items-center">
               <div>
-                <p className="font-serif text-2xl text-[#161412]">{BUSINESS.promoBanner}</p>
+                <p className="font-serif text-2xl text-[#161412]">{business.promoBanner}</p>
                 <p className="mt-1 text-sm text-[#4E4842]">
-                  Studio address: {BUSINESS.address} · Hours: {BUSINESS.hours}
+                  Studio address: {business.address} · Hours: {business.hours}
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href={BUSINESS.whatsappUrl}
+                  href={business.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center gap-2 border border-[#161412] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#161412] hover:bg-[#161412] hover:text-[#FAF7F2]"

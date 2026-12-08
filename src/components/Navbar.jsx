@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Calendar } from 'lucide-react';
-import { BUSINESS, NAV_LINKS } from '../data/siteData';
+import { NAV_LINKS } from '../data/siteData';
+import { useStudioSettings } from '../hooks/useStudioSettings';
 
 export default function Navbar() {
+  const { business } = useStudioSettings();
   const [open, setOpen] = useState(false);
   const dialogRef = useRef(null);
   const location = useLocation();
@@ -47,15 +49,15 @@ export default function Navbar() {
           aria-label="Richa Makeovers — Home"
         >
           <img
-            src={BUSINESS.logo.src}
-            alt={BUSINESS.logo.alt}
+            src={business.logo.src}
+            alt={business.logo.alt}
             width={44}
             height={44}
             className="h-11 w-11 rounded-full object-contain transition-transform duration-500 group-hover:scale-105"
           />
           <div className="flex flex-col">
             <span className="font-serif text-xl font-semibold tracking-wide text-[#161412] sm:text-2xl">
-              {BUSINESS.brandName}
+              {business.brandName}
             </span>
             <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#8A6938]">
               Bridal Studio · Agra
@@ -116,7 +118,7 @@ export default function Navbar() {
           <div>
             <div className="flex items-center justify-between border-b border-[#E6DACB] pb-4">
               <span className="font-serif text-xl font-semibold text-[#161412]">
-                {BUSINESS.brandName}
+                {business.brandName}
               </span>
               <button
                 type="button"
@@ -160,8 +162,8 @@ export default function Navbar() {
               Book Appointment
             </Link>
             <div className="text-xs leading-relaxed text-[#4E4842]">
-              <p>{BUSINESS.address}</p>
-              <p className="mt-1 font-medium text-[#161412]">{BUSINESS.phoneDisplay}</p>
+              <p>{business.address}</p>
+              <p className="mt-1 font-medium text-[#161412]">{business.phoneDisplay}</p>
             </div>
           </div>
         </div>

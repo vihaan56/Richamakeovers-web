@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { listCategories, listPosts } from '../api/_lib/db.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -11,6 +12,8 @@ const PROJECT_ID = process.env.SANITY_PROJECT_ID || process.env.VITE_SANITY_PROJ
 const DATASET = process.env.SANITY_DATASET || process.env.VITE_SANITY_DATASET || 'production';
 const API_VERSION = process.env.VITE_SANITY_API_VERSION || '2025-01-01';
 const TEST_BASE_URL = process.env.SANITY_TEST_ENDPOINT || '';
+
+const PLACEHOLDER_IDS = new Set(['', 'YOUR_SANITY_PROJECT_ID', 'richa-makeovers', 'test-project-123']);
 
 const PUBLISHED_POSTS_QUERY = `*[_type == "post" && !(_id in path("drafts.**")) && defined(slug.current)] | order(coalesce(publishedAt, _createdAt) desc) {
   _id,
@@ -112,7 +115,6 @@ function buildSitemapXml(publishedPosts = []) {
     { loc: 'https://richamakeovers.com/contact/', lastmod: today, changefreq: 'monthly', priority: '0.8' },
   ];
 
-  // Filter strictly for non-draft published posts with slugs
   const articleUrls = publishedPosts
     .filter((p) => p?.slug && !String(p._id || '').startsWith('drafts.'))
     .map((p) => ({
@@ -137,31 +139,29 @@ function buildSitemapXml(publishedPosts = []) {
 }
 
 async function sync() {
-  let posts = [];
-  let categories = [];
+  let posts = listPosts({ publishedOnly: true });
+  let categories = listCategories();
 
-  if (TEST_BASE_URL || (PROJECT_ID && PROJECT_ID !== 'YOUR_SANITY_PROJECT_ID')) {
+  if (TEST_BASE_URL || !PLACEHOLDER_IDS.has(PROJECT_ID)) {
     try {
       const [fetchedPosts, fetchedCategories] = await Promise.all([
         querySanity(PUBLISHED_POSTS_QUERY),
         querySanity(CATEGORIES_QUERY),
       ]);
-      posts = Array.isArray(fetchedPosts)
-        ? fetchedPosts.filter((p) => p?.slug && !String(p._id || '').startsWith('drafts.'))
-        : [];
-      categories = Array.isArray(fetchedCategories) ? fetchedCategories : [];
+      if (Array.isArray(fetchedPosts) && fetchedPosts.length > 0) {
+        posts = fetchedPosts.filter((p) => p?.slug && !String(p._id || '').startsWith('drafts.'));
+      }
+      if (Array.isArray(fetchedCategories) && fetchedCategories.length > 0) {
+        categories = fetchedCategories;
+      }
       console.log(`Synced ${posts.length} published article(s) and ${categories.length} category(ies) from Sanity.`);
     } catch (err) {
-      console.warn('Sanity sync skipped (using existing snapshot):', err.message);
-      const existing = JSON.parse(await fs.readFile(snapshotPath, 'utf-8').catch(() => '{}'));
-      posts = Array.isArray(existing.posts) ? existing.posts : [];
-      categories = Array.isArray(existing.categories) ? existing.categories : [];
+      console.warn('Sanity sync skipped (using SQLite database):', err.message);
     }
   } else {
-    const existing = JSON.parse(await fs.readFile(snapshotPath, 'utf-8').catch(() => '{}'));
-    posts = Array.isArray(existing.posts) ? existing.posts : [];
-    categories = Array.isArray(existing.categories) ? existing.categories : [];
-    console.log(`Sanity project ID not configured; keeping snapshot with ${posts.length} published article(s).`);
+    console.log(
+      `Synced ${posts.length} published article(s) and ${categories.length} category(ies) from SQLite database.`
+    );
   }
 
   await fs.writeFile(

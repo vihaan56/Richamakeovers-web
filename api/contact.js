@@ -1,3 +1,5 @@
+import { createInquiry } from './_lib/db.js';
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -6,8 +8,8 @@ export default async function handler(req, res) {
 
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
 
-  // Honeypot check
-  if (body.website) {
+  // Non-autofillable bot trap check
+  if (body.rm_hp_check) {
     return res.status(200).json({ ok: true, message: 'Inquiry received.' });
   }
 
@@ -28,13 +30,25 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
   }
 
+  // Always save inquiry into the website database first
+  let savedInquiry = null;
+  try {
+    savedInquiry = createInquiry({ name, phone, email, service, eventDate, message });
+  } catch (err) {
+    console.error('Failed to store contact inquiry:', err);
+    return res.status(500).json({
+      ok: false,
+      error: 'Could not save your inquiry right now. Please use WhatsApp or Email below.',
+    });
+  }
+
   const resendApiKey = process.env.RESEND_API_KEY;
   const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
   const recipientEmail = process.env.CONTACT_TO_EMAIL || 'rsdchhabra1@gmail.com';
 
   if (resendApiKey) {
     try {
-      const resendRes = await fetch('https://api.resend.com/emails', {
+      await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${resendApiKey}`,
@@ -56,56 +70,25 @@ export default async function handler(req, res) {
           ].join('\n'),
         }),
       });
-
-      if (!resendRes.ok) {
-        return res.status(502).json({
-          ok: false,
-          error: 'Email service returned an error. Please use WhatsApp or Email below.',
-        });
-      }
-
-      return res.status(200).json({
-        ok: true,
-        message: 'Thank you! Your appointment request has been sent to Richa Makeovers.',
-      });
-    } catch {
-      return res.status(502).json({
-        ok: false,
-        error: 'Could not connect to email relay. Please use WhatsApp or Email below.',
-      });
+    } catch (err) {
+      console.warn('Email relay failed (inquiry saved in DB):', err.message);
     }
-  }
-
-  if (webhookUrl) {
+  } else if (webhookUrl) {
     try {
-      const hookRes = await fetch(webhookUrl, {
+      await fetch(webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, phone, email, service, eventDate, message }),
       });
-
-      if (!hookRes.ok) {
-        return res.status(502).json({
-          ok: false,
-          error: 'Booking webhook returned an error. Please use WhatsApp or Email below.',
-        });
-      }
-
-      return res.status(200).json({
-        ok: true,
-        message: 'Thank you! Your appointment request has been sent to Richa Makeovers.',
-      });
-    } catch {
-      return res.status(502).json({
-        ok: false,
-        error: 'Could not reach booking webhook. Please use WhatsApp or Email below.',
-      });
+    } catch (err) {
+      console.warn('Webhook relay failed (inquiry saved in DB):', err.message);
     }
   }
 
-  return res.status(503).json({
-    ok: false,
-    error:
-      'Direct email delivery is not configured yet on this deployment. Click "Send Inquiry via WhatsApp" or "Open Email App" below to send your details instantly.',
+  return res.status(200).json({
+    ok: true,
+    inquiryId: savedInquiry?.id || savedInquiry?._id,
+    message:
+      'Thank you! Your appointment inquiry has been saved for Richa Makeovers. We will reach out shortly.',
   });
 }

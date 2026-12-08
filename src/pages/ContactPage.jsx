@@ -13,9 +13,11 @@ import {
   Send,
 } from 'lucide-react';
 import { fadeUp } from '../animations/variants';
-import { BUSINESS, FORM_SERVICES } from '../data/siteData';
+import { FORM_SERVICES } from '../data/siteData';
+import { useStudioSettings } from '../hooks/useStudioSettings';
 
 export default function ContactPage() {
+  const { business } = useStudioSettings();
   const [searchParams] = useSearchParams();
   const initialService = FORM_SERVICES.includes(searchParams.get('service'))
     ? searchParams.get('service')
@@ -28,10 +30,10 @@ export default function ContactPage() {
     service: initialService,
     eventDate: '',
     message: '',
-    website: '', // honeypot
   });
 
   const [touched, setTouched] = useState({});
+  const [formResetKey, setFormResetKey] = useState(0);
   const [status, setStatus] = useState({ type: 'idle', text: '' });
   const [submitting, setSubmitting] = useState(false);
   const [announcement, setAnnouncement] = useState('');
@@ -79,7 +81,7 @@ export default function ContactPage() {
     ]
       .filter(Boolean)
       .join('\n');
-    return `https://wa.me/${BUSINESS.whatsappNumber}?text=${encodeURIComponent(lines)}`;
+    return `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(lines)}`;
   };
 
   const buildMailtoLink = () => {
@@ -93,7 +95,7 @@ export default function ContactPage() {
       '',
       `Message:\n${formState.message || ''}`,
     ].join('\n');
-    return `mailto:${BUSINESS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:${business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const handleChange = (field) => (e) => {
@@ -150,9 +152,9 @@ export default function ContactPage() {
           service: '',
           eventDate: '',
           message: '',
-          website: '',
         });
         setTouched({});
+        setFormResetKey((k) => k + 1);
       } else {
         setStatus({
           type: 'fallback',
@@ -219,21 +221,8 @@ export default function ContactPage() {
               aria-label="Appointment inquiry form"
               className="mt-8 space-y-6"
             >
-              {/* Honeypot spam guard */}
-              <div className="visually-hidden" aria-hidden="true">
-                <label htmlFor={`${baseId}-website`}>Website</label>
-                <input
-                  id={`${baseId}-website`}
-                  type="text"
-                  name="website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={formState.website}
-                  onChange={handleChange('website')}
-                />
-              </div>
-
-              <div>
+              <div key={formResetKey} className="space-y-6">
+                <div>
                 <label
                   htmlFor={`${baseId}-name`}
                   className="block text-xs font-medium uppercase tracking-[0.18em] text-[#161412]"
@@ -404,6 +393,7 @@ export default function ContactPage() {
                   className="editorial-input mt-2 w-full border border-[#C8B49E] bg-[#FAF7F2] px-4 py-3 text-sm text-[#161412] placeholder:text-[#787068]"
                 />
               </div>
+              </div>
 
               {status.type === 'success' && (
                 <div
@@ -479,7 +469,7 @@ export default function ContactPage() {
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
                   <div>
                     <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">Address</dt>
-                    <dd className="mt-1 text-[#161412]">{BUSINESS.address}</dd>
+                    <dd className="mt-1 text-[#161412]">{business.address}</dd>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -487,8 +477,8 @@ export default function ContactPage() {
                   <div>
                     <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">Call</dt>
                     <dd className="mt-1">
-                      <a href={BUSINESS.phoneHref} className="font-medium text-[#161412] hover:text-[#8A6938]">
-                        {BUSINESS.phoneDisplay}
+                      <a href={business.phoneHref} className="font-medium text-[#161412] hover:text-[#8A6938]">
+                        {business.phoneDisplay}
                       </a>
                     </dd>
                   </div>
@@ -499,12 +489,12 @@ export default function ContactPage() {
                     <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">WhatsApp</dt>
                     <dd className="mt-1">
                       <a
-                        href={BUSINESS.whatsappUrl}
+                        href={business.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="font-medium text-[#161412] hover:text-[#8A6938]"
                       >
-                        {BUSINESS.whatsappDisplay}
+                        {business.whatsappDisplay}
                       </a>
                     </dd>
                   </div>
@@ -514,8 +504,8 @@ export default function ContactPage() {
                   <div>
                     <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">Email</dt>
                     <dd className="mt-1">
-                      <a href={BUSINESS.emailHref} className="text-[#161412] hover:text-[#8A6938]">
-                        {BUSINESS.email}
+                      <a href={business.emailHref} className="text-[#161412] hover:text-[#8A6938]">
+                        {business.email}
                       </a>
                     </dd>
                   </div>
@@ -524,14 +514,14 @@ export default function ContactPage() {
                   <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
                   <div>
                     <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">Hours</dt>
-                    <dd className="mt-1 text-[#161412]">{BUSINESS.hours}</dd>
+                    <dd className="mt-1 text-[#161412]">{business.hours}</dd>
                   </div>
                 </div>
               </dl>
 
               <div className="mt-7 border-t border-[#E6DACB] pt-6">
                 <a
-                  href={BUSINESS.social.instagram}
+                  href={business.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2.5 border border-[#161412] px-5 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#161412] transition-colors hover:bg-[#161412] hover:text-[#FAF7F2]"
@@ -544,7 +534,7 @@ export default function ContactPage() {
 
             <div className="overflow-hidden border border-[#E6DACB] bg-[#FAF7F2]">
               <iframe
-                src={BUSINESS.mapEmbedContact}
+                src={business.mapEmbedContact}
                 title="Richa Makeovers Agra location on Google Maps"
                 width="600"
                 height="340"

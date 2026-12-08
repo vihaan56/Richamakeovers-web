@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 export default function LightboxDialog({ items, currentIndex, onClose, onNavigate }) {
   const dialogRef = useRef(null);
   const pointerStartedOutside = useRef(false);
+  const touchStartX = useRef(null);
   const isOpen = currentIndex !== null && currentIndex >= 0 && currentIndex < items.length;
   const current = isOpen ? items[currentIndex] : null;
 
@@ -79,13 +80,29 @@ export default function LightboxDialog({ items, currentIndex, onClose, onNavigat
       {current && (
         <div
           data-lightbox-frame
+          onTouchStart={(e) => {
+            touchStartX.current = e.changedTouches?.[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null || items.length <= 1) return;
+            const endX = e.changedTouches?.[0]?.clientX ?? touchStartX.current;
+            const delta = endX - touchStartX.current;
+            touchStartX.current = null;
+            if (Math.abs(delta) > 45) {
+              onNavigate(
+                delta < 0
+                  ? (currentIndex + 1) % items.length
+                  : (currentIndex - 1 + items.length) % items.length
+              );
+            }
+          }}
           className="relative flex flex-col items-center bg-[#161412] p-3 shadow-2xl sm:p-5"
         >
           <div className="mb-3 flex w-full items-center justify-between gap-4 border-b border-[#FAF7F2]/10 pb-3">
             <div>
-              <h1 id="lightbox-title" className="font-serif text-xl font-medium text-[#FAF7F2] sm:text-2xl">
+              <h2 id="lightbox-title" className="font-serif text-xl font-medium text-[#FAF7F2] sm:text-2xl">
                 {current.title || 'Bridal Portfolio'}
-              </h1>
+              </h2>
               {current.category && (
                 <p className="text-[11px] uppercase tracking-[0.2em] text-[#C8B49E]">
                   {current.category} · {currentIndex + 1} / {items.length}

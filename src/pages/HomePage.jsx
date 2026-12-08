@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -22,26 +22,90 @@ import {
 } from '../animations/variants';
 import SectionHeading from '../components/SectionHeading';
 import LightboxDialog from '../components/LightboxDialog';
+import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import {
-  BUSINESS,
   PRICING_PACKAGES,
   SERVICES,
   TESTIMONIALS,
   WHY_CHOOSE,
 } from '../data/siteData';
 import { ABOUT_IMAGES, HERO_IMAGE, PORTFOLIO_ITEMS } from '../data/portfolioData';
+import { loadPortfolioData } from '../lib/sanityClient';
+import { useStudioSettings } from '../hooks/useStudioSettings';
+import { useHeroLuxuryMotion } from '../hooks/useLuxuryMotion';
 
 const HOME_CATEGORIES = ['All', 'Bridal', 'Engagement & Reception', 'Party & Glam'];
 
 export default function HomePage() {
+  const { business } = useStudioSettings();
+  const heroRef = useRef(null);
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [reviewProof, setReviewProof] = useState(null);
+  const [portfolioItems, setPortfolioItems] = useState(PORTFOLIO_ITEMS);
+  const [portraitTilt, setPortraitTilt] = useState({ rx: 0, ry: 0 });
+  const [canHoverTilt, setCanHoverTilt] = useState(false);
+
+  useHeroLuxuryMotion(heroRef);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setCanHoverTilt(mq.matches && !rm.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    rm.addEventListener?.('change', sync);
+    return () => {
+      mq.removeEventListener?.('change', sync);
+      rm.removeEventListener?.('change', sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    loadPortfolioData().then((items) => {
+      if (active && Array.isArray(items) && items.length > 0) {
+        setPortfolioItems(
+          items.map((item) => ({
+            id: item._id || item.slug?.current || item.title,
+            src: item.image?.asset?.url || item.src,
+            fullSrc: item.image?.asset?.fullUrl || item.image?.asset?.url || item.fullSrc || item.src,
+            alt: item.image?.alt || item.alt || item.title,
+            category: item.category,
+            title: item.title,
+            width: item.image?.asset?.metadata?.dimensions?.width || item.width,
+            height: item.image?.asset?.metadata?.dimensions?.height || item.height,
+          }))
+        );
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handlePortraitPointerMove = (e) => {
+    if (!canHoverTilt) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+    const py = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+    setPortraitTilt({
+      rx: Number((-py * 6).toFixed(2)),
+      ry: Number((px * 7).toFixed(2)),
+    });
+  };
+
+  const resetPortraitTilt = () => {
+    if (portraitTilt.rx !== 0 || portraitTilt.ry !== 0) {
+      setPortraitTilt({ rx: 0, ry: 0 });
+    }
+  };
 
   const featuredPortfolio =
     activeCategory === 'All'
-      ? PORTFOLIO_ITEMS.slice(0, 8)
-      : PORTFOLIO_ITEMS.filter((item) => item.category === activeCategory).slice(0, 8);
+      ? portfolioItems.slice(0, 8)
+      : portfolioItems.filter((item) => item.category === activeCategory).slice(0, 8);
 
   const lightboxItems = reviewProof
     ? [
@@ -61,18 +125,23 @@ export default function HomePage() {
 
   return (
     <>
-      {/* A. HERO SECTION */}
-      <section className="relative isolate overflow-hidden bg-[#161412] text-[#FAF7F2]">
-        <div className="mx-auto grid min-h-[88svh] max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-16">
+      {/* A. CINEMATIC BRIDAL HERO SECTION */}
+      <section
+        ref={heroRef}
+        className="relative isolate overflow-hidden bg-[#161412] text-[#FAF7F2]"
+      >
+        <AmbientFloralLayer variant="hero" />
+
+        <div className="relative z-10 mx-auto grid min-h-[82svh] max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:min-h-[88svh] lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-16">
           <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-6">
             <motion.span
               variants={fadeIn}
               initial={false}
               animate="visible"
               custom={0.05}
-              className="inline-flex items-center gap-2 border border-[#B08D57]/40 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.26em] text-[#D9B982]"
+              className="inline-flex items-center gap-2 border border-[#B08D57]/45 bg-[#161412]/60 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.24em] text-[#D9B982] backdrop-blur-xs"
             >
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Agra&apos;s Bespoke Bridal Atelier
             </motion.span>
 
@@ -81,7 +150,7 @@ export default function HomePage() {
               initial={false}
               animate="visible"
               custom={0.12}
-              className="mt-6 font-serif text-4xl leading-[1.06] font-medium tracking-tight text-[#FAF7F2] sm:text-6xl lg:text-[4.1rem]"
+              className="mt-5 font-serif text-4xl leading-[1.06] font-medium tracking-tight text-[#FAF7F2] sm:mt-6 sm:text-6xl lg:text-[4.1rem]"
             >
               Richamakeovers
               <span className="mt-2 block text-2xl font-normal italic text-[#D9B982] sm:text-3xl lg:text-4xl">
@@ -94,7 +163,7 @@ export default function HomePage() {
               initial={false}
               animate="visible"
               custom={0.22}
-              className="mt-6 max-w-xl text-sm leading-relaxed text-[#E6DACB] sm:text-base"
+              className="mt-5 max-w-xl text-sm leading-relaxed text-[#E6DACB] sm:mt-6 sm:text-base"
             >
               Top-rated bridal makeup artist in Agra providing professional bridal, engagement,
               and party makeup services. Expert in HD and long-lasting makeup for all skin
@@ -107,42 +176,42 @@ export default function HomePage() {
               initial={false}
               animate="visible"
               custom={0.32}
-              className="mt-9 flex flex-wrap items-center gap-4"
+              className="mt-8 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
             >
               <Link
                 to="/contact/"
-                className="inline-flex min-h-12 items-center gap-2.5 bg-[#B08D57] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#161412] transition-colors duration-300 hover:bg-[#D9B982]"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-[#B08D57] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#161412] transition-colors duration-300 hover:bg-[#D9B982]"
               >
-                <Calendar className="h-4 w-4" aria-hidden="true" />
+                <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Book Your Appointment
               </Link>
               <Link
                 to="/portfolio/"
-                className="inline-flex min-h-12 items-center gap-2.5 border border-[#FAF7F2]/35 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#FAF7F2] transition-colors duration-300 hover:border-[#D9B982] hover:text-[#D9B982]"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 border border-[#FAF7F2]/35 bg-[#161412]/40 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#FAF7F2] transition-colors duration-300 hover:border-[#D9B982] hover:text-[#D9B982]"
               >
                 Explore Portfolio
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
             </motion.div>
 
             <motion.div
               variants={fadeIn}
-              initial="hidden"
+              initial={false}
               animate="visible"
               custom={0.42}
-              className="mt-10 grid w-full max-w-lg grid-cols-3 gap-4 border-t border-[#FAF7F2]/15 pt-6 text-xs"
+              className="mt-9 grid w-full max-w-lg grid-cols-3 gap-3 border-t border-[#FAF7F2]/15 pt-6 text-xs sm:mt-10 sm:gap-4"
             >
               <div>
-                <p className="font-serif text-xl text-[#D9B982] sm:text-2xl">₹18,000/-</p>
-                <p className="mt-0.5 text-[#C8B49E]">Studio Bridal</p>
+                <p className="font-serif text-lg text-[#D9B982] sm:text-2xl">₹18,000/-</p>
+                <p className="mt-0.5 text-[11px] text-[#C8B49E] sm:text-xs">Studio Bridal</p>
               </div>
               <div>
-                <p className="font-serif text-xl text-[#D9B982] sm:text-2xl">HD &amp; Airbrush</p>
-                <p className="mt-0.5 text-[#C8B49E]">All Skin Types</p>
+                <p className="font-serif text-lg text-[#D9B982] sm:text-2xl">HD &amp; Airbrush</p>
+                <p className="mt-0.5 text-[11px] text-[#C8B49E] sm:text-xs">All Skin Types</p>
               </div>
               <div>
-                <p className="font-serif text-xl text-[#D9B982] sm:text-2xl">10 AM – 10 PM</p>
-                <p className="mt-0.5 text-[#C8B49E]">Open All Days</p>
+                <p className="font-serif text-lg text-[#D9B982] sm:text-2xl">10 AM – 10 PM</p>
+                <p className="mt-0.5 text-[11px] text-[#C8B49E] sm:text-xs">Open All Days</p>
               </div>
             </motion.div>
           </div>
@@ -154,7 +223,20 @@ export default function HomePage() {
             custom={0.1}
             className="order-1 lg:order-2 lg:col-span-6"
           >
-            <div className="relative mx-auto aspect-[3/4] max-w-md overflow-hidden border border-[#B08D57]/30 bg-[#231F1B] lg:max-w-lg">
+            <div
+              data-hero-portrait
+              onPointerMove={handlePortraitPointerMove}
+              onPointerLeave={resetPortraitTilt}
+              style={
+                canHoverTilt
+                  ? {
+                      transform: `perspective(1200px) rotateX(${portraitTilt.rx}deg) rotateY(${portraitTilt.ry}deg)`,
+                      transition: 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
+                    }
+                  : undefined
+              }
+              className="relative mx-auto aspect-[3/4] max-w-sm overflow-hidden border border-[#B08D57]/35 bg-[#231F1B] shadow-2xl sm:max-w-md lg:max-w-lg"
+            >
               <img
                 src={HERO_IMAGE.src}
                 alt={HERO_IMAGE.alt}
@@ -167,11 +249,14 @@ export default function HomePage() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161412]/50 via-transparent to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161412]/55 via-transparent to-transparent"
               />
-              <div className="absolute right-4 bottom-4 left-4 border border-[#FAF7F2]/20 bg-[#161412]/75 px-4 py-3 backdrop-blur-sm">
-                <p className="text-[10px] uppercase tracking-[0.24em] text-[#D9B982]">
-                  {BUSINESS.promoBanner}
+              <div
+                data-hero-badge
+                className="absolute right-3 bottom-3 left-3 border border-[#FAF7F2]/25 bg-[#161412]/80 px-4 py-3 backdrop-blur-sm sm:right-4 sm:bottom-4 sm:left-4"
+              >
+                <p className="text-[10px] uppercase tracking-[0.22em] text-[#D9B982]">
+                  {business.promoBanner}
                 </p>
               </div>
             </div>
@@ -180,8 +265,8 @@ export default function HomePage() {
       </section>
 
       {/* B. ABOUT RICHA */}
-      <section className="bg-[#FAF7F2] py-20 lg:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
+      <section className="bg-[#FAF7F2] py-16 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
           <motion.div
             variants={imageReveal}
             initial="hidden"
@@ -189,7 +274,7 @@ export default function HomePage() {
             viewport={VIEWPORT_ONCE}
             className="lg:col-span-5"
           >
-            <div className="relative aspect-[3/4] overflow-hidden border border-[#E6DACB] bg-[#F3ECE1] p-3">
+            <div className="editorial-photo-wrap relative aspect-[3/4] overflow-hidden border border-[#E6DACB] bg-[#F3ECE1] p-3">
               <img
                 src={ABOUT_IMAGES.primary.src}
                 alt={ABOUT_IMAGES.primary.alt}
@@ -232,7 +317,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-6">
+            <div className="mt-8 flex flex-wrap items-center gap-4 sm:gap-6">
               <Link
                 to="/about/"
                 className="inline-flex min-h-11 items-center gap-2 border border-[#161412] px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#161412] transition-colors duration-300 hover:bg-[#161412] hover:text-[#FAF7F2]"
@@ -242,7 +327,7 @@ export default function HomePage() {
               </Link>
               <Link
                 to="/contact/"
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A6938] underline decoration-[#B08D57] underline-offset-8 transition-colors hover:text-[#161412]"
+                className="inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.2em] text-[#8A6938] underline decoration-[#B08D57] underline-offset-8 transition-colors hover:text-[#161412]"
               >
                 Schedule a Studio Consultation
               </Link>
@@ -252,7 +337,7 @@ export default function HomePage() {
       </section>
 
       {/* C. MAKEUP SERVICES */}
-      <section className="border-y border-[#E6DACB] bg-[#F3ECE1]/60 py-20 lg:py-28">
+      <section className="border-y border-[#E6DACB] bg-[#F3ECE1]/60 py-16 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
             eyebrow="Curated Services"
@@ -265,14 +350,18 @@ export default function HomePage() {
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT_ONCE}
-            className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+            className="mt-12 grid gap-6 sm:mt-14 md:grid-cols-2 lg:grid-cols-3"
           >
             {SERVICES.map((service) => (
               <motion.article
                 key={service.id}
                 variants={fadeUp}
-                className="flex flex-col justify-between border border-[#E6DACB] bg-[#FAF7F2] p-8 transition-colors duration-300 hover:border-[#B08D57]"
+                className="luxury-card group relative flex flex-col justify-between border border-[#E6DACB] bg-[#FAF7F2] p-7 sm:p-8 hover:border-[#B08D57]"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 right-0 left-0 h-0.5 origin-left scale-x-0 bg-[#B08D57] transition-transform duration-500 group-hover:scale-x-100"
+                />
                 <div>
                   <div className="flex items-center justify-between gap-4">
                     <img
@@ -301,7 +390,7 @@ export default function HomePage() {
                 <div className="mt-6 border-t border-[#E6DACB]/70 pt-4">
                   <Link
                     to="/contact/"
-                    className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#161412] transition-colors hover:text-[#8A6938]"
+                    className="inline-flex min-h-11 items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#161412] transition-colors hover:text-[#8A6938]"
                   >
                     Inquire Now
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -317,7 +406,7 @@ export default function HomePage() {
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT_ONCE}
-            className="mt-14 border border-[#E6DACB] bg-[#161412] p-8 text-[#FAF7F2] lg:p-10"
+            className="mt-12 border border-[#E6DACB] bg-[#161412] p-7 text-[#FAF7F2] sm:mt-14 lg:p-10"
           >
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div>
@@ -330,7 +419,7 @@ export default function HomePage() {
               </div>
               <Link
                 to="/prices/"
-                className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#D9B982] hover:underline"
+                className="inline-flex min-h-11 items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#D9B982] hover:underline"
               >
                 View Full Pricing Details
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -351,9 +440,9 @@ export default function HomePage() {
       </section>
 
       {/* D. BRIDAL PORTFOLIO */}
-      <section className="bg-[#FAF7F2] py-20 lg:py-28">
+      <section className="bg-[#FAF7F2] py-16 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col items-center justify-between gap-8 lg:flex-row lg:items-end">
+          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end lg:gap-8">
             <SectionHeading
               align="left"
               eyebrow="Editorial Lookbook"
@@ -368,7 +457,7 @@ export default function HomePage() {
                   type="button"
                   onClick={() => setActiveCategory(category)}
                   aria-pressed={activeCategory === category}
-                  className={`min-h-10 px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
+                  className={`min-h-11 px-4 py-2 text-xs font-medium uppercase tracking-[0.15em] transition-colors ${
                     activeCategory === category
                       ? 'bg-[#161412] text-[#FAF7F2]'
                       : 'border border-[#E6DACB] bg-transparent text-[#4E4842] hover:border-[#161412] hover:text-[#161412]'
@@ -380,7 +469,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 lg:grid-cols-4">
             {featuredPortfolio.map((item, idx) => (
               <motion.button
                 key={item.id}
@@ -395,7 +484,7 @@ export default function HomePage() {
                   setLightboxIndex(idx);
                 }}
                 aria-label={`View ${item.title} — ${item.category}`}
-                className="editorial-photo-wrap group relative aspect-[3/4] overflow-hidden border border-[#E6DACB] bg-[#F3ECE1] text-left"
+                className="editorial-photo-wrap luxury-card group relative aspect-[3/4] overflow-hidden border border-[#E6DACB] bg-[#F3ECE1] text-left"
               >
                 <img
                   src={item.src}
@@ -405,17 +494,17 @@ export default function HomePage() {
                   loading="lazy"
                   className="h-full w-full object-cover object-top"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#161412]/85 via-[#161412]/35 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#D9B982]">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#161412]/88 via-[#161412]/45 to-transparent p-3 transition-opacity duration-300 sm:p-4 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100">
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#D9B982]">
                     {item.category}
                   </p>
-                  <p className="mt-0.5 font-serif text-lg text-[#FAF7F2]">{item.title}</p>
+                  <p className="mt-0.5 font-serif text-sm text-[#FAF7F2] sm:text-lg">{item.title}</p>
                 </div>
               </motion.button>
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-10 text-center sm:mt-12">
             <Link
               to="/portfolio/"
               className="inline-flex min-h-12 items-center gap-2.5 border border-[#161412] bg-[#161412] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#FAF7F2] transition-colors duration-300 hover:border-[#8A6938] hover:bg-[#8A6938]"
@@ -428,7 +517,7 @@ export default function HomePage() {
       </section>
 
       {/* E. WHY CHOOSE RICHA MAKEOVERS */}
-      <section className="border-y border-[#E6DACB] bg-[#F3ECE1] py-20 lg:py-28">
+      <section className="border-y border-[#E6DACB] bg-[#F3ECE1] py-16 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
             eyebrow="The Studio Standard"
@@ -436,7 +525,7 @@ export default function HomePage() {
             subtitle="An unhurried, detail-oriented experience built around skin comfort, authentic listening, and enduring finish."
           />
 
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 sm:mt-14 md:grid-cols-2 lg:grid-cols-4">
             {WHY_CHOOSE.map((reason, index) => (
               <motion.div
                 key={reason.title}
@@ -445,7 +534,7 @@ export default function HomePage() {
                 whileInView="visible"
                 viewport={VIEWPORT_ONCE}
                 custom={index * 0.08}
-                className="border border-[#E6DACB] bg-[#FAF7F2] p-7"
+                className="luxury-card border border-[#E6DACB] bg-[#FAF7F2] p-7"
               >
                 <span className="font-serif text-3xl text-[#B08D57]">0{index + 1}</span>
                 <h3 className="mt-4 font-serif text-2xl font-medium text-[#161412]">
@@ -456,13 +545,13 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-6 border border-[#B08D57]/40 bg-[#FAF7F2] px-8 py-8 sm:flex-row">
+          <div className="mt-12 flex flex-col items-start justify-between gap-6 border border-[#B08D57]/40 bg-[#FAF7F2] px-6 py-7 sm:flex-row sm:items-center sm:px-8 sm:py-8">
             <div>
               <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#8A6938]">
                 Limited Seasonal Offer
               </p>
               <p className="mt-1 font-serif text-2xl font-medium text-[#161412] sm:text-3xl">
-                {BUSINESS.promoBanner}
+                {business.promoBanner}
               </p>
             </div>
             <Link
@@ -477,7 +566,7 @@ export default function HomePage() {
       </section>
 
       {/* F. CLIENT TESTIMONIALS */}
-      <section className="bg-[#FAF7F2] py-20 lg:py-28">
+      <section className="bg-[#FAF7F2] py-16 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
             eyebrow="Verified Reviews"
@@ -485,7 +574,7 @@ export default function HomePage() {
             subtitle="Authentic 5-star reviews shared by real brides and makeup clients at Richa Makeovers in Agra."
           />
 
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 sm:mt-14 md:grid-cols-2 lg:grid-cols-3">
             {TESTIMONIALS.map((review, index) => (
               <motion.article
                 key={review.id}
@@ -494,7 +583,7 @@ export default function HomePage() {
                 whileInView="visible"
                 viewport={VIEWPORT_ONCE}
                 custom={(index % 3) * 0.07}
-                className="flex flex-col justify-between border border-[#E6DACB] bg-[#FAF7F2] p-7"
+                className="luxury-card flex flex-col justify-between border border-[#E6DACB] bg-[#FAF7F2] p-7"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
@@ -543,7 +632,7 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => setReviewProof(review)}
-                    className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8A6938] underline underline-offset-4 hover:text-[#161412]"
+                    className="inline-flex min-h-11 items-center px-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#8A6938] underline underline-offset-4 hover:text-[#161412]"
                   >
                     View Proof
                   </button>
@@ -555,9 +644,9 @@ export default function HomePage() {
       </section>
 
       {/* G. LOCATION AND CONTACT */}
-      <section className="border-t border-[#E6DACB] bg-[#F3ECE1]/60 py-20 lg:py-28">
-        <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
-          <div className="flex flex-col justify-between border border-[#E6DACB] bg-[#FAF7F2] p-8 sm:p-10 lg:col-span-5">
+      <section className="border-t border-[#E6DACB] bg-[#F3ECE1]/60 py-16 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:px-10">
+          <div className="flex flex-col justify-between border border-[#E6DACB] bg-[#FAF7F2] p-7 sm:p-10 lg:col-span-5">
             <div>
               <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#8A6938]">
                 Connect With Us
@@ -574,7 +663,7 @@ export default function HomePage() {
                     <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
                       Find Us Here
                     </dt>
-                    <dd className="mt-1 text-[#161412]">{BUSINESS.address}</dd>
+                    <dd className="mt-1 text-[#161412]">{business.address}</dd>
                   </div>
                 </div>
 
@@ -585,8 +674,8 @@ export default function HomePage() {
                       Give Us a Call
                     </dt>
                     <dd className="mt-1">
-                      <a href={BUSINESS.phoneHref} className="font-medium text-[#161412] hover:text-[#8A6938]">
-                        {BUSINESS.phoneDisplay}
+                      <a href={business.phoneHref} className="inline-flex min-h-11 items-center font-medium text-[#161412] hover:text-[#8A6938]">
+                        {business.phoneDisplay}
                       </a>
                     </dd>
                   </div>
@@ -599,8 +688,8 @@ export default function HomePage() {
                       Drop Us an Email
                     </dt>
                     <dd className="mt-1">
-                      <a href={BUSINESS.emailHref} className="text-[#161412] hover:text-[#8A6938]">
-                        {BUSINESS.email}
+                      <a href={business.emailHref} className="inline-flex min-h-11 items-center text-[#161412] hover:text-[#8A6938]">
+                        {business.email}
                       </a>
                     </dd>
                   </div>
@@ -612,7 +701,7 @@ export default function HomePage() {
                     <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
                       Our Hours
                     </dt>
-                    <dd className="mt-1 text-[#161412]">{BUSINESS.hours}</dd>
+                    <dd className="mt-1 text-[#161412]">{business.hours}</dd>
                   </div>
                 </div>
               </dl>
@@ -626,7 +715,7 @@ export default function HomePage() {
                 Book Appointment
               </Link>
               <a
-                href={BUSINESS.social.instagram}
+                href={business.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#161412] px-5 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#161412] transition-colors hover:bg-[#161412] hover:text-[#FAF7F2]"
@@ -637,15 +726,15 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="min-h-[340px] overflow-hidden border border-[#E6DACB] bg-[#FAF7F2] lg:col-span-7">
+          <div className="min-h-[320px] overflow-hidden border border-[#E6DACB] bg-[#FAF7F2] lg:col-span-7">
             <iframe
-              src={BUSINESS.mapEmbedHome}
+              src={business.mapEmbedHome}
               title="Richamakeovers Makeup Studio in Agra on Google Maps"
               width="800"
               height="520"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-full min-h-[340px] w-full border-0"
+              className="h-full min-h-[320px] w-full border-0"
             />
           </div>
         </div>

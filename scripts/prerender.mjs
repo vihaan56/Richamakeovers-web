@@ -12,6 +12,26 @@ const STATIC_ROUTES = ['/', '/about/', '/portfolio/', '/prices/', '/blog/', '/co
 
 async function prerender() {
   const template = await fs.readFile(path.join(distDir, 'index.html'), 'utf-8');
+
+  // Preserve a clean un-hydrated SPA shell for dynamic blog slugs
+  const spaShellHtml = template
+    .replace('<!--SEO_HEAD-->', '<title>Richa Makeovers</title>')
+    .replace('<!--SSR_OUTLET-->', '');
+  await fs.writeFile(path.join(distDir, 'app-shell.html'), spaShellHtml, 'utf-8');
+  console.log('Generated SPA shell -> dist/app-shell.html');
+
+  // Generate dedicated /admin/index.html shell (noindex, no hydration mismatch)
+  const adminShellHtml = template
+    .replace(
+      '<!--SEO_HEAD-->',
+      '<title>Studio Admin | Richa Makeovers</title>\n    <meta name="robots" content="noindex, nofollow" />'
+    )
+    .replace('<!--SSR_OUTLET-->', '');
+  const adminOutPath = path.join(distDir, 'admin', 'index.html');
+  await fs.mkdir(path.dirname(adminOutPath), { recursive: true });
+  await fs.writeFile(adminOutPath, adminShellHtml, 'utf-8');
+  console.log('Generated Admin shell -> dist/admin/index.html');
+
   const snapshot = JSON.parse(await fs.readFile(snapshotPath, 'utf-8').catch(() => '{"posts":[]}'));
   const publishedPosts = Array.isArray(snapshot.posts)
     ? snapshot.posts.filter((p) => p?.slug && !String(p._id || '').startsWith('drafts.'))

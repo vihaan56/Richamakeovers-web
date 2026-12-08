@@ -3,8 +3,32 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": true,
   "redirects": [
+    {
+      "source": "/about",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/prices",
+      "destination": "/prices/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/",
+      "permanent": true
+    },
     {
       "source": "/sitemap_index.xml",
       "destination": "/sitemap.xml",
@@ -38,8 +62,40 @@
   ],
   "rewrites": [
     {
+      "source": "/api/:route(blog|portfolio|site)",
+      "destination": "/api/public?route=:route"
+    },
+    {
+      "source": "/api/admin/:route(login|logout|session)",
+      "destination": "/api/admin/auth?route=:route"
+    },
+    {
+      "source": "/api/admin/:route(blog|blog-categories|portfolio)",
+      "destination": "/api/admin/content?route=:route"
+    },
+    {
+      "source": "/api/admin/:route(inquiries|settings|database)",
+      "destination": "/api/admin/manage?route=:route"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/admin/index.html"
+    },
+    {
       "source": "/blog/:slug/",
-      "destination": "/index.html"
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/app-shell.html"
     }
   ],
   "headers": [
@@ -58,6 +114,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
         }
       ]
     },

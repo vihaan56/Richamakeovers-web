@@ -1,17 +1,19 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Facebook, Youtube, MapPin, Phone, Mail, Clock } from 'lucide-react';
-import { BUSINESS, NAV_LINKS } from '../data/siteData';
+import { NAV_LINKS } from '../data/siteData';
+import { useStudioSettings } from '../hooks/useStudioSettings';
 
 export default function Footer() {
+  const { business } = useStudioSettings();
   return (
     <footer className="border-t border-[#E6DACB] bg-[#161412] text-[#F3ECE1]">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 pt-16 pb-24 sm:px-6 sm:pb-16 lg:px-10 lg:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link to="/" className="inline-flex items-center gap-3">
               <img
-                src={BUSINESS.logo.src}
-                alt={BUSINESS.logo.alt}
+                src={business.logo.src}
+                alt={business.logo.alt}
                 width={48}
                 height={48}
                 loading="lazy"
@@ -19,7 +21,7 @@ export default function Footer() {
               />
               <div>
                 <p className="font-serif text-2xl font-semibold tracking-wide text-[#FAF7F2]">
-                  {BUSINESS.brandName}
+                  {business.brandName}
                 </p>
                 <p className="text-[11px] uppercase tracking-[0.22em] text-[#C8B49E]">
                   Agra Bridal Makeup Studio
@@ -63,29 +65,29 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-[#C8B49E]">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#B08D57]" aria-hidden="true" />
-                <span>{BUSINESS.address}</span>
+                <span>{business.address}</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-[#B08D57]" aria-hidden="true" />
                 <a
-                  href={BUSINESS.phoneHref}
+                  href={business.phoneHref}
                   className="transition-colors hover:text-[#FAF7F2]"
                 >
-                  {BUSINESS.phoneDisplay}
+                  {business.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 shrink-0 text-[#B08D57]" aria-hidden="true" />
                 <a
-                  href={BUSINESS.emailHref}
+                  href={business.emailHref}
                   className="transition-colors hover:text-[#FAF7F2]"
                 >
-                  {BUSINESS.email}
+                  {business.email}
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Clock className="h-4 w-4 shrink-0 text-[#B08D57]" aria-hidden="true" />
-                <span>{BUSINESS.hours}</span>
+                <span>{business.hours}</span>
               </li>
             </ul>
           </div>
@@ -97,7 +99,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-[#C8B49E]">
               <li>
                 <a
-                  href={BUSINESS.social.instagram}
+                  href={business.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FAF7F2]"
@@ -108,7 +110,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={BUSINESS.social.facebook}
+                  href={business.social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FAF7F2]"
@@ -119,7 +121,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={BUSINESS.social.youtube}
+                  href={business.social.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FAF7F2]"
