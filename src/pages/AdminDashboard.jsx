@@ -183,7 +183,7 @@ export default function AdminDashboard({ onLogout }) {
       const json = await apiFetch(`${API_BASE}/blog`);
       setBlogItems(json.posts || []);
     } catch (err) {
-      console.error('Failed to load blog posts:', err);
+      showNotice(err.message || 'Could not load blog posts.', 'error');
     }
   }
 
@@ -192,7 +192,7 @@ export default function AdminDashboard({ onLogout }) {
       const json = await apiFetch(`${API_BASE}/blog-categories`);
       setBlogCategories(json.categories || []);
     } catch (err) {
-      console.error('Failed to load blog categories:', err);
+      showNotice(err.message || 'Could not load blog categories.', 'error');
     }
   }
 
@@ -211,7 +211,7 @@ export default function AdminDashboard({ onLogout }) {
       setDbStats(json.stats || null);
       setMediaAssets(json.mediaAssets || []);
     } catch (err) {
-      console.error('Failed to load database stats:', err);
+      showNotice(err.message || 'Could not load database stats.', 'error');
     }
   }
 
@@ -220,7 +220,7 @@ export default function AdminDashboard({ onLogout }) {
       const json = await apiFetch(`${API_BASE}/settings`);
       setStudioSettings(json.settings || null);
     } catch (err) {
-      console.error('Failed to load settings:', err);
+      showNotice(err.message || 'Could not load studio settings.', 'error');
     }
   }
 
@@ -753,7 +753,7 @@ export default function AdminDashboard({ onLogout }) {
                 Richa Makeovers · Studio
               </h1>
               <p className="text-xs uppercase tracking-[0.22em] text-[#8A6938]">
-                Owner dashboard — portfolio, blog, inquiries &amp; SQLite database
+                Owner dashboard — portfolio, blog, inquiries &amp; Turso database
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -1600,7 +1600,7 @@ export default function AdminDashboard({ onLogout }) {
                   Client Booking Inquiries ({inquiries.length})
                 </h2>
                 <p className="text-xs text-[#787068]">
-                  Every submission from the /contact/ appointment form is stored in SQLite here.
+                  Every submission from the /contact/ appointment form is stored in Turso here.
                 </p>
               </div>
               <button
@@ -1694,7 +1694,7 @@ export default function AdminDashboard({ onLogout }) {
                     Website Database Overview
                   </h2>
                   <p className="text-xs uppercase tracking-[0.2em] text-[#8A6938]">
-                    {dbStats?.engine || 'SQLite'} · {dbStats?.dbPath || 'data/richamakeovers.db'}
+                    {dbStats?.engine || 'Turso (libSQL)'} · {dbStats?.dbPath || 'Turso Cloud'}
                     {dbStats?.fileSizeBytes
                       ? ` (${Math.max(1, Math.round(dbStats.fileSizeBytes / 1024))} KB)`
                       : ''}
@@ -1716,7 +1716,11 @@ export default function AdminDashboard({ onLogout }) {
                   <StatCard label="Categories" value={dbStats.counts.categories} sub="Blog topics" />
                   <StatCard label="Inquiries" value={dbStats.counts.inquiries} sub={`${dbStats.counts.newInquiries} new`} />
                   <StatCard label="Media Assets" value={dbStats.counts.mediaAssets} sub="Uploaded files" />
-                  <StatCard label="Storage Engine" value="SQLite" sub="ACID Persistent DB" />
+                  <StatCard
+                    label="Storage Engine"
+                    value={dbStats.engine?.includes('Turso') ? 'Turso' : 'libSQL'}
+                    sub="Cloud Edge DB"
+                  />
                 </div>
               )}
             </section>

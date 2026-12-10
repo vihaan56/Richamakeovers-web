@@ -419,6 +419,12 @@ export default function BlogArticlePage() {
             </div>
             <div className="flex flex-wrap gap-3">
               <Link
+                to="/portfolio/"
+                className="inline-flex min-h-11 items-center gap-2 border border-[#FAF7F2]/35 px-5 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] hover:border-[#D9B982] hover:text-[#D9B982]"
+              >
+                Explore Portfolio
+              </Link>
+              <Link
                 to="/contact/"
                 className="inline-flex min-h-11 items-center gap-2 bg-[#B08D57] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#161412] hover:bg-[#D9B982]"
               >

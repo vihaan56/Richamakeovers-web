@@ -180,6 +180,18 @@ export default function PricesPage() {
                   Ask on WhatsApp
                 </a>
                 <Link
+                  to="/portfolio/"
+                  className="inline-flex min-h-11 items-center gap-2 border border-[#E6DACB] bg-[#FAF7F2] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#161412] hover:border-[#161412]"
+                >
+                  Explore Bridal Portfolio
+                </Link>
+                <Link
+                  to="/blog/hd-vs-airbrush-makeup/"
+                  className="inline-flex min-h-11 items-center gap-2 border border-[#E6DACB] bg-[#FAF7F2] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#8A6938] hover:border-[#8A6938]"
+                >
+                  HD vs Airbrush Guide
+                </Link>
+                <Link
                   to="/contact/"
                   className="inline-flex min-h-11 items-center gap-2 bg-[#161412] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] hover:bg-[#8A6938]"
                 >

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   AlertCircle,
@@ -519,7 +519,7 @@ export default function ContactPage() {
                 </div>
               </dl>
 
-              <div className="mt-7 border-t border-[#E6DACB] pt-6">
+              <div className="mt-7 space-y-3 border-t border-[#E6DACB] pt-6">
                 <a
                   href={business.social.instagram}
                   target="_blank"
@@ -529,6 +529,20 @@ export default function ContactPage() {
                   <Instagram className="h-4 w-4" aria-hidden="true" />
                   Follow @richa_makeovers_ on Instagram
                 </a>
+                <div className="grid grid-cols-2 gap-3 pt-1">
+                  <Link
+                    to="/portfolio/"
+                    className="inline-flex min-h-11 items-center justify-center border border-[#E6DACB] bg-[#FAF7F2] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#4E4842] hover:border-[#161412] hover:text-[#161412]"
+                  >
+                    View Portfolio
+                  </Link>
+                  <Link
+                    to="/prices/"
+                    className="inline-flex min-h-11 items-center justify-center border border-[#E6DACB] bg-[#FAF7F2] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#4E4842] hover:border-[#161412] hover:text-[#161412]"
+                  >
+                    Studio Prices
+                  </Link>
+                </div>
               </div>
             </div>
 

@@ -32,12 +32,14 @@ export default async function handler(req, res) {
 
     if (route === 'blog') {
       if (req.method === 'GET') {
-        const posts = listPosts({ publishedOnly: false });
-        const categories = listCategories();
+        const [posts, categories] = await Promise.all([
+          listPosts({ publishedOnly: false }),
+          listCategories(),
+        ]);
         return res.status(200).json({ ok: true, posts, categories });
       }
       if (req.method === 'POST') {
-        const post = createPost(body);
+        const post = await createPost(body);
         return res.status(200).json({ ok: true, post });
       }
       if (req.method === 'PATCH') {
@@ -45,7 +47,7 @@ export default async function handler(req, res) {
         if (!_id) {
           return res.status(400).json({ ok: false, error: 'Post ID is required.' });
         }
-        const post = updatePost(_id, patch);
+        const post = await updatePost(_id, patch);
         return res.status(200).json({ ok: true, post });
       }
       if (req.method === 'DELETE') {
@@ -53,17 +55,17 @@ export default async function handler(req, res) {
         if (!_id) {
           return res.status(400).json({ ok: false, error: 'Post ID is required.' });
         }
-        deletePost(_id);
+        await deletePost(_id);
         return res.status(200).json({ ok: true });
       }
     }
 
     if (route === 'blog-categories') {
       if (req.method === 'GET') {
-        return res.status(200).json({ ok: true, categories: listCategories() });
+        return res.status(200).json({ ok: true, categories: await listCategories() });
       }
       if (req.method === 'POST') {
-        const category = createCategory(body);
+        const category = await createCategory(body);
         return res.status(200).json({ ok: true, category });
       }
       if (req.method === 'PATCH') {
@@ -71,7 +73,7 @@ export default async function handler(req, res) {
         if (!_id) {
           return res.status(400).json({ ok: false, error: 'Category ID is required.' });
         }
-        const category = updateCategory(_id, patch);
+        const category = await updateCategory(_id, patch);
         return res.status(200).json({ ok: true, category });
       }
       if (req.method === 'DELETE') {
@@ -79,18 +81,18 @@ export default async function handler(req, res) {
         if (!_id) {
           return res.status(400).json({ ok: false, error: 'Category ID is required.' });
         }
-        deleteCategory(_id);
+        await deleteCategory(_id);
         return res.status(200).json({ ok: true });
       }
     }
 
     if (route === 'portfolio') {
       if (req.method === 'GET') {
-        const items = listPortfolioItems({ publishedOnly: false });
+        const items = await listPortfolioItems({ publishedOnly: false });
         return res.status(200).json({ ok: true, items });
       }
       if (req.method === 'POST') {
-        const item = createPortfolioItem(body);
+        const item = await createPortfolioItem(body);
         return res.status(200).json({ ok: true, item });
       }
       if (req.method === 'PATCH') {
@@ -98,7 +100,7 @@ export default async function handler(req, res) {
         if (!_id) {
           return res.status(400).json({ ok: false, error: 'Document ID is required.' });
         }
-        const item = updatePortfolioItem(_id, patch);
+        const item = await updatePortfolioItem(_id, patch);
         return res.status(200).json({ ok: true, item });
       }
       if (req.method === 'DELETE') {
@@ -106,7 +108,7 @@ export default async function handler(req, res) {
         if (!_id) {
           return res.status(400).json({ ok: false, error: 'Document ID is required.' });
         }
-        deletePortfolioItem(_id);
+        await deletePortfolioItem(_id);
         return res.status(200).json({ ok: true });
       }
     }

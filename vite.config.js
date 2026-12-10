@@ -6,16 +6,25 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 
-// Load .env into process.env for server-side API handlers
-const env = loadEnv('', process.cwd(), '');
-Object.entries(env).forEach(([key, value]) => {
-  if (process.env[key] === undefined) {
-    process.env[key] = value;
+// Load .env into process.env for server-side API handlers without overwriting non-empty shell vars
+const shellEnvKeys = new Set(
+  Object.keys(process.env).filter((key) => Boolean(process.env[key]?.trim()))
+);
+
+function syncLocalEnv() {
+  const env = loadEnv('', process.cwd(), '');
+  for (const [key, value] of Object.entries(env)) {
+    if (!shellEnvKeys.has(key) && value !== undefined) {
+      process.env[key] = value;
+    }
   }
-});
+}
+
+syncLocalEnv();
 
 function localApiPlugin() {
   const apiDir = path.resolve(process.cwd(), 'api');
+  const envFiles = ['.env', '.env.local'].map((file) => path.resolve(process.cwd(), file));
   const routeRewrites = {
     blog: { file: 'public.js', route: 'blog' },
     portfolio: { file: 'public.js', route: 'portfolio' },
@@ -34,7 +43,19 @@ function localApiPlugin() {
   return {
     name: 'local-api-plugin',
     configureServer(server) {
+      server.watcher.add(envFiles);
+      const onEnvFileChange = (changedPath) => {
+        if (envFiles.includes(path.resolve(changedPath))) {
+          syncLocalEnv();
+        }
+      };
+      server.watcher.on('change', onEnvFileChange);
+      server.watcher.on('add', onEnvFileChange);
+
       server.middlewares.use('/api', async (req, res) => {
+        if (!process.env.TURSO_DATABASE_URL?.trim() || !process.env.ADMIN_PASSWORD?.trim()) {
+          syncLocalEnv();
+        }
         const [rawPathname, queryString = ''] = (req.url || '').split('?');
         const segments = rawPathname
           .replace(/^\/+|\/+$/g, '')

@@ -417,13 +417,22 @@ export default function HomePage() {
                   Transparent Studio Starting Rates
                 </h3>
               </div>
-              <Link
-                to="/prices/"
-                className="inline-flex min-h-11 items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#D9B982] hover:underline"
-              >
-                View Full Pricing Details
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-6">
+                <Link
+                  to="/prices/"
+                  className="inline-flex min-h-11 items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#D9B982] hover:underline"
+                >
+                  View Full Pricing Details
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/blog/"
+                  className="inline-flex min-h-11 items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#E6DACB] hover:text-[#D9B982] hover:underline"
+                >
+                  Read Bridal Beauty Guides
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
             <div className="mt-8 grid gap-6 border-t border-[#FAF7F2]/15 pt-8 md:grid-cols-3">

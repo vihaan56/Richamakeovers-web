@@ -45,6 +45,21 @@
       "permanent": true
     },
     {
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/elementor-hf/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug([a-z0-9-]+)",
+      "destination": "/blog/:slug/",
+      "permanent": true
+    },
+    {
       "source": "/feed/",
       "destination": "/blog/",
       "permanent": true

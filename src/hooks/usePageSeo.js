@@ -28,6 +28,11 @@ function applySeoToDocument(pathname, customPosts = null) {
 
   upsertMeta('name', 'description', seo.description);
   upsertMeta('name', 'keywords', seo.keywords);
+  upsertMeta(
+    'name',
+    'robots',
+    seo.robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+  );
   upsertMeta('property', 'og:type', seo.ogType);
   upsertMeta('property', 'og:title', seo.title);
   upsertMeta('property', 'og:description', seo.description);

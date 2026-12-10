@@ -136,7 +136,7 @@ export default async function handler(req, res) {
     fs.writeFileSync(filePath, parsed.data);
 
     const publicUrl = `/uploads/${parsed.folder}/${savedFilename}`;
-    recordMediaAsset({
+    await recordMediaAsset({
       filename: savedFilename,
       url: publicUrl,
       mimeType: parsed.mimeType,
@@ -157,7 +157,7 @@ export default async function handler(req, res) {
       const MAX_INLINE_BYTES = 750 * 1024;
       if (parsed.data.length <= MAX_INLINE_BYTES) {
         const dataUrl = `data:${parsed.mimeType};base64,${parsed.data.toString('base64')}`;
-        recordMediaAsset({
+        await recordMediaAsset({
           filename: savedFilename,
           url: dataUrl,
           mimeType: parsed.mimeType,
