@@ -11,7 +11,7 @@ import {
   MessageCircle,
   Share2,
 } from 'lucide-react';
-import PortableTextRenderer from '../components/PortableTextRenderer';
+import MarkdownRenderer from '../components/MarkdownRenderer';
 import { useStudioSettings } from '../hooks/useStudioSettings';
 import {
   calculateReadingTime,
@@ -315,7 +315,7 @@ export default function BlogArticlePage() {
         )}
 
         <div className={headings.length >= 2 ? 'lg:col-span-8 lg:order-1' : 'lg:col-span-8 lg:col-start-3'}>
-          <PortableTextRenderer body={article.body} />
+          <MarkdownRenderer content={article.body} />
 
           {/* Social Share Bar */}
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-y border-[#E6DACB] py-5">

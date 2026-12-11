@@ -27,6 +27,26 @@ function safeJsonParse(raw, fallback) {
   }
 }
 
+function parsePostBody(raw) {
+  if (!raw) return [];
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (!trimmed) return [];
+    if (trimmed.startsWith('[') || trimmed.startsWith('"')) {
+      const parsed = safeJsonParse(trimmed, null);
+      if (Array.isArray(parsed) || typeof parsed === 'string') return parsed;
+    }
+    return raw;
+  }
+  return Array.isArray(raw) ? raw : [];
+}
+
+function serializePostBody(body) {
+  if (typeof body === 'string') return JSON.stringify(body);
+  if (Array.isArray(body)) return JSON.stringify(body);
+  return '[]';
+}
+
 export function slugify(text) {
   return String(text || '')
     .toLowerCase()
@@ -442,7 +462,7 @@ function formatPostRow(row, categoriesBySlug) {
           }
         : null,
     },
-    body: safeJsonParse(row.body_json, []),
+    body: parsePostBody(row.body_json),
     isPublished: Boolean(row.is_published),
     isFeatured: Boolean(row.is_featured),
     isPopular: Boolean(row.is_popular),
@@ -705,7 +725,7 @@ export async function createPost(input) {
         input.author?.bio || 'Founder of Richa Makeovers in Agra, specializing in personalized bridal, HD, airbrush, and party makeup.',
         input.author?.instagram || 'https://www.instagram.com/richa_makeovers_/',
         input.author?.image?.asset?.url || '/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-03-at-16.04.20.webp',
-        JSON.stringify(Array.isArray(input.body) ? input.body : []),
+        serializePostBody(input.body),
         input.isPublished !== false ? 1 : 0,
         input.isFeatured === true ? 1 : 0,
         input.isPopular === true ? 1 : 0,
@@ -808,7 +828,7 @@ export async function updatePost(id, patch) {
         patch.author?.instagram ?? existing.author_instagram,
         patch.author?.image?.asset?.url ?? existing.author_image_url,
         patch.body !== undefined
-          ? JSON.stringify(Array.isArray(patch.body) ? patch.body : [])
+          ? serializePostBody(patch.body)
           : existing.body_json,
         patch.isPublished !== undefined ? (patch.isPublished ? 1 : 0) : existing.is_published,
         patch.isFeatured !== undefined ? (patch.isFeatured ? 1 : 0) : existing.is_featured,

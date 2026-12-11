@@ -20,8 +20,14 @@ import {
   Check,
   Copy,
   RefreshCw,
+  Eye,
 } from 'lucide-react';
-import { portableTextToPlain, textToPortableText } from '../lib/blogUtils';
+import MarkdownRenderer from '../components/MarkdownRenderer';
+import {
+  normalizeMarkdownContent,
+  portableTextToMarkdown,
+  textToPortableText,
+} from '../lib/blogUtils';
 import { refreshStudioSettings } from '../hooks/useStudioSettings';
 
 const API_BASE = '/api/admin';
@@ -101,6 +107,7 @@ export default function AdminDashboard({ onLogout }) {
   // Blog edit/add state
   const [editingBlogId, setEditingBlogId] = useState(null);
   const [rawJsonMode, setRawJsonMode] = useState(false);
+  const [blogEditorView, setBlogEditorView] = useState('split');
   const [blogForm, setBlogForm] = useState(emptyBlogForm);
 
   // Category creation state
@@ -319,7 +326,7 @@ export default function AdminDashboard({ onLogout }) {
     if (rawJsonMode) {
       try {
         const parsed = JSON.parse(blogForm.body || '[]');
-        setBlogForm((prev) => ({ ...prev, body: portableTextToPlain(parsed) }));
+        setBlogForm((prev) => ({ ...prev, body: portableTextToMarkdown(parsed) }));
         setRawJsonMode(false);
       } catch {
         showNotice('Current JSON is invalid; fix it or clear before switching to visual mode.', 'error');
@@ -334,6 +341,7 @@ export default function AdminDashboard({ onLogout }) {
   function startAddBlog() {
     setEditingBlogId(null);
     setRawJsonMode(false);
+    setBlogEditorView('split');
     setBlogForm({
       ...emptyBlogForm(),
       category: blogCategories[0]?.slug || '',
@@ -344,7 +352,7 @@ export default function AdminDashboard({ onLogout }) {
     setEditingBlogId(item._id);
     const bodyText = rawJsonMode
       ? JSON.stringify(item.body || [], null, 2)
-      : portableTextToPlain(item.body || []);
+      : portableTextToMarkdown(item.body || []);
     setBlogForm({
       title: item.title || '',
       slug: item.slug || '',
@@ -387,17 +395,17 @@ export default function AdminDashboard({ onLogout }) {
       return;
     }
 
-    let bodyBlocks = [];
+    let bodyContent = [];
     if (rawJsonMode) {
       try {
-        bodyBlocks = JSON.parse(blogForm.body);
-        if (!Array.isArray(bodyBlocks)) throw new Error('Body must be an array');
+        bodyContent = JSON.parse(blogForm.body);
+        if (!Array.isArray(bodyContent)) throw new Error('Body must be an array');
       } catch {
         showNotice('Body must be a valid Portable Text JSON array.', 'error');
         return;
       }
     } else {
-      bodyBlocks = textToPortableText(blogForm.body);
+      bodyContent = normalizeMarkdownContent(blogForm.body);
     }
 
     const mainImage = blogForm.mainImageUrl.trim()
@@ -432,7 +440,7 @@ export default function AdminDashboard({ onLogout }) {
           ? { alt: blogForm.authorName, asset: { url: blogForm.authorImageUrl } }
           : null,
       },
-      body: bodyBlocks,
+      body: bodyContent,
       isPublished: blogForm.isPublished,
       isFeatured: blogForm.isFeatured,
       isPopular: blogForm.isPopular,
@@ -1303,24 +1311,90 @@ export default function AdminDashboard({ onLogout }) {
                 </div>
 
                 <div className="sm:col-span-2 lg:col-span-3">
-                  <label className="block text-[11px] uppercase tracking-[0.2em] text-[#8A6938] mb-2">
-                    {rawJsonMode
-                      ? 'Article Body (Portable Text JSON Array) *'
-                      : 'Article Content * (Use ## for headings, ### for subheadings, > for quotes, - for bullets)'}
-                  </label>
-                  <textarea
-                    value={blogForm.body}
-                    onChange={(e) => setBlogForm((prev) => ({ ...prev, body: e.target.value }))}
-                    rows={10}
-                    placeholder={
-                      rawJsonMode
-                        ? '[{"_type":"block","style":"h2","children":[{"_key":"c1","text":"Heading"}]}]'
-                        : '## Preparing Your Skin Before the Wedding\n\nWrite your article paragraphs naturally here...\n\n- Hydrate morning and evening\n- Book your bridal trial 2 weeks ahead'
-                    }
-                    className={`w-full border border-[#C8B49E] bg-[#FAF7F2] px-4 py-3 text-sm text-[#161412] focus:outline-none focus:border-[#8A6938] ${
-                      rawJsonMode ? 'font-mono' : ''
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                    <label className="block text-[11px] uppercase tracking-[0.2em] text-[#8A6938]">
+                      {rawJsonMode
+                        ? 'Article Body (Portable Text JSON Array) *'
+                        : 'Article Content (Markdown) * — Supports #, ##, **bold**, *italic*, [links](url), lists, > quote, ---, tables, code'}
+                    </label>
+                    <div
+                      className="inline-flex border border-[#C8B49E] bg-[#FAF7F2]"
+                      role="group"
+                      aria-label="Article editor view mode"
+                    >
+                      {[
+                        { id: 'write', label: 'Write' },
+                        { id: 'split', label: 'Split' },
+                        { id: 'preview', label: 'Preview' },
+                      ].map((mode) => (
+                        <button
+                          key={mode.id}
+                          type="button"
+                          onClick={() => setBlogEditorView(mode.id)}
+                          aria-pressed={blogEditorView === mode.id}
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                            blogEditorView === mode.id
+                              ? 'bg-[#161412] text-[#FAF7F2]'
+                              : 'text-[#4E4842] hover:text-[#161412]'
+                          }`}
+                        >
+                          {mode.id === 'preview' && <Eye className="h-3 w-3" aria-hidden="true" />}
+                          {mode.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div
+                    className={`grid gap-4 ${
+                      blogEditorView === 'split' ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1'
                     }`}
-                  />
+                  >
+                    {blogEditorView !== 'preview' && (
+                      <textarea
+                        value={blogForm.body}
+                        onChange={(e) => setBlogForm((prev) => ({ ...prev, body: e.target.value }))}
+                        rows={12}
+                        placeholder={
+                          rawJsonMode
+                            ? '[{"_type":"block","style":"h2","children":[{"_key":"c1","text":"Heading"}]}]'
+                            : '## Bridal Makeup Guide\n\nWrite with **bold text**, *italics*, and clickable links like [Portfolio](https://richamakeovers.com/portfolio/).\n\n- First item\n- Second item\n\n> Tip from Richa Chhabra'
+                        }
+                        className={`w-full border border-[#C8B49E] bg-[#FAF7F2] px-4 py-3 text-sm text-[#161412] focus:outline-none focus:border-[#8A6938] ${
+                          rawJsonMode ? 'font-mono' : 'font-mono text-[13px]'
+                        }`}
+                      />
+                    )}
+
+                    {blogEditorView !== 'write' && (
+                      <div className="min-h-[280px] max-h-[420px] overflow-y-auto border border-[#C8B49E] bg-[#FAF7F2] px-5 py-4">
+                        <p className="mb-3 border-b border-[#E6DACB] pb-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8A6938]">
+                          Live Article Preview
+                        </p>
+                        {(() => {
+                          let previewSource = blogForm.body;
+                          if (rawJsonMode) {
+                            try {
+                              previewSource = JSON.parse(blogForm.body || '[]');
+                            } catch {
+                              return (
+                                <p className="text-xs text-[#9C2F2F]">
+                                  Enter valid Portable Text JSON to preview.
+                                </p>
+                              );
+                            }
+                          }
+                          return previewSource && String(previewSource).trim() ? (
+                            <MarkdownRenderer content={previewSource} />
+                          ) : (
+                            <p className="text-sm italic text-[#787068]">
+                              Start writing Markdown on the left to preview headings, bold text, links, lists, quotes, and tables here.
+                            </p>
+                          );
+                        })()}
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap gap-6 sm:col-span-2 lg:col-span-3 py-1">
