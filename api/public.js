@@ -7,11 +7,15 @@ import {
   listPortfolioItems,
   listPosts,
 } from './_lib/db.js';
+import {
+  buildPageSitemapXml,
+  buildSitemapIndexXml,
+  loadPublicSitemapData,
+} from './_lib/sitemap.js';
 
 export default async function handler(req, res) {
-  res.setHeader('Cache-Control', 'no-store');
-
   if (req.method !== 'GET') {
+    res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Allow', 'GET');
     return res.status(405).json({
       ok: false,
@@ -22,6 +26,21 @@ export default async function handler(req, res) {
   const route = getRequestRoute(req);
 
   try {
+    if (route === 'sitemap-index' || route === 'page-sitemap') {
+      const sitemapData = await loadPublicSitemapData();
+      const xml =
+        route === 'sitemap-index'
+          ? buildSitemapIndexXml(sitemapData)
+          : buildPageSitemapXml(sitemapData);
+
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      return res.status(200).end(xml);
+    }
+
+    res.setHeader('Cache-Control', 'no-store');
+
     if (route === 'blog') {
       const [posts, categories] = await Promise.all([
         listPosts({ publishedOnly: true }),

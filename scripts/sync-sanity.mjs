@@ -1,13 +1,12 @@
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listCategories, listPosts } from '../api/_lib/db.js';
+import { buildSitemapEntries } from '../api/_lib/sitemap.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const snapshotPath = path.join(rootDir, 'src/data/publishedPosts.json');
-const sitemapPath = path.join(rootDir, 'public/sitemap.xml');
 
 const PROJECT_ID = process.env.SANITY_PROJECT_ID || process.env.VITE_SANITY_PROJECT_ID || '';
 const DATASET = process.env.SANITY_DATASET || process.env.VITE_SANITY_DATASET || 'production';
@@ -105,93 +104,6 @@ async function querySanity(groq) {
   return data.result || [];
 }
 
-function getStableLastMod(files = [], fallbackDate = '2026-12-10') {
-  try {
-    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], {
-      cwd: rootDir,
-      encoding: 'utf-8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) {
-      return out;
-    }
-  } catch {
-    // Fall back cleanly when git history is unavailable (e.g., shallow build environment)
-  }
-  return fallbackDate;
-}
-
-function buildSitemapXml(publishedPosts = []) {
-  const validPosts = publishedPosts.filter(
-    (p) => p?.slug && !String(p._id || '').startsWith('drafts.')
-  );
-  const latestPostDate = validPosts.reduce((latest, p) => {
-    const d = String(p.updatedAt || p.publishedAt || '').slice(0, 10);
-    return d && d > latest ? d : latest;
-  }, '');
-
-  const coreUrls = [
-    {
-      loc: 'https://richamakeovers.com/',
-      lastmod: getStableLastMod(['src/pages/HomePage.jsx', 'src/data/siteData.js'], '2026-12-11'),
-      changefreq: 'weekly',
-      priority: '1.0',
-    },
-    {
-      loc: 'https://richamakeovers.com/about/',
-      lastmod: getStableLastMod(['src/pages/AboutPage.jsx', 'src/data/siteData.js'], '2026-12-08'),
-      changefreq: 'monthly',
-      priority: '0.8',
-    },
-    {
-      loc: 'https://richamakeovers.com/portfolio/',
-      lastmod: getStableLastMod(['src/pages/PortfolioPage.jsx', 'src/data/portfolioData.js'], '2026-12-08'),
-      changefreq: 'weekly',
-      priority: '0.9',
-    },
-    {
-      loc: 'https://richamakeovers.com/prices/',
-      lastmod: getStableLastMod(['src/pages/PricesPage.jsx', 'src/data/siteData.js'], '2026-12-08'),
-      changefreq: 'monthly',
-      priority: '0.8',
-    },
-    {
-      loc: 'https://richamakeovers.com/blog/',
-      lastmod:
-        latestPostDate ||
-        getStableLastMod(['src/pages/BlogIndexPage.jsx', 'src/data/posts.json'], '2026-12-08'),
-      changefreq: 'weekly',
-      priority: '0.9',
-    },
-    {
-      loc: 'https://richamakeovers.com/contact/',
-      lastmod: getStableLastMod(['src/pages/ContactPage.jsx', 'src/data/siteData.js'], '2026-12-08'),
-      changefreq: 'monthly',
-      priority: '0.8',
-    },
-  ];
-
-  const articleUrls = validPosts.map((p) => ({
-    loc: `https://richamakeovers.com/blog/${p.slug}/`,
-    lastmod: String(p.updatedAt || p.publishedAt || '2026-12-01').slice(0, 10),
-    changefreq: 'monthly',
-    priority: '0.7',
-  }));
-
-  const entries = [...coreUrls, ...articleUrls]
-    .map(
-      (u) => `  <url>
-    <loc>${u.loc}</loc>
-    <lastmod>${u.lastmod}</lastmod>
-    <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
-  </url>`
-    )
-    .join('\n');
-
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
-}
-
 async function readLocalJsonFallback() {
   const postsRaw = await fs.readFile(path.join(rootDir, 'src/data/posts.json'), 'utf-8').catch(() => '{}');
   const catsRaw = await fs.readFile(path.join(rootDir, 'src/data/categories.json'), 'utf-8').catch(() => '{}');
@@ -251,8 +163,10 @@ async function sync() {
     JSON.stringify({ generatedAt: new Date().toISOString(), categories, posts }, null, 2) + '\n',
     'utf-8'
   );
-  await fs.writeFile(sitemapPath, buildSitemapXml(posts), 'utf-8');
-  console.log(`Updated public/sitemap.xml (${6 + posts.length} URLs).`);
+  const sitemapEntries = buildSitemapEntries({ posts });
+  console.log(
+    `Validated dynamic sitemap entries for /sitemap_index.xml -> /page-sitemap.xml (${sitemapEntries.length} URLs).`
+  );
 }
 
 sync();
