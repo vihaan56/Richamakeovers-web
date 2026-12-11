@@ -33,7 +33,7 @@ export default async function handler(req, res) {
   // Always save inquiry into the website database first
   let savedInquiry = null;
   try {
-    savedInquiry = createInquiry({ name, phone, email, service, eventDate, message });
+    savedInquiry = await createInquiry({ name, phone, email, service, eventDate, message });
   } catch (err) {
     console.error('Failed to store contact inquiry:', err);
     return res.status(500).json({

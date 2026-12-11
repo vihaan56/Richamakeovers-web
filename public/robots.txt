@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
-Sitemap: https://richamakeovers.com/sitemap.xml
+Sitemap: https://richamakeovers.com/sitemap_index.xml

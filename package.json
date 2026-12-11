@@ -9,10 +9,12 @@
   "scripts": {
     "dev": "vite",
     "sync:sanity": "node scripts/sync-sanity.mjs",
+    "migrate:turso": "node scripts/migrate-sqlite-to-turso.mjs",
     "build": "node scripts/sync-sanity.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@libsql/client": "^0.18.0",
     "framer-motion": "^12.4.7",
     "gsap": "^3.15.1",
     "lucide-react": "^0.475.0",

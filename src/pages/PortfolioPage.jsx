@@ -62,7 +62,14 @@ export default function PortfolioPage() {
             </h1>
             <p className="mt-5 text-sm leading-relaxed text-[#4E4842] sm:text-base">
               Explore bridal, engagement, reception, and party makeovers crafted by Richa
-              Chhabra in Agra. Select any portrait to view full-resolution detail.
+              Chhabra in Agra. View{' '}
+              <Link
+                to="/prices/"
+                className="font-medium text-[#8A6938] underline decoration-[#B08D57] underline-offset-4 hover:text-[#161412]"
+              >
+                studio packages &amp; pricing
+              </Link>{' '}
+              or select any portrait below for full-resolution detail.
             </p>
           </motion.div>
 
@@ -174,13 +181,21 @@ export default function PortfolioPage() {
               {business.promoBanner}
             </h2>
           </div>
-          <Link
-            to="/contact/"
-            className="inline-flex min-h-12 shrink-0 items-center gap-2 bg-[#B08D57] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#161412] transition-colors hover:bg-[#D9B982]"
-          >
-            Book An Appointment
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              to="/prices/"
+              className="inline-flex min-h-12 shrink-0 items-center gap-2 border border-[#FAF7F2]/35 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#FAF7F2] transition-colors hover:border-[#D9B982] hover:text-[#D9B982]"
+            >
+              View Studio Prices
+            </Link>
+            <Link
+              to="/contact/"
+              className="inline-flex min-h-12 shrink-0 items-center gap-2 bg-[#B08D57] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#161412] transition-colors hover:bg-[#D9B982]"
+            >
+              Book An Appointment
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 

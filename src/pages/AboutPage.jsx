@@ -177,6 +177,12 @@ export default function AboutPage() {
                 Explore Packages &amp; Prices
               </Link>
               <Link
+                to="/blog/"
+                className="inline-flex min-h-11 items-center gap-2 border border-[#E6DACB] bg-[#FAF7F2] px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#4E4842] hover:border-[#161412] hover:text-[#161412]"
+              >
+                Read Bridal Journal
+              </Link>
+              <Link
                 to="/contact/"
                 className="inline-flex min-h-11 items-center gap-2 bg-[#B08D57] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#161412] hover:bg-[#D9B982]"
               >

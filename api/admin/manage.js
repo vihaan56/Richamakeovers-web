@@ -35,7 +35,7 @@ export default async function handler(req, res) {
   try {
     if (route === 'inquiries') {
       if (req.method === 'GET') {
-        return res.status(200).json({ ok: true, inquiries: listInquiries() });
+        return res.status(200).json({ ok: true, inquiries: await listInquiries() });
       }
       const body = await parseJsonBody(req);
       if (req.method === 'PATCH') {
@@ -43,7 +43,7 @@ export default async function handler(req, res) {
         if (!_id) {
           return res.status(400).json({ ok: false, error: 'Inquiry ID is required.' });
         }
-        const inquiry = updateInquiry(_id, patch);
+        const inquiry = await updateInquiry(_id, patch);
         return res.status(200).json({ ok: true, inquiry });
       }
       if (req.method === 'DELETE') {
@@ -51,14 +51,14 @@ export default async function handler(req, res) {
         if (!_id) {
           return res.status(400).json({ ok: false, error: 'Inquiry ID is required.' });
         }
-        deleteInquiry(_id);
+        await deleteInquiry(_id);
         return res.status(200).json({ ok: true });
       }
     }
 
     if (route === 'settings') {
       if (req.method === 'GET') {
-        return res.status(200).json({ ok: true, settings: getAllSettings() });
+        return res.status(200).json({ ok: true, settings: await getAllSettings() });
       }
       if (req.method === 'PATCH') {
         const body = await parseJsonBody(req);
@@ -66,7 +66,7 @@ export default async function handler(req, res) {
         if (!key) {
           return res.status(400).json({ ok: false, error: 'Setting key is required.' });
         }
-        const saved = updateSetting(key, value);
+        const saved = await updateSetting(key, value);
         return res.status(200).json({ ok: true, key, value: saved });
       }
     }
@@ -77,12 +77,14 @@ export default async function handler(req, res) {
         new URLSearchParams(String(req.url || '').split('?')[1] || '').get('backup') === '1';
 
       if (backupFlag) {
-        const backup = exportFullBackup();
+        const backup = await exportFullBackup();
         return res.status(200).json({ ok: true, backup });
       }
 
-      const stats = getDatabaseStats();
-      const mediaAssets = listMediaAssets();
+      const [stats, mediaAssets] = await Promise.all([
+        getDatabaseStats(),
+        listMediaAssets(),
+      ]);
       return res.status(200).json({ ok: true, stats, mediaAssets });
     }
   } catch (err) {

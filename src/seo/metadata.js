@@ -77,25 +77,102 @@ const WEBSITE_ENTITY = {
   inLanguage: 'en-US',
 };
 
+const INDEX_ROBOTS =
+  'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+const SERVICE_ENTITIES = [
+  {
+    '@type': 'Service',
+    '@id': `${SITE_URL}/#service-bridal-makeup`,
+    name: 'Bridal Makeup in Agra',
+    serviceType: 'Bridal Makeup',
+    description:
+      'Personalized traditional and contemporary bridal makeup in Agra tailored to skin type, attire, and ceremony lighting.',
+    provider: { '@id': `${SITE_URL}/#organization` },
+    areaServed: { '@type': 'City', name: 'Agra' },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'INR',
+      price: '18000',
+      url: `${SITE_URL}/prices/`,
+    },
+  },
+  {
+    '@type': 'Service',
+    '@id': `${SITE_URL}/#service-engagement-makeup`,
+    name: 'Engagement, Cocktail, Haldi & Sangeet Makeup',
+    serviceType: 'Engagement Makeup',
+    description:
+      'Radiant soft-glam and editorial makeup looks for engagement, Haldi, Sangeet, and evening cocktail celebrations in Agra.',
+    provider: { '@id': `${SITE_URL}/#organization` },
+    areaServed: { '@type': 'City', name: 'Agra' },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'INR',
+      price: '11000',
+      url: `${SITE_URL}/prices/`,
+    },
+  },
+  {
+    '@type': 'Service',
+    '@id': `${SITE_URL}/#service-party-makeup`,
+    name: 'Party & Wedding Guest Makeup',
+    serviceType: 'Party Makeup',
+    description:
+      'Long-wearing, camera-ready party makeup services in Agra for wedding guests and evening events.',
+    provider: { '@id': `${SITE_URL}/#organization` },
+    areaServed: { '@type': 'City', name: 'Agra' },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'INR',
+      price: '4000',
+      url: `${SITE_URL}/prices/`,
+    },
+  },
+  {
+    '@type': 'Service',
+    '@id': `${SITE_URL}/#service-hd-makeup`,
+    name: 'H.D. Makeup in Agra',
+    serviceType: 'HD Makeup',
+    description:
+      'Light-diffusing, skin-true high-definition makeup formulated for natural daylight and studio flash photography.',
+    provider: { '@id': `${SITE_URL}/#organization` },
+    areaServed: { '@type': 'City', name: 'Agra' },
+  },
+  {
+    '@type': 'Service',
+    '@id': `${SITE_URL}/#service-airbrush-makeup`,
+    name: 'Air-Brush Makeup in Agra',
+    serviceType: 'Airbrush Makeup',
+    description:
+      'Weightless, breathable airbrush application engineered for long-lasting wear throughout extended wedding celebrations.',
+    provider: { '@id': `${SITE_URL}/#organization` },
+    areaServed: { '@type': 'City', name: 'Agra' },
+  },
+];
+
 export const PAGE_SEO = {
   '/': {
     title: 'Best Makeup Artist in Agra - Best Bridal Makeup Artist in Agra | Richa Makeovers',
     description:
       'Discover the best makeup artist in Agra for your special day. Experience personalized makeup that enhances your unique beauty.',
     canonical: `${SITE_URL}/`,
+    robots: INDEX_ROBOTS,
     ogType: 'website',
     ogImage: `${SITE_URL}/wp-content/uploads/2025/12/DSC00361-copy-1-scaled.webp`,
     keywords:
       'richamakeovers, best makeup artist in agra, makeup artist agra, bridal makeup artist in agra, professional makeup artist',
     breadcrumbs: [{ name: 'Home', url: `${SITE_URL}/` }],
     pageType: 'WebPage',
+    includeServices: true,
   },
   '/about/': {
     title: 'About Richa Chhabra | Professional Makeup Artist in Agra',
     description:
       'Learn more about Richa Chhabra, a professional bridal makeup artist in Agra with years of experience in bridal, party & HD makeup.',
     canonical: `${SITE_URL}/about/`,
-    ogType: 'article',
+    robots: INDEX_ROBOTS,
+    ogType: 'website',
     ogImage: `${SITE_URL}/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-03-at-16.04.20.webp`,
     keywords:
       'Richa Chhabra, about Richa Makeovers, bridal makeup artist in Agra, professional makeup artist Agra',
@@ -110,7 +187,8 @@ export const PAGE_SEO = {
     description:
       'Explore the stunning transformations at Richamakeovers. Book an appointment today to see the magic of makeovers.',
     canonical: `${SITE_URL}/portfolio/`,
-    ogType: 'article',
+    robots: INDEX_ROBOTS,
+    ogType: 'website',
     ogImage: `${SITE_URL}/wp-content/uploads/2025/12/DSC00361-copy-scaled.jpg`,
     keywords:
       'bridal makeup portfolio Agra, Richa Makeovers gallery, Indian bridal makeup Agra, engagement makeup look',
@@ -125,7 +203,8 @@ export const PAGE_SEO = {
     description:
       'Explore bridal makeup packages starting from ₹18,000/-, engagement makeup from ₹11,000/-, and party makeup from ₹4,000/- at Richa Makeovers in Agra.',
     canonical: `${SITE_URL}/prices/`,
-    ogType: 'article',
+    robots: INDEX_ROBOTS,
+    ogType: 'website',
     ogImage: `${SITE_URL}/wp-content/uploads/2025/12/DSC00372-copy-scaled.jpg`,
     keywords:
       'bridal makeup prices in Agra, makeup artist charges Agra, engagement makeup cost Agra, Richa Makeovers prices',
@@ -134,12 +213,14 @@ export const PAGE_SEO = {
       { name: 'Prices', url: `${SITE_URL}/prices/` },
     ],
     pageType: 'WebPage',
+    includeServices: true,
   },
   '/blog/': {
     title: 'Bridal Beauty & Makeup Blog | Richa Makeovers Agra',
     description:
       'Read expert bridal makeup guides, pre-bridal skincare tips, HD vs airbrush advice, and wedding beauty trends from Richa Makeovers in Agra.',
     canonical: `${SITE_URL}/blog/`,
+    robots: INDEX_ROBOTS,
     ogType: 'website',
     ogImage: `${SITE_URL}/wp-content/uploads/2025/12/DSC00361-copy-683x1024.jpg`,
     keywords:
@@ -153,9 +234,10 @@ export const PAGE_SEO = {
   '/contact/': {
     title: 'Book Your Appointment-Richamakeovers',
     description:
-      'Discover the best makeup artist in Agra for your special day. Experience personalized makeup that enhances your unique beauty.',
+      'Book bridal, engagement, HD, or party makeup appointments with Richa Makeovers at 138-Dushyant Nagar, Agra. Call +91 8218754368 or inquire via WhatsApp.',
     canonical: `${SITE_URL}/contact/`,
-    ogType: 'article',
+    robots: INDEX_ROBOTS,
+    ogType: 'website',
     ogImage: LOGO_URL,
     keywords:
       'book makeup artist Agra, contact Richa Makeovers, Richa Makeovers studio Dushyant Nagar Agra',
@@ -182,6 +264,7 @@ export function getArticleSeo(article) {
     title: article.seo?.seoTitle || `${article.title} | Richa Makeovers`,
     description: article.seo?.seoDescription || article.excerpt || '',
     canonical,
+    robots: INDEX_ROBOTS,
     ogType: 'article',
     ogImage,
     keywords: [
@@ -197,9 +280,6 @@ export function getArticleSeo(article) {
     breadcrumbs: [
       { name: 'Home', url: `${SITE_URL}/` },
       { name: 'Blog', url: `${SITE_URL}/blog/` },
-      ...(article.category?.title
-        ? [{ name: article.category.title, url: `${SITE_URL}/blog/` }]
-        : []),
       { name: article.title, url: canonical },
     ],
     pageType: 'WebPage',
@@ -216,6 +296,7 @@ export function getPageSeo(pathname, customPosts = null) {
       title: 'Studio Admin | Richa Makeovers',
       description: 'Owner studio dashboard for Richa Makeovers.',
       canonical: `${SITE_URL}/admin/`,
+      robots: 'noindex, nofollow',
       ogType: 'website',
       ogImage: DEFAULT_OG_IMAGE,
       keywords: 'Richa Makeovers studio',
@@ -235,6 +316,7 @@ export function getPageSeo(pathname, customPosts = null) {
       title: 'Article | Richa Makeovers Blog',
       description: 'Bridal beauty and makeup editorial articles by Richa Makeovers in Agra.',
       canonical: `${SITE_URL}${key}`,
+      robots: 'noindex, nofollow',
       ogType: 'article',
       ogImage: DEFAULT_OG_IMAGE,
       keywords: 'Richa Makeovers blog, bridal makeup Agra',
@@ -284,6 +366,10 @@ export function buildStructuredData(pathname, customPosts = null) {
   };
 
   const graph = [webPage, breadcrumbList, WEBSITE_ENTITY, BEAUTY_SALON_ENTITY];
+
+  if (seo.includeServices) {
+    graph.push(...SERVICE_ENTITIES);
+  }
 
   if (seo.article) {
     const a = seo.article;
@@ -346,7 +432,7 @@ export function renderHeadTags(pathname, customPosts = null) {
     preloadTag,
     `<meta name="description" content="${esc(seo.description)}" />`,
     `<meta name="keywords" content="${esc(seo.keywords)}" />`,
-    `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`,
+    `<meta name="robots" content="${esc(seo.robots || INDEX_ROBOTS)}" />`,
     `<link rel="canonical" href="${esc(seo.canonical)}" />`,
     `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:type" content="${esc(seo.ogType)}" />`,

@@ -30,18 +30,28 @@
       "permanent": true
     },
     {
-      "source": "/sitemap_index.xml",
-      "destination": "/sitemap.xml",
-      "permanent": true
-    },
-    {
-      "source": "/page-sitemap.xml",
-      "destination": "/sitemap.xml",
+      "source": "/sitemap.xml",
+      "destination": "/sitemap_index.xml",
       "permanent": true
     },
     {
       "source": "/elementor-hf-sitemap.xml",
-      "destination": "/sitemap.xml",
+      "destination": "/sitemap_index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemap_index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/elementor-hf/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug([a-z0-9-]+)",
+      "destination": "/blog/:slug/",
       "permanent": true
     },
     {
@@ -61,6 +71,14 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/api/public?route=sitemap-index"
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/api/public?route=page-sitemap"
+    },
     {
       "source": "/api/:route(blog|portfolio|site)",
       "destination": "/api/public?route=:route"
