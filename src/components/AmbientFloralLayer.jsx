@@ -27,7 +27,7 @@ export default function AmbientFloralLayer({ variant = 'hero' }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
       {/* Lightweight CSS champagne depth glow (always rendered, zero JS cost on mobile) */}
       <div
@@ -44,6 +44,12 @@ export default function AmbientFloralLayer({ variant = 'hero' }) {
             : 'bg-[#8A6938]/12'
         }`}
       />
+
+      {!enable3D && (
+        <div className={variant === 'light' ? 'touch-petals text-[#896437]' : 'touch-petals text-[#E9C998]'}>
+          <i /><i /><i /><i /><i />
+        </div>
+      )}
 
       {enable3D && (
         <Suspense fallback={null}>

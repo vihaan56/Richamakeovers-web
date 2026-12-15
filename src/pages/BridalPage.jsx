@@ -1,3 +1,4 @@
+import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { ABOUT_IMAGES } from '../data/portfolioData';
@@ -16,7 +17,8 @@ export default function BridalPage() {
   const message = 'Hi Richa, could you check your availability for bridal makeup?\nWedding date: \nStudio or venue: \nReady by: \nOther functions: ';
   return (
     <>
-      <section className="bg-[#F3ECE1]/60">
+      <section className="relative isolate overflow-hidden bg-[#F3ECE1]/60">
+        <AmbientFloralLayer variant="light" />
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-9 sm:px-8 sm:py-14 md:grid-cols-[1.15fr_1fr] lg:gap-20 lg:py-20">
           <div>
             <nav aria-label="Breadcrumb" className="mb-7 text-xs text-[#62574D]">

@@ -1,3 +1,4 @@
+import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -150,7 +151,8 @@ export default function BlogArticlePage() {
   return (
     <article className="bg-[#FAF7F2]">
       {/* Breadcrumb + Article Hero Header */}
-      <header className="border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-12 lg:py-18">
+      <header className="relative isolate overflow-hidden border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-12 lg:py-18">
+        <AmbientFloralLayer variant="light" />
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-10">
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-[#787068]">
             <Link to="/" className="hover:text-[#2A1E17]">

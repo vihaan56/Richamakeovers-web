@@ -1,3 +1,4 @@
+import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -86,7 +87,8 @@ export default function BlogIndexPage() {
   return (
     <>
       {/* Editorial Magazine Header */}
-      <section className="border-b border-[#E6DACB] bg-[#2A1E17] py-16 text-[#FAF7F2] lg:py-24">
+      <section className="relative isolate overflow-hidden border-b border-[#E6DACB] bg-[#2A1E17] py-16 text-[#FAF7F2] lg:py-24">
+        <AmbientFloralLayer variant="hero" />
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-10">
           <motion.div variants={fadeUp} initial={false} animate="visible" className="mx-auto max-w-3xl">
             <span className="inline-flex items-center gap-2 border border-[#B08D57]/45 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.26em] text-[#D9B982]">

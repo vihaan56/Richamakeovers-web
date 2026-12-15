@@ -240,8 +240,8 @@ export default function LuxuryFloralCanvas({ variant = 'hero' }) {
         return;
       }
 
-      const elapsed = clock.getElapsedTime();
       const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.elapsedTime;
 
       pointer.x += (pointer.targetX - pointer.x) * 0.04;
       pointer.y += (pointer.targetY - pointer.y) * 0.04;

@@ -1,3 +1,4 @@
+import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -182,7 +183,8 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
+      <section className="relative isolate overflow-hidden border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
+        <AmbientFloralLayer variant="light" />
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-10">
           <motion.div variants={fadeUp} initial={false} animate="visible">
             <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#8A6938]">
