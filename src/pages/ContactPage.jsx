@@ -189,12 +189,12 @@ export default function ContactPage() {
               Reservations &amp; Inquiries
             </span>
             <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#161412] sm:text-5xl lg:text-6xl">
-              Book Your Appointment — Richamakeovers
+              Check Your Makeup Date in Agra
             </h1>
             <p className="mt-5 text-sm leading-relaxed text-[#4E4842] sm:text-base">
-              Book your bridal, engagement, or party makeup appointment at Richa Makeovers in
-              Agra. Share your event date and preferred service below or connect instantly on
-              WhatsApp.
+              Share your date, venue and the time you need to be ready. Send an enquiry
+              below or message Richa Makeovers on WhatsApp. Your booking is confirmed
+              only after the studio confirms availability and arrangements with you.
             </p>
           </motion.div>
         </div>

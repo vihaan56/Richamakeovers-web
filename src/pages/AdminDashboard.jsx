@@ -1186,7 +1186,7 @@ export default function AdminDashboard({ onLogout }) {
                         slug: e.target.value,
                       }))
                     }
-                    placeholder="hd-vs-airbrush-makeup"
+                    placeholder="hd-vs-airbrush-makeup-agra"
                     className="w-full border border-[#C8B49E] bg-[#FAF7F2] px-4 py-3 text-sm text-[#161412] focus:outline-none focus:border-[#8A6938]"
                   />
                 </div>
@@ -1358,7 +1358,7 @@ export default function AdminDashboard({ onLogout }) {
                         placeholder={
                           rawJsonMode
                             ? '[{"_type":"block","style":"h2","children":[{"_key":"c1","text":"Heading"}]}]'
-                            : '## Bridal Makeup Guide\n\nWrite with **bold text**, *italics*, and clickable links like [Portfolio](https://richamakeovers.com/portfolio/).\n\n- First item\n- Second item\n\n> Tip from Richa Chhabra'
+                            : '## Bridal Makeup Guide\n\nWrite with **bold text**, *italics*, and clickable links like [Portfolio](https://www.richamakeovers.com/portfolio/).\n\n- First item\n- Second item\n\n> Tip from Richa Chhabra'
                         }
                         className={`w-full border border-[#C8B49E] bg-[#FAF7F2] px-4 py-3 text-sm text-[#161412] focus:outline-none focus:border-[#8A6938] ${
                           rawJsonMode ? 'font-mono' : 'font-mono text-[13px]'

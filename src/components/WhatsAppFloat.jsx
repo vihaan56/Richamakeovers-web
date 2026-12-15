@@ -19,7 +19,7 @@ export default function WhatsAppFloat() {
             className="inline-flex min-h-11 items-center justify-center gap-1.5 bg-[#B08D57] px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#161412] transition-colors active:bg-[#D9B982]"
           >
             <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            Book Now
+            Check Date
           </Link>
           <a
             href={business.whatsappUrl}

@@ -1,7 +1,8 @@
 import { getStaticBlogSnapshot } from '../lib/sanityClient';
 import { resolveArticleImage } from '../lib/blogUtils';
 
-export const SITE_URL = 'https://richamakeovers.com';
+import { SITE_ORIGIN as SITE_URL, articleCanonical } from '../lib/publicUrls.js';
+export { SITE_URL };
 export const BRAND_NAME = 'Richa Makeovers';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/wp-content/uploads/2025/12/DSC00361-copy-1-scaled.webp`;
 export const LOGO_URL = `${SITE_URL}/wp-content/uploads/2026/01/Untitled-design.webp`;
@@ -23,7 +24,7 @@ const BEAUTY_SALON_ENTITY = {
   },
   image: DEFAULT_OG_IMAGE,
   description:
-    'Top-rated bridal makeup artist in Agra providing professional bridal, engagement, HD, airbrush, and party makeup services.',
+    'Richa Chhabra offers bridal, engagement and party makeup in Agra, including HD and airbrush options.',
   telephone: '+91-8218754368',
   email: 'rsdchhabra1@gmail.com',
   priceRange: '₹4,000 - ₹18,000+',
@@ -59,6 +60,7 @@ const BEAUTY_SALON_ENTITY = {
     },
   ],
   sameAs: [
+    'https://www.google.com/search?kgmid=/g/11h3g3rjhb',
     'https://www.facebook.com/richamakeover',
     'https://www.instagram.com/richa_makeovers_',
     'https://youtube.com/@richamakeovers2281',
@@ -69,7 +71,7 @@ const WEBSITE_ENTITY = {
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   url: `${SITE_URL}/`,
-  name: 'Richamakeovers',
+  name: 'Richa Makeovers',
   description: 'Professional Makeup Artist in Agra',
   publisher: {
     '@id': `${SITE_URL}/#organization`,
@@ -92,8 +94,11 @@ const SERVICE_ENTITIES = [
     areaServed: { '@type': 'City', name: 'Agra' },
     offers: {
       '@type': 'Offer',
-      priceCurrency: 'INR',
-      price: '18000',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: 'INR',
+        minPrice: 18000,
+      },
       url: `${SITE_URL}/prices/`,
     },
   },
@@ -108,8 +113,11 @@ const SERVICE_ENTITIES = [
     areaServed: { '@type': 'City', name: 'Agra' },
     offers: {
       '@type': 'Offer',
-      priceCurrency: 'INR',
-      price: '11000',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: 'INR',
+        minPrice: 11000,
+      },
       url: `${SITE_URL}/prices/`,
     },
   },
@@ -124,8 +132,11 @@ const SERVICE_ENTITIES = [
     areaServed: { '@type': 'City', name: 'Agra' },
     offers: {
       '@type': 'Offer',
-      priceCurrency: 'INR',
-      price: '4000',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: 'INR',
+        minPrice: 4000,
+      },
       url: `${SITE_URL}/prices/`,
     },
   },
@@ -153,9 +164,9 @@ const SERVICE_ENTITIES = [
 
 export const PAGE_SEO = {
   '/': {
-    title: 'Best Makeup Artist in Agra - Best Bridal Makeup Artist in Agra | Richa Makeovers',
+    title: 'Best Makeup Artist in Agra | Richa Makeovers',
     description:
-      'Discover the best makeup artist in Agra for your special day. Experience personalized makeup that enhances your unique beauty.',
+      'Explore bridal, engagement and party makeup by Richa Chhabra in Agra. See real bridal looks, compare studio prices and check your wedding date.',
     canonical: `${SITE_URL}/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',
@@ -183,9 +194,9 @@ export const PAGE_SEO = {
     pageType: 'AboutPage',
   },
   '/portfolio/': {
-    title: 'Portfolio - Best Bridal Makeup Artist in Agra | Richa Makeovers',
+    title: 'Bridal Makeup Photos in Agra | Richa Makeovers',
     description:
-      'Explore the stunning transformations at Richamakeovers. Book an appointment today to see the magic of makeovers.',
+      'Browse bridal, engagement and party looks by Richa Chhabra in Agra. Choose a reference for your wedding and ask about availability.',
     canonical: `${SITE_URL}/portfolio/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',
@@ -199,7 +210,7 @@ export const PAGE_SEO = {
     pageType: 'CollectionPage',
   },
   '/prices/': {
-    title: 'Prices - Best Bridal Makeup Artist in Agra | Richa Makeovers',
+    title: 'Bridal & Party Makeup Prices in Agra | Richa Makeovers',
     description:
       'Explore bridal makeup packages starting from ₹18,000/-, engagement makeup from ₹11,000/-, and party makeup from ₹4,000/- at Richa Makeovers in Agra.',
     canonical: `${SITE_URL}/prices/`,
@@ -232,7 +243,7 @@ export const PAGE_SEO = {
     pageType: 'CollectionPage',
   },
   '/contact/': {
-    title: 'Book Your Appointment-Richamakeovers',
+    title: 'Check Makeup Availability in Agra | Richa Makeovers',
     description:
       'Book bridal, engagement, HD, or party makeup appointments with Richa Makeovers at 138-Dushyant Nagar, Agra. Call +91 8218754368 or inquire via WhatsApp.',
     canonical: `${SITE_URL}/contact/`,
@@ -255,8 +266,7 @@ export function normalizeRoute(pathname) {
 }
 
 export function getArticleSeo(article) {
-  const canonical =
-    article.seo?.canonicalUrl || `${SITE_URL}/blog/${article.slug}/`;
+  const canonical = articleCanonical(article);
   const rawImg = resolveArticleImage(article.mainImage, 1200);
   const ogImage = rawImg.startsWith('http') ? rawImg : `${SITE_URL}${rawImg}`;
 
@@ -411,10 +421,6 @@ export function renderHeadTags(pathname, customPosts = null) {
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');
 
-  const preloadTag =
-    key === '/'
-      ? `<link rel="preload" as="image" href="/wp-content/uploads/2025/12/DSC00361-copy-1-scaled.webp" fetchpriority="high" type="image/webp" />`
-      : '';
 
   const articleTimeTags = seo.article
     ? [
@@ -429,7 +435,6 @@ export function renderHeadTags(pathname, customPosts = null) {
 
   return [
     `<title>${esc(seo.title)}</title>`,
-    preloadTag,
     `<meta name="description" content="${esc(seo.description)}" />`,
     `<meta name="keywords" content="${esc(seo.keywords)}" />`,
     `<meta name="robots" content="${esc(seo.robots || INDEX_ROBOTS)}" />`,
@@ -439,7 +444,7 @@ export function renderHeadTags(pathname, customPosts = null) {
     `<meta property="og:title" content="${esc(seo.title)}" />`,
     `<meta property="og:description" content="${esc(seo.description)}" />`,
     `<meta property="og:url" content="${esc(seo.canonical)}" />`,
-    `<meta property="og:site_name" content="Best Bridal Makeup Artist in Agra | Richa Makeovers" />`,
+    `<meta property="og:site_name" content="Richa Makeovers" />`,
     `<meta property="og:image" content="${esc(seo.ogImage)}" />`,
     ...articleTimeTags,
     `<meta name="twitter:card" content="summary_large_image" />`,

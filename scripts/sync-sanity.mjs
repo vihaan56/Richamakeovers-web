@@ -1,3 +1,4 @@
+import { publicPosts } from '../src/lib/publicUrls.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -158,6 +159,7 @@ async function sync() {
     );
   }
 
+  posts = publicPosts(posts);
   await fs.writeFile(
     snapshotPath,
     JSON.stringify({ generatedAt: new Date().toISOString(), categories, posts }, null, 2) + '\n',

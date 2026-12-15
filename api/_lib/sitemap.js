@@ -3,7 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getDb, listPosts } from './db.js';
 
-export const SITE_ORIGIN = 'https://richamakeovers.com';
+import { SITE_ORIGIN, articleCanonical } from '../../src/lib/publicUrls.js';
+export { SITE_ORIGIN };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FALLBACK_SNAPSHOT_PATH = path.resolve(__dirname, '../../src/data/publishedPosts.json');
@@ -45,14 +46,6 @@ function pickLatestDate(...candidates) {
     }
   }
   return bestIso;
-}
-
-function normalizeBlogCanonicalUrl(post) {
-  const rawCanonical = String(post?.seo?.canonicalUrl || '').trim();
-  if (rawCanonical.startsWith(`${SITE_ORIGIN}/blog/`)) {
-    return rawCanonical.endsWith('/') ? rawCanonical : `${rawCanonical}/`;
-  }
-  return `${SITE_ORIGIN}/blog/${encodeURIComponent(post.slug)}/`;
 }
 
 export function buildSitemapEntries({
@@ -97,7 +90,8 @@ export function buildSitemapEntries({
   const seenLocs = new Set(entries.map((e) => e.loc));
 
   for (const post of validPosts) {
-    const loc = normalizeBlogCanonicalUrl(post);
+    const loc = articleCanonical(post);
+    if (!loc.startsWith(SITE_ORIGIN + '/blog/')) continue;
     if (seenLocs.has(loc)) continue;
     seenLocs.add(loc);
     entries.push({

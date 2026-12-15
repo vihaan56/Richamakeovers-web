@@ -5,6 +5,26 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/conta",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/conta/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/hd-vs-airbrush-makeup",
+      "destination": "/blog/hd-vs-airbrush-makeup-agra/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/hd-vs-airbrush-makeup/",
+      "destination": "/blog/hd-vs-airbrush-makeup-agra/",
+      "permanent": true
+    },
+    {
       "source": "/about",
       "destination": "/about/",
       "permanent": true

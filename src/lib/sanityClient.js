@@ -1,3 +1,4 @@
+import { publicPosts } from './publicUrls.js';
 import publishedSnapshot from '../data/publishedPosts.json';
 import localPostsData from '../data/posts.json';
 import localCategoriesData from '../data/categories.json';
@@ -218,7 +219,7 @@ export function getStaticBlogSnapshot() {
         ? localCategoriesData.categories
         : [];
 
-  return { posts, categories };
+  return { posts: publicPosts(posts), categories };
 }
 
 export async function loadBlogData() {
@@ -234,7 +235,7 @@ export async function loadBlogData() {
         const json = await res.json();
         if (json?.ok && Array.isArray(json.posts)) {
           return {
-            posts: json.posts,
+            posts: publicPosts(json.posts),
             categories: Array.isArray(json.categories) ? json.categories : fallback.categories,
           };
         }
@@ -251,7 +252,7 @@ export async function loadBlogData() {
         fetchSanityGroq(CATEGORIES_QUERY),
       ]);
       return {
-        posts: Array.isArray(posts) ? posts : fallback.posts,
+        posts: Array.isArray(posts) ? publicPosts(posts) : fallback.posts,
         categories: Array.isArray(categories) ? categories : fallback.categories,
       };
     } catch {

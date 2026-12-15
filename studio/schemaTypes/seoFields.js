@@ -25,7 +25,7 @@ export default defineType({
       title: 'Custom Canonical URL (Optional)',
       type: 'url',
       description:
-        'Leave blank to automatically use https://richamakeovers.com/blog/<slug>/. Only override for syndicated content.',
+        'Leave blank to automatically use https://www.richamakeovers.com/blog/<slug>/. Only override for syndicated content.',
     }),
   ],
 });

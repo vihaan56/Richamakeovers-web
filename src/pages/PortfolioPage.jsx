@@ -1,3 +1,4 @@
+import imageVariants from '../data/imageVariants.json';
 import { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -58,7 +59,7 @@ export default function PortfolioPage() {
               Real Brides &amp; Editorial Transformations
             </span>
             <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#161412] sm:text-5xl lg:text-6xl">
-              PORTFOLIO
+              Bridal &amp; Occasion Makeup in Agra
             </h1>
             <p className="mt-5 text-sm leading-relaxed text-[#4E4842] sm:text-base">
               Explore bridal, engagement, reception, and party makeovers crafted by Richa
@@ -126,6 +127,8 @@ export default function PortfolioPage() {
                 <div className="relative aspect-[3/4] w-full overflow-hidden">
                   <img
                     src={item.src}
+                    srcSet={imageVariants[item.src]}
+                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                     alt={item.alt}
                     width={item.width}
                     height={item.height}

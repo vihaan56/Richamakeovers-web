@@ -17,15 +17,16 @@ export default function PricesPage() {
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-10">
           <motion.div variants={fadeUp} initial={false} animate="visible">
             <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#8A6938]">
-              Priced Beauty Solutions
+              Agra Studio Rates
             </span>
             <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#161412] sm:text-5xl lg:text-6xl">
-              PRICING
+              Bridal &amp; Party Makeup Prices in Agra
             </h1>
             <p className="mt-5 text-sm leading-relaxed text-[#4E4842] sm:text-base">
-              Published starting studio rates for bridal, engagement, and party makeup in Agra.
-              For customized HD, airbrush, or out-of-studio venue requirements, connect with our
-              team for an accurate personalized quote.
+              These are starting prices at our Agra studio. For a venue quote, share your date,
+              location and ready-by time. Ask about hair styling, draping and travel when you
+              compare packages. See our{' '}
+              <Link to="/portfolio/" className="underline underline-offset-4">bridal and engagement looks</Link>.
             </p>
           </motion.div>
         </div>
@@ -186,7 +187,7 @@ export default function PricesPage() {
                   Explore Bridal Portfolio
                 </Link>
                 <Link
-                  to="/blog/hd-vs-airbrush-makeup/"
+                  to="/blog/hd-vs-airbrush-makeup-agra/"
                   className="inline-flex min-h-11 items-center gap-2 border border-[#E6DACB] bg-[#FAF7F2] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#8A6938] hover:border-[#8A6938]"
                 >
                   HD vs Airbrush Guide

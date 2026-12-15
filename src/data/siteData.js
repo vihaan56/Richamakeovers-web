@@ -15,7 +15,7 @@ export const BUSINESS = {
   email: 'rsdchhabra1@gmail.com',
   emailHref: 'mailto:rsdchhabra1@gmail.com',
   hours: 'All days, 10 AM - 10 PM',
-  promoBanner: 'Book Your Appointment Now And Get 10% Off',
+  promoBanner: 'Check availability for your wedding date',
   mapEmbedHome:
     'https://maps.google.com/maps?q=Richamakeovers%20Makeup%20Studio%20in%20Agra&t=m&z=14&output=embed&iwloc=near',
   mapEmbedContact:

@@ -1,0 +1,20 @@
+// Optional maintenance step on macOS with WebP tools installed. Commit outputs with the photos.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { basename, extname } from 'node:path';
+import { HERO_IMAGE, PORTFOLIO_ITEMS } from '../src/data/portfolioData.js';
+
+const variants = {};
+mkdirSync('public/looks', { recursive: true });
+for (const src of new Set([HERO_IMAGE.src, ...PORTFOLIO_ITEMS.map(item => item.src)])) {
+  if (!src.startsWith('/wp-content/') || !/\.jpe?g$/i.test(src)) continue;
+  const file = 'public' + src;
+  const width = Number(execFileSync('sips', ['-g', 'pixelWidth', file], { encoding: 'utf8' }).match(/pixelWidth: (\d+)/)[1]);
+  const sizes = src === HERO_IMAGE.src ? [480, 768, 1080, 1440] : [400, 800];
+  variants[src] = [...new Set(sizes.map(size => Math.min(width, size)))].map(size => {
+    const output = '/looks/' + basename(src, extname(src)) + '-' + size + '.webp';
+    execFileSync('cwebp', ['-quiet', '-q', '84', '-resize', String(size), '0', file, '-o', 'public' + output]);
+    return output + ' ' + size + 'w';
+  }).join(', ');
+}
+writeFileSync('src/data/imageVariants.json', JSON.stringify(variants, null, 2) + '\n');

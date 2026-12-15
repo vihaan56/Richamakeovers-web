@@ -1,8 +1,8 @@
 export const HERO_IMAGE = {
   src: '/wp-content/uploads/2025/12/IMG_4105-1.jpg',
   alt: 'Indian bride with luminous HD bridal makeup, kundan jewelry, matha patti, and crimson embroidered lehenga by Richa Makeovers in Agra',
-  width: 1707,
-  height: 2560,
+  width: 1179,
+  height: 1494,
 };
 
 export const ABOUT_IMAGES = {

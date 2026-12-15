@@ -22,7 +22,7 @@ export default defineType({
       title: 'Custom URL Slug',
       type: 'slug',
       group: 'content',
-      description: 'Becomes https://richamakeovers.com/blog/<slug>/',
+      description: 'Becomes https://www.richamakeovers.com/blog/<slug>/',
       options: {
         source: 'title',
         maxLength: 96,

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://richamakeovers.com/sitemap_index.xml
+Sitemap: https://www.richamakeovers.com/sitemap_index.xml

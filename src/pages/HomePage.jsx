@@ -1,3 +1,4 @@
+import imageVariants from '../data/imageVariants.json';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -152,9 +153,9 @@ export default function HomePage() {
               custom={0.12}
               className="mt-5 font-serif text-4xl leading-[1.06] font-medium tracking-tight text-[#FAF7F2] sm:mt-6 sm:text-6xl lg:text-[4.1rem]"
             >
-              Richamakeovers
+              Richa Makeovers
               <span className="mt-2 block text-2xl font-normal italic text-[#D9B982] sm:text-3xl lg:text-4xl">
-                Bridal &amp; Editorial Makeup Artist in Agra
+                Bridal Makeup Artist in Agra
               </span>
             </motion.h1>
 
@@ -165,10 +166,10 @@ export default function HomePage() {
               custom={0.22}
               className="mt-5 max-w-xl text-sm leading-relaxed text-[#E6DACB] sm:mt-6 sm:text-base"
             >
-              Top-rated bridal makeup artist in Agra providing professional bridal, engagement,
-              and party makeup services. Expert in HD and long-lasting makeup for all skin
-              types — transforming every face into a timeless masterpiece with precision and
-              passion.
+              Richa Chhabra creates bridal, engagement and party looks around your outfit,
+              skin and ceremony lighting. Explore her work and compare{' '}
+              <Link to="/prices/" className="underline underline-offset-4">studio prices</Link>
+              {' '}before you choose your wedding look.
             </motion.p>
 
             <motion.div
@@ -183,7 +184,7 @@ export default function HomePage() {
                 className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-[#B08D57] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#161412] transition-colors duration-300 hover:bg-[#D9B982]"
               >
                 <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
-                Book Your Appointment
+                Check Your Wedding Date
               </Link>
               <Link
                 to="/portfolio/"
@@ -239,6 +240,8 @@ export default function HomePage() {
             >
               <img
                 src={HERO_IMAGE.src}
+                srcSet={imageVariants[HERO_IMAGE.src]}
+                sizes="(min-width: 1024px) 512px, (min-width: 640px) 448px, min(384px, 100vw - 32px)"
                 alt={HERO_IMAGE.alt}
                 width={HERO_IMAGE.width}
                 height={HERO_IMAGE.height}
@@ -385,14 +388,19 @@ export default function HomePage() {
                   <p className="mt-4 text-sm leading-relaxed text-[#4E4842]">
                     {service.description}
                   </p>
+                  {['hd', 'airbrush'].includes(service.id) && (
+                    <Link className="mt-3 inline-block text-sm underline underline-offset-4" to="/blog/hd-vs-airbrush-makeup-agra/">
+                      Compare HD and airbrush makeup
+                    </Link>
+                  )}
                 </div>
 
                 <div className="mt-6 border-t border-[#E6DACB]/70 pt-4">
                   <Link
-                    to="/contact/"
+                    to={`/contact/?service=${encodeURIComponent(service.title)}`}
                     className="inline-flex min-h-11 items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#161412] transition-colors hover:text-[#8A6938]"
                   >
-                    Inquire Now
+                    Check Availability
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
@@ -497,6 +505,8 @@ export default function HomePage() {
               >
                 <img
                   src={item.src}
+                  srcSet={imageVariants[item.src]}
+                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                   alt={item.alt}
                   width={item.width}
                   height={item.height}
@@ -531,7 +541,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="The Studio Standard"
             title="Why Brides Choose Richa Makeovers"
-            subtitle="An unhurried, detail-oriented experience built around skin comfort, authentic listening, and enduring finish."
+            subtitle="Looking for the best makeup artist in Agra for your wedding? Compare real bridal looks, ask what your package includes and discuss how you want to look in daylight and in photos."
           />
 
           <div className="mt-12 grid gap-6 sm:mt-14 md:grid-cols-2 lg:grid-cols-4">
