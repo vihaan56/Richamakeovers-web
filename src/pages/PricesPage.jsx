@@ -102,6 +102,11 @@ export default function PricesPage() {
                       </li>
                     ))}
                   </ul>
+                  {pkg.id === 'bridal-studio' && (
+                    <Link to="/bridal-makeup-agra/" className="mt-5 inline-block text-sm text-[#D9B982] underline underline-offset-4">
+                      Bridal makeup and venue booking details
+                    </Link>
+                  )}
                 </div>
 
                 <div className="mt-9 space-y-2.5">

@@ -70,7 +70,8 @@ export default function PortfolioPage() {
               >
                 studio packages &amp; pricing
               </Link>{' '}
-              or select any portrait below for full-resolution detail.
+              or <Link to="/bridal-makeup-agra/" className="underline underline-offset-4">plan your wedding look with Richa</Link>.
+              Select any portrait below for a closer look.
             </p>
           </motion.div>
 

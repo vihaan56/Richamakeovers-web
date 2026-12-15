@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import Layout from './components/Layout';
+import BridalPage from './pages/BridalPage';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import PortfolioPage from './pages/PortfolioPage';
@@ -70,6 +71,7 @@ export default function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/bridal-makeup-agra/" element={<BridalPage />} />
           <Route path="/about/" element={<AboutPage />} />
           <Route path="/about" element={<Navigate to="/about/" replace />} />
           <Route path="/portfolio/" element={<PortfolioPage />} />

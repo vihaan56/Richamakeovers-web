@@ -87,6 +87,7 @@ const SERVICE_ENTITIES = [
     '@type': 'Service',
     '@id': `${SITE_URL}/#service-bridal-makeup`,
     name: 'Bridal Makeup in Agra',
+    url: `${SITE_URL}/bridal-makeup-agra/`,
     serviceType: 'Bridal Makeup',
     description:
       'Personalized traditional and contemporary bridal makeup in Agra tailored to skin type, attire, and ceremony lighting.',
@@ -176,6 +177,21 @@ export const PAGE_SEO = {
     breadcrumbs: [{ name: 'Home', url: `${SITE_URL}/` }],
     pageType: 'WebPage',
     includeServices: true,
+  },
+  '/bridal-makeup-agra/': {
+    title: 'Bridal Makeup Artist in Agra | Richa Chhabra',
+    description:
+      'Plan your bridal makeup with Richa Chhabra in Agra. Studio rates start at ₹18,000. Explore wedding looks, request a venue quote and check your date.',
+    canonical: `${SITE_URL}/bridal-makeup-agra/`,
+    robots: INDEX_ROBOTS,
+    ogType: 'website',
+    ogImage: `${SITE_URL}/wp-content/uploads/2025/12/DSC00372-copy-683x1024.jpg`,
+    keywords: 'bridal makeup artist in Agra, wedding makeup in Agra, bridal makeup studio',
+    breadcrumbs: [
+      { name: 'Home', url: `${SITE_URL}/` },
+      { name: 'Bridal Makeup', url: `${SITE_URL}/bridal-makeup-agra/` },
+    ],
+    pageType: 'WebPage',
   },
   '/about/': {
     title: 'About Richa Chhabra | Professional Makeup Artist in Agra',
@@ -377,7 +393,11 @@ export function buildStructuredData(pathname, customPosts = null) {
 
   const graph = [webPage, breadcrumbList, WEBSITE_ENTITY, BEAUTY_SALON_ENTITY];
 
-  if (seo.includeServices) {
+  const service = SERVICE_ENTITIES.find(item => item.url === seo.canonical);
+  if (service) {
+    webPage.mainEntity = { '@id': service['@id'] };
+    graph.push(service);
+  } else if (seo.includeServices) {
     graph.push(...SERVICE_ENTITIES);
   }
 

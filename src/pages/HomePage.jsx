@@ -306,17 +306,17 @@ export default function HomePage() {
 
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#4E4842] sm:text-base">
               <p>
-                Richa Makeovers is a professional bridal makeup studio in Agra, known for
-                creating flawless, long-lasting, and natural-looking bridal transformations.
-                Specializing in HD makeup, airbrush makeup, engagement makeup, and party makeup
-                services in Agra, every look is crafted with years of hands-on beauty industry
-                expertise.
+                Bring a photo of your outfit and one detail you love from a wedding look.
+                At her Dushyant Nagar studio in Agra, Richa helps you choose colours and
+                coverage that feel comfortable and work with your jewellery.
               </p>
               <p>
-                Understanding each bride&apos;s unique skin type, facial structure, and personal
-                style is at the heart of our studio. Using high-end, skin-friendly products, we
-                customize every detail—from soft, timeless elegance to bold glamorous
-                makeovers—so you feel confident, radiant, and comfortable on your special day.
+                Planning a morning ceremony and an evening reception? Explore how Richa
+                approaches{' '}
+                <Link to="/bridal-makeup-agra/" className="underline decoration-[#B08D57] underline-offset-4">
+                  bridal makeup in Agra
+                </Link>
+                {' '}and what to share when requesting a venue quote.
               </p>
             </div>
 
@@ -388,6 +388,11 @@ export default function HomePage() {
                   <p className="mt-4 text-sm leading-relaxed text-[#4E4842]">
                     {service.description}
                   </p>
+                  {service.id === 'bridal' && (
+                    <Link className="mt-3 inline-block text-sm underline underline-offset-4" to="/bridal-makeup-agra/">
+                      Plan your bridal look
+                    </Link>
+                  )}
                   {['hd', 'airbrush'].includes(service.id) && (
                     <Link className="mt-3 inline-block text-sm underline underline-offset-4" to="/blog/hd-vs-airbrush-makeup-agra/">
                       Compare HD and airbrush makeup

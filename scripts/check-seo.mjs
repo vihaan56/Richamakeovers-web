@@ -9,6 +9,9 @@ const { posts } = JSON.parse(read('src/data/publishedPosts.json'));
 const { redirects } = JSON.parse(read('vercel.json'));
 const entries = buildSitemapEntries({ posts });
 const titles = new Set();
+const bridalPath = '/bridal-makeup-agra/';
+assert(entries.some(entry => entry.loc === SITE_ORIGIN + bridalPath));
+assert(redirects.some(r => r.source === bridalPath.slice(0, -1) && r.destination === bridalPath && r.permanent));
 assert(read('public/robots.txt').includes(SITE_ORIGIN + '/sitemap_index.xml'));
 for (const { loc } of entries) {
   const path = new URL(loc).pathname;
@@ -19,7 +22,26 @@ for (const { loc } of entries) {
   const title = html.match(/<title>(.+?)<\/title>/)?.[1];
   assert(title && !titles.has(title), loc);
   titles.add(title);
-  if (path === '/') assert.match(title, /best makeup artist in agra/i);
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  assert(main, path);
+  if (path === '/') {
+    assert.match(title, /best makeup artist in agra/i);
+    assert.match(main, /best makeup artist in agra/i);
+  }
+  if (['/', '/about/', '/portfolio/', '/prices/', '/blog/hd-vs-airbrush-makeup-agra/'].includes(path)) {
+    assert(main.includes('href="' + bridalPath + '"'), 'Missing contextual bridal link on ' + path);
+  }
+  if (path === bridalPath) {
+    for (const target of ['/portfolio/', '/prices/', '/about/', '/blog/hd-vs-airbrush-makeup-agra/', '/contact/?service=Bridal%20Makeup']) {
+      assert(main.includes('href="' + target + '"'), target);
+      assert(existsSync('dist' + new URL(target, SITE_ORIGIN).pathname + 'index.html'), target);
+    }
+    const { '@graph': graph } = JSON.parse(html.match(/<script id="structured-data"[^>]*>([\s\S]*?)<\/script>/)[1]);
+    const page = graph.find(item => item['@type'] === 'WebPage');
+    const service = graph.find(item => item['@type'] === 'Service');
+    assert.equal(page.mainEntity['@id'], service['@id']);
+    assert.equal(service.url, loc);
+  }
   for (const [, data] of html.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)) JSON.parse(data);
   assert(!html.includes('href="/blog/hd-vs-airbrush-makeup/"'), loc);
   for (const [, file] of html.matchAll(/(\/looks\/[\w.-]+\.webp) /g)) assert(existsSync('dist' + file), file);
@@ -36,4 +58,4 @@ for (const [from, to] of [['/conta', '/contact/'], ['/blog/' + slug, guide]]) {
     assert(redirects.some(r => r.source === source && r.permanent && r.destination === to), source);
   }
 }
-console.log('SEO checks passed for', entries.length, 'sitemap URLs and four redirect rules');
+console.log('SEO checks passed for', entries.length, 'sitemap URLs and five redirect rules');

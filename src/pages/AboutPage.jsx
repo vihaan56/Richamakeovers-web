@@ -163,11 +163,11 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-7">
             <h2 className="font-serif text-3xl font-medium text-[#161412] sm:text-4xl">
-              Looking for the Best Bridal Makeup Artist in Agra?
+              Planning your wedding in Agra?
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#4E4842] sm:text-base">
-              Reserve your wedding, engagement, or family celebration dates in advance at our
-              Agra studio near Kargil Hospital, open all days from 10 AM to 10 PM.
+              Explore <Link to="/bridal-makeup-agra/" className="underline underline-offset-4">bridal makeup with Richa</Link>
+              {' '}or visit the Agra studio near Kargil Hospital, open daily from 10 AM to 10 PM.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <Link

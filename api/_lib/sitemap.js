@@ -10,6 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FALLBACK_SNAPSHOT_PATH = path.resolve(__dirname, '../../src/data/publishedPosts.json');
 
 const CORE_ROUTE_BASELINES = {
+  bridal: '2026-12-15T00:00:00+00:00',
   home: '2026-12-11T00:00:00+00:00',
   about: '2026-12-11T00:00:00+00:00',
   contact: '2026-12-11T00:00:00+00:00',
@@ -66,11 +67,16 @@ export function buildSitemapEntries({
     settingsLatestDate,
     latestPortfolioDate,
     latestPostDate,
+    CORE_ROUTE_BASELINES.bridal,
     CORE_ROUTE_BASELINES.home
   );
 
   const entries = [
     { loc: `${SITE_ORIGIN}/`, lastmod: latestHomeDate },
+    {
+      loc: `${SITE_ORIGIN}/bridal-makeup-agra/`,
+      lastmod: pickLatestDate(settingsLatestDate, CORE_ROUTE_BASELINES.bridal),
+    },
     {
       loc: `${SITE_ORIGIN}/about/`,
       lastmod: pickLatestDate(settingsLatestDate, CORE_ROUTE_BASELINES.about),

@@ -424,6 +424,9 @@ export default function BlogArticlePage() {
               >
                 Explore Portfolio
               </Link>
+              <Link to="/bridal-makeup-agra/" className="inline-flex min-h-11 items-center px-3 text-sm text-[#D9B982] underline underline-offset-4">
+                Plan your bridal makeup in Agra
+              </Link>
               <Link
                 to="/contact/"
                 className="inline-flex min-h-11 items-center gap-2 bg-[#B08D57] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#161412] hover:bg-[#D9B982]"

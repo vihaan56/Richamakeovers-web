@@ -1,0 +1,123 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { ABOUT_IMAGES } from '../data/portfolioData';
+import imageVariants from '../data/imageVariants.json';
+import { PRICING_PACKAGES } from '../data/siteData';
+import { useStudioSettings } from '../hooks/useStudioSettings';
+
+const portrait = ABOUT_IMAGES.secondary;
+const price = PRICING_PACKAGES.find(pkg => pkg.id === 'bridal-studio').price.replace('/-', '');
+const enquiry = '/contact/?service=Bridal%20Makeup';
+const inlineLink = 'font-medium underline decoration-[#B08D57] underline-offset-4 hover:decoration-current';
+const action = 'inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.13em]';
+
+export default function BridalPage() {
+  const { business } = useStudioSettings();
+  const message = 'Hi Richa, could you check your availability for bridal makeup?\nWedding date: \nStudio or venue: \nReady by: \nOther functions: ';
+  return (
+    <>
+      <section className="bg-[#F3ECE1]/60">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-9 sm:px-8 sm:py-14 md:grid-cols-[1.15fr_1fr] lg:gap-20 lg:py-20">
+          <div>
+            <nav aria-label="Breadcrumb" className="mb-7 text-xs text-[#62574D]">
+              <Link to="/" className="hover:underline">Home</Link>
+              <span aria-hidden="true" className="mx-3">/</span>
+              <span aria-current="page">Bridal Makeup</span>
+            </nav>
+            <h1 className="font-serif text-5xl font-medium leading-[1.04] lg:text-7xl">
+              Bridal Makeup in Agra
+            </h1>
+            <p className="mt-5 leading-relaxed text-[#4E4842]">
+              What do you want to recognise first in your wedding photos? Your favourite
+              kohl liner, the freckles you love, or the red lip you always wear?{' '}
+              <Link to="/about/" className={inlineLink}>Richa Chhabra</Link> plans your
+              bridal look around those details, your outfit and the light at your ceremony.
+            </p>
+            <p className="mt-6 font-serif text-2xl font-semibold">Studio bridal makeup from {price}</p>
+            <p className="mt-1 text-sm text-[#62574D]">{business.address}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link to={enquiry} className={action + ' bg-[#161412] text-[#FAF7F2] hover:bg-[#493B31]'}>
+                Check my date <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link to="/portfolio/" className={inlineLink + ' py-3 text-sm'}>See bridal looks</Link>
+            </div>
+          </div>
+          <img src={portrait.src} srcSet={imageVariants[portrait.src]}
+            sizes="(min-width: 1152px) 470px, (min-width: 768px) 43vw, 95vw"
+            alt={portrait.alt} width={portrait.width} height={portrait.height} fetchPriority="high"
+            className="aspect-[4/5] w-full object-cover object-top" />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+        <h2 className="font-serif text-4xl font-medium sm:text-5xl">From the first photos to the pheras</h2>
+        <div className="mt-8 grid gap-8 text-[#4E4842] md:grid-cols-2 lg:gap-16">
+          <div className="border-t border-[#B08D57] pt-5">
+            <h3 className="font-serif text-3xl text-[#161412]">A daytime wedding</h3>
+            <p className="mt-3 leading-relaxed">
+              For an outdoor ceremony, bring a photo of your lehenga in daylight. A peach
+              dupatta can look warmer in the sun than it does indoors. Try pairing it with
+              a soft rose lip and fine liner, or choose one bolder detail from the{' '}
+              <Link to="/portfolio/" className={inlineLink}>bridal portfolio</Link>.
+            </p>
+          </div>
+          <div className="border-t border-[#B08D57] pt-5">
+            <h3 className="font-serif text-3xl text-[#161412]">An evening reception</h3>
+            <p className="mt-3 leading-relaxed">
+              If you’re changing into a darker outfit, a deeper lip or a softly smoked lash
+              line can change the mood without covering up your skin. Tell Richa how much
+              time you have between events so she can quote for a touch-up or a second look.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-[#E6DACB] bg-[#F3ECE1]/50">
+        <div className="mx-auto grid max-w-6xl gap-6 px-5 py-14 sm:px-8 md:grid-cols-[1fr_2fr] lg:py-20">
+          <h2 className="font-serif text-4xl font-medium">Before you book</h2>
+          <div className="divide-y divide-[#D6C6AF]">
+            <details open className="pb-5">
+              <summary className="cursor-pointer font-serif text-2xl font-semibold">What does the studio price cover?</summary>
+              <p className="mt-3 leading-relaxed text-[#4E4842]">
+                The {price} starting rate is for bridal makeup at our Agra studio, with shade
+                matching and a look tailored to your outfit. Ask for an itemised quote for
+                hair styling, draping, lashes or a change of look. You can also{' '}
+                <Link className={inlineLink} to="/prices/">compare engagement and guest makeup prices</Link>.
+              </p>
+            </details>
+            <details className="py-5">
+              <summary className="cursor-pointer font-serif text-2xl font-semibold">Should I choose HD or airbrush makeup?</summary>
+              <p className="mt-3 leading-relaxed text-[#4E4842]">
+                Tell Richa where you prefer extra coverage and where you want your natural
+                skin to show. Both techniques are available by quote. Read the{' '}
+                <Link className={inlineLink} to="/blog/hd-vs-airbrush-makeup-agra/">HD and airbrush comparison</Link>
+                {' '}before discussing your preferred finish.
+              </p>
+            </details>
+            <details className="pt-5">
+              <summary className="cursor-pointer font-serif text-2xl font-semibold">Can I get ready at my wedding venue in Agra?</summary>
+              <p className="mt-3 leading-relaxed text-[#4E4842]">
+                Venue appointments depend on travel and availability. Send the hotel or venue
+                name, the date and the time you need to leave for photos. If you’re planning
+                from abroad, include your time zone. Ask Richa to confirm travel costs and
+                any early start charges before reserving your date.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#161412] px-5 py-14 text-center text-[#FAF7F2]">
+        <h2 className="font-serif text-4xl font-medium">When is your wedding?</h2>
+        <p className="mx-auto mt-3 max-w-xl leading-relaxed text-[#E6DACB]">
+          Share your date, venue and ready-by time. Richa will check the schedule before confirming your booking.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-4">
+          <a href={`https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(message)}`}
+            className={action + ' bg-[#D9B982] text-[#161412] hover:bg-[#FAF7F2]'}>WhatsApp Richa</a>
+          <Link to={enquiry} className={action + ' border border-[#D9B982] hover:text-[#D9B982]'}>Send a bridal enquiry</Link>
+        </div>
+      </section>
+    </>
+  );
+}

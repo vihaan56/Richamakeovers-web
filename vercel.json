@@ -25,6 +25,11 @@
       "permanent": true
     },
     {
+      "source": "/bridal-makeup-agra",
+      "destination": "/bridal-makeup-agra/",
+      "permanent": true
+    },
+    {
       "source": "/about",
       "destination": "/about/",
       "permanent": true
