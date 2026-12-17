@@ -144,11 +144,11 @@ export default function Footer() {
           <p>Copyright © 2026 Makeup by Richamakeovers</p>
           <MeasurementChoice />
           <p className="tracking-wide">Agra, Uttar Pradesh, India</p>
-          <p className="whitespace-nowrap">
-            Website by{' '}
+          <p className="text-balance">
+            Website created and managed by{' '}
             <a
               href="https://www.brandbuddies.co.in/"
-              className="text-[#C8B49E] underline underline-offset-4 transition-colors hover:text-[#FAF7F2]"
+              className="whitespace-nowrap text-[#C8B49E] underline underline-offset-4 transition-colors hover:text-[#FAF7F2]"
             >
               Brand Buddies
             </a>
