@@ -1,3 +1,4 @@
+import { savedEnquiry } from '../lib/measurement';
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -139,6 +140,7 @@ export default function ContactPage() {
       const payload = await response.json().catch(() => ({}));
 
       if (response.ok && payload.ok) {
+        savedEnquiry(payload);
         setStatus({
           type: 'success',
           text:
