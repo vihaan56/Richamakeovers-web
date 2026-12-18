@@ -1,3 +1,6 @@
+import ReviewManager from '../components/ReviewManager';
+import { checkImage, imageDescriptionError, uploadImage } from '../lib/studioImages';
+import imageVariants from '../data/imageVariants.json';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -69,7 +72,11 @@ function emptyBlogForm() {
 }
 
 export default function AdminDashboard({ onLogout }) {
-  const [activeTab, setActiveTab] = useState('portfolio');
+  const [activeTab, setActiveTab] = useState('inquiries');
+  const [inquiryFilter, setInquiryFilter] = useState('all');
+  const [search, setSearch] = useState('');
+  const [portfolioSearch, setPortfolioSearch] = useState('');
+  const [needsAlt, setNeedsAlt] = useState(false);
   const [portfolioItems, setPortfolioItems] = useState([]);
   const [portfolioFilter, setPortfolioFilter] = useState('All');
   const [blogItems, setBlogItems] = useState([]);
@@ -152,8 +159,6 @@ export default function AdminDashboard({ onLogout }) {
     } else if (activeTab === 'database') {
       loadDatabaseInfo();
       loadSettings();
-    } else if (activeTab === 'portfolio') {
-      loadItems();
     } else if (activeTab === 'blog') {
       loadBlogItems();
       loadBlogCategories();
@@ -166,9 +171,6 @@ export default function AdminDashboard({ onLogout }) {
       await Promise.all([
         loadItems(),
         loadBlogItems(),
-        loadBlogCategories(),
-        loadInquiries(),
-        loadDatabaseInfo(),
         loadSettings(),
       ]);
     } finally {
@@ -231,6 +233,17 @@ export default function AdminDashboard({ onLogout }) {
     }
   }
 
+  async function saveReviews(reviews) {
+    const json = await apiFetch(API_BASE + '/settings', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: 'testimonials', value: reviews, previous: studioSettings.testimonials }),
+    });
+    setStudioSettings(prev => ({ ...prev, testimonials: json.value }));
+    await refreshStudioSettings();
+    showNotice('Reviews saved. Only live reviews appear on the homepage.');
+  }
+
   // ---------- Portfolio Actions ----------
 
   async function handleSubmitForm(e) {
@@ -242,6 +255,9 @@ export default function AdminDashboard({ onLogout }) {
     }
     setSaving(true);
     try {
+      const problem = imageDescriptionError(addAlt);
+      if (problem) throw new Error(problem);
+      const photo = await checkImage(addImageUrl.trim());
       const json = await apiFetch(`${API_BASE}/portfolio`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -252,7 +268,9 @@ export default function AdminDashboard({ onLogout }) {
           order: Number(addOrder) || 10,
           isPublished: addIsPublished,
           imageUrl: addImageUrl.trim(),
-          alt: addAlt.trim() || addTitle.trim(),
+          alt: addAlt.trim(),
+          width: photo.naturalWidth,
+          height: photo.naturalHeight,
         }),
       });
       setPortfolioItems((prev) =>
@@ -273,6 +291,10 @@ export default function AdminDashboard({ onLogout }) {
     if (!editingId) return;
     setSaving(true);
     try {
+      const problem = imageDescriptionError(editAlt);
+      if (problem) throw new Error(problem);
+      if (!editTitle.trim() || !editImageUrl.trim()) throw new Error('Enter a title and image.');
+      const photo = await checkImage(editImageUrl.trim());
       const json = await apiFetch(`${API_BASE}/portfolio`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
@@ -284,7 +306,9 @@ export default function AdminDashboard({ onLogout }) {
           order: Number(editOrder) || 10,
           isPublished: editIsPublished,
           imageUrl: editImageUrl.trim() || undefined,
-          alt: editAlt.trim() || editTitle.trim(),
+          alt: editAlt.trim(),
+          width: photo.naturalWidth,
+          height: photo.naturalHeight,
         }),
       });
       setPortfolioItems((prev) =>
@@ -408,6 +432,15 @@ export default function AdminDashboard({ onLogout }) {
       bodyContent = normalizeMarkdownContent(blogForm.body);
     }
 
+    if (blogForm.mainImageUrl.trim()) {
+      const problem = imageDescriptionError(blogForm.mainImageAlt);
+      if (problem) return showNotice(problem, 'error');
+      try {
+        await checkImage(blogForm.mainImageUrl.trim());
+      } catch (err) {
+        return showNotice(err.message, 'error');
+      }
+    }
     const mainImage = blogForm.mainImageUrl.trim()
       ? {
           alt: blogForm.mainImageAlt.trim() || blogForm.title.trim(),
@@ -552,32 +585,19 @@ export default function AdminDashboard({ onLogout }) {
     const file = input?.files?.[0];
     if (!file) return;
 
-    const formData = new FormData();
-    formData.append('folder', kind === 'blog' ? 'blog-images' : 'portfolio-images');
-    formData.append('image', file);
-
     setSaving(true);
     try {
-      const json = await apiFetch(`${API_BASE}/upload-image`, {
-        method: 'POST',
-        body: formData,
-      });
-
+      const url = await uploadImage(file, kind === 'blog' ? 'blog-images' : 'portfolio-images', apiFetch);
       if (kind === 'add') {
-        setAddImageUrl(json.assetUrl);
-        if (!addAlt.trim()) setAddAlt(json.suggestedAlt || json.filename || '');
+        if (addImageUrl) setAddAlt('');
+        setAddImageUrl(url);
       } else if (kind === 'edit') {
-        setEditImageUrl(json.assetUrl);
-        if (!editAlt.trim()) setEditAlt(json.suggestedAlt || json.filename || '');
-      } else if (kind === 'blog') {
-        setBlogForm((prev) => ({
-          ...prev,
-          mainImageUrl: json.assetUrl,
-          mainImageAlt: prev.mainImageAlt || json.suggestedAlt || '',
-        }));
+        setEditImageUrl(url);
+        setEditAlt('');
+      } else {
+        setBlogForm(prev => ({ ...prev, mainImageUrl: url, mainImageAlt: prev.mainImageUrl ? '' : prev.mainImageAlt }));
       }
-      loadDatabaseInfo();
-      showNotice('Image uploaded and registered in media database.');
+      showNotice('Image uploaded. Check the preview and alt text, then save.');
     } catch (err) {
       showNotice(err.message || 'Image upload failed.', 'error');
     } finally {
@@ -674,7 +694,7 @@ export default function AdminDashboard({ onLogout }) {
       a.download = `richamakeovers-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showNotice('Full database backup downloaded.');
+      showNotice('Content backup downloaded. Uploaded files are referenced by URL.');
     } catch (err) {
       showNotice(err.message || 'Backup export failed.', 'error');
     }
@@ -738,10 +758,16 @@ export default function AdminDashboard({ onLogout }) {
   const sortedPortfolio = portfolioItems
     .slice()
     .sort((a, b) => (a.order || 0) - (b.order || 0));
-  const displayItems =
-    portfolioFilter === 'All'
-      ? sortedPortfolio
-      : sortedPortfolio.filter((item) => item.category === portfolioFilter);
+  const needsDescription = item => !item.image?.alt || item.image.alt === item.title || imageDescriptionError(item.image.alt);
+  const displayItems = sortedPortfolio.filter(item =>
+    (portfolioFilter === 'All' || item.category === portfolioFilter) &&
+    (!needsAlt || needsDescription(item)) &&
+    [item.title, item.image?.alt, item.slug?.current].join(' ').toLowerCase().includes(portfolioSearch.trim().toLowerCase())
+  );
+  const visibleInquiries = inquiries.filter(item =>
+    (inquiryFilter === 'all' || item.status === inquiryFilter) &&
+    [item.name, item.phone, item.email, item.service, item.eventDate].join(' ').toLowerCase().includes(search.trim().toLowerCase())
+  );
   const sortedBlogItems = blogItems
     .slice()
     .sort(
@@ -753,7 +779,7 @@ export default function AdminDashboard({ onLogout }) {
 
   return (
     <section className="min-h-screen bg-[#FAF7F2] text-[#161412]">
-      <header className="border-b border-[#E6DACB] bg-[#F3ECE1] sticky top-0 z-10">
+      <header className="border-b border-[#E6DACB] bg-[#F3ECE1] lg:sticky lg:top-0 z-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 py-5">
             <div>
@@ -761,7 +787,7 @@ export default function AdminDashboard({ onLogout }) {
                 Richa Makeovers · Studio
               </h1>
               <p className="text-xs uppercase tracking-[0.22em] text-[#8A6938]">
-                Owner dashboard — portfolio, blog, inquiries &amp; Turso database
+                Studio dashboard
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -790,11 +816,11 @@ export default function AdminDashboard({ onLogout }) {
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-8">
+      <div className="studio-tools mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-8">
         {message && (
           <div
             role="status"
-            className={`mb-6 flex items-center justify-between gap-4 rounded p-4 text-sm border ${
+            className={`sticky top-2 z-20 shadow-sm mb-6 flex items-center justify-between gap-4 rounded p-4 text-sm border ${
               messageType === 'success'
                 ? 'border-[#B08D57]/50 bg-[#F3ECE1] text-[#2A1E17]'
                 : 'border-[#B42318]/40 bg-[#FEF3F2] text-[#B42318]'
@@ -811,59 +837,27 @@ export default function AdminDashboard({ onLogout }) {
           </div>
         )}
 
-        {/* Navigation Tabs */}
-        <div className="border-b border-[#E6DACB] mb-8 flex flex-wrap gap-1.5">
-          <button
-            type="button"
-            onClick={() => setActiveTab('portfolio')}
-            className={`px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] border-b-2 transition-all ${
-              activeTab === 'portfolio'
-                ? 'border-[#2A1E17] bg-[#2A1E17] text-[#FAF7F2]'
-                : 'border-transparent bg-[#F3ECE1] text-[#4E4842] hover:text-[#2A1E17]'
-            }`}
-          >
-            Portfolio ({portfolioItems.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('blog')}
-            className={`px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] border-b-2 transition-all ${
-              activeTab === 'blog'
-                ? 'border-[#2A1E17] bg-[#2A1E17] text-[#FAF7F2]'
-                : 'border-transparent bg-[#F3ECE1] text-[#4E4842] hover:text-[#2A1E17]'
-            }`}
-          >
-            Blog Posts ({blogItems.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('inquiries')}
-            className={`px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] border-b-2 transition-all inline-flex items-center gap-2 ${
-              activeTab === 'inquiries'
-                ? 'border-[#2A1E17] bg-[#2A1E17] text-[#FAF7F2]'
-                : 'border-transparent bg-[#F3ECE1] text-[#4E4842] hover:text-[#2A1E17]'
-            }`}
-          >
-            <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-            Inquiries ({inquiries.length})
-            {newInquiryCount > 0 && (
-              <span className="rounded-full bg-[#B08D57] px-2 py-0.5 text-[10px] font-semibold text-[#161412]">
-                {newInquiryCount} new
-              </span>
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('database')}
-            className={`px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] border-b-2 transition-all inline-flex items-center gap-2 ${
-              activeTab === 'database'
-                ? 'border-[#2A1E17] bg-[#2A1E17] text-[#FAF7F2]'
-                : 'border-transparent bg-[#F3ECE1] text-[#4E4842] hover:text-[#2A1E17]'
-            }`}
-          >
-            <Database className="h-3.5 w-3.5" aria-hidden="true" />
-            Database &amp; Settings
-          </button>
+        <nav aria-label="Studio tools" className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {[
+            ['inquiries', 'Enquiries', newInquiryCount + ' new'],
+            ['portfolio', 'Portfolio', portfolioItems.length + ' images'],
+            ['reviews', 'Reviews', (studioSettings?.testimonials?.length ?? '…') + ' reviews'],
+            ['blog', 'Blog', blogItems.length + ' posts'],
+            ['database', 'Settings', 'Media & backup'],
+          ].map(([id, label, detail]) => (
+            <button key={id} type="button" aria-pressed={activeTab === id} disabled={saving}
+              onClick={() => { setMessage(''); setActiveTab(id); }}
+              className={`rounded border border-[#E6DACB] px-4 py-3 text-left transition-colors ${activeTab === id
+                ? 'bg-[#2A1E17] text-white' : 'bg-[#F3ECE1] text-[#2A1E17] hover:border-[#8A6938]'}`}>
+              <span className="block font-medium">{label}</span>
+              <span className="text-xs opacity-80">{detail}</span>
+            </button>
+          ))}
+        </nav>
+        <div hidden={activeTab !== 'reviews'}>
+          {Array.isArray(studioSettings?.testimonials)
+          ? <ReviewManager reviews={studioSettings.testimonials} apiFetch={apiFetch} onSave={saveReviews} saving={saving} setSaving={setSaving} />
+          : <button onClick={loadSettings}>{loading ? 'Loading reviews…' : 'Reload reviews'}</button>}
         </div>
 
         {/* ==================== PORTFOLIO TAB ==================== */}
@@ -941,7 +935,7 @@ export default function AdminDashboard({ onLogout }) {
                   <div className="flex gap-2">
                     <input
                       value={addImageUrl}
-                      onChange={(e) => setAddImageUrl(e.target.value)}
+                      onChange={(e) => { setAddImageUrl(e.target.value); if (addImageUrl) setAddAlt(''); }}
                       placeholder="/uploads/... or https://..."
                       className="w-full border border-[#C8B49E] bg-[#FAF7F2] px-3 py-3 text-sm text-[#161412] focus:outline-none focus:border-[#8A6938]"
                     />
@@ -965,9 +959,10 @@ export default function AdminDashboard({ onLogout }) {
 
                 <div className="lg:col-span-2">
                   <label className="block text-[11px] uppercase tracking-[0.2em] text-[#8A6938] mb-2">
-                    Alt Text
+                    Alt text * — describe the visible look
                   </label>
                   <input
+                    required aria-label="Portfolio alt text"
                     value={addAlt}
                     onChange={(e) => setAddAlt(e.target.value)}
                     placeholder="Describe the bridal look"
@@ -990,7 +985,7 @@ export default function AdminDashboard({ onLogout }) {
                   {addImageUrl && (
                     <img
                       src={addImageUrl}
-                      alt="Preview"
+                      alt={addAlt || "Portfolio preview"}
                       className="h-11 w-11 rounded border border-[#C8B49E] object-cover object-top"
                     />
                   )}
@@ -1029,15 +1024,19 @@ export default function AdminDashboard({ onLogout }) {
                 </div>
               </div>
 
+              <div className="flex flex-wrap items-center gap-4 p-4">
+                <input type="search" className="min-w-0 flex-1 rounded border border-[#C8B49E] bg-white p-3" placeholder="Find a photo by title or alt text" aria-label="Search portfolio" value={portfolioSearch} onChange={e => setPortfolioSearch(e.target.value)} />
+                <label className="text-sm"><input type="checkbox" checked={needsAlt} onChange={e => setNeedsAlt(e.target.checked)} /> Check alt text ({portfolioItems.filter(needsDescription).length})</label>
+              </div>
               {loading && portfolioItems.length === 0 ? (
                 <div className="p-8 text-center text-[#4E4842]">Loading portfolio images…</div>
               ) : displayItems.length === 0 ? (
                 <div className="p-8 text-center text-[#4E4842]">
-                  No portfolio images in this category yet. Add one above.
+                  No images match these filters.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left">
+                  <table className="studio-list w-full text-left">
                     <thead>
                       <tr className="border-b border-[#E6DACB] bg-[#F3ECE1]/60">
                         <th className="px-6 py-4 text-[10px] uppercase tracking-[0.2em] text-[#8A6938] font-medium">
@@ -1228,14 +1227,14 @@ export default function AdminDashboard({ onLogout }) {
                     {blogForm.mainImageUrl && (
                       <img
                         src={blogForm.mainImageUrl}
-                        alt="Featured preview"
+                        alt={blogForm.mainImageAlt || "Featured preview"}
                         className="h-11 w-11 shrink-0 rounded border border-[#C8B49E] object-cover object-top"
                       />
                     )}
                     <input
                       value={blogForm.mainImageUrl}
                       onChange={(e) =>
-                        setBlogForm((prev) => ({ ...prev, mainImageUrl: e.target.value }))
+                        setBlogForm((prev) => ({ ...prev, mainImageUrl: e.target.value, mainImageAlt: prev.mainImageUrl ? '' : prev.mainImageAlt }))
                       }
                       placeholder="/uploads/... or /wp-content/uploads/..."
                       className="w-full border border-[#C8B49E] bg-[#FAF7F2] px-4 py-3 text-sm text-[#161412] focus:outline-none focus:border-[#8A6938]"
@@ -1263,6 +1262,7 @@ export default function AdminDashboard({ onLogout }) {
                     Image Alt Text
                   </label>
                   <input
+                    required={Boolean(blogForm.mainImageUrl.trim())} aria-label="Featured image alt text"
                     value={blogForm.mainImageAlt}
                     onChange={(e) =>
                       setBlogForm((prev) => ({ ...prev, mainImageAlt: e.target.value }))
@@ -1490,7 +1490,7 @@ export default function AdminDashboard({ onLogout }) {
                 <div className="p-8 text-center text-[#4E4842]">No blog posts yet. Add one above.</div>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left">
+                  <table className="studio-list w-full text-left">
                     <thead>
                       <tr className="border-b border-[#E6DACB] bg-[#F3ECE1]/60">
                         <th className="px-6 py-4 text-[10px] uppercase tracking-[0.2em] text-[#8A6938] font-medium">
@@ -1674,7 +1674,7 @@ export default function AdminDashboard({ onLogout }) {
                   Client Booking Inquiries ({inquiries.length})
                 </h2>
                 <p className="text-xs text-[#787068]">
-                  Every submission from the /contact/ appointment form is stored in Turso here.
+                  Search bookings and update follow-ups.
                 </p>
               </div>
               <button
@@ -1686,13 +1686,20 @@ export default function AdminDashboard({ onLogout }) {
               </button>
             </div>
 
-            {inquiries.length === 0 ? (
+            <div className="flex flex-wrap gap-3 px-5 py-4">
+              <input type="search" aria-label="Find enquiries" value={search} onChange={e => setSearch(e.target.value)} placeholder="Name, phone, service or date" className="min-w-0 flex-1 rounded border border-[#C8B49E] bg-white p-3" />
+              <select className="rounded border border-[#C8B49E] bg-white p-3 capitalize" aria-label="Filter enquiries by status" value={inquiryFilter} onChange={e => setInquiryFilter(e.target.value)}>
+                <option value="all">All enquiries</option>
+                {INQUIRY_STATUSES.map(status => <option key={status} value={status}>{status} ({inquiries.filter(i => i.status === status).length})</option>)}
+              </select>
+            </div>
+            {visibleInquiries.length === 0 ? (
               <div className="p-8 text-center text-[#4E4842]">
-                No inquiries yet. Submissions from the Contact / Book Appointment page will appear here.
+                {inquiries.length ? 'No enquiries match these filters.' : 'New booking enquiries will appear here.'}
               </div>
             ) : (
               <div className="divide-y divide-[#E6DACB] bg-[#FAF7F2]">
-                {inquiries.map((inq) => (
+                {visibleInquiries.map((inq) => (
                   <div key={inq._id} className="p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-3">
@@ -1779,7 +1786,7 @@ export default function AdminDashboard({ onLogout }) {
                   onClick={handleDownloadBackup}
                   className="inline-flex min-h-10 items-center gap-2 bg-[#161412] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#8A6938]"
                 >
-                  <Download className="h-4 w-4" aria-hidden="true" /> Export Full JSON Backup
+                  <Download className="h-4 w-4" aria-hidden="true" /> Export content (JSON)
                 </button>
               </div>
 
@@ -1894,7 +1901,7 @@ export default function AdminDashboard({ onLogout }) {
                     <div key={asset.id} className="border border-[#E6DACB] bg-[#FAF7F2] p-2">
                       <img
                         src={asset.url}
-                        alt={asset.alt || asset.filename}
+                        alt={asset.alt || "Uploaded media preview"} loading="lazy"
                         className="aspect-square w-full object-cover object-top"
                       />
                       <p className="mt-2 truncate text-[11px] text-[#4E4842]">{asset.filename}</p>
@@ -1942,6 +1949,7 @@ function ViewRow({ item, onEdit, onDelete }) {
         {item.image?.asset?.url ? (
           <img
             src={item.image.asset.url}
+            srcSet={imageVariants[item.image.asset.url]} sizes="64px" loading="lazy"
             alt={item.image?.alt || item.title}
             className="h-16 w-16 object-cover object-top rounded border border-[#E6DACB]"
           />
@@ -1951,7 +1959,9 @@ function ViewRow({ item, onEdit, onDelete }) {
           </div>
         )}
       </td>
-      <td className="px-6 py-4 text-sm font-medium text-[#161412]">{item.title}</td>
+      <td className="px-6 py-4 text-sm font-medium text-[#161412]">{item.title}
+        <span className="mt-1 block text-xs font-normal text-[#645345]">Alt text · {item.image?.alt || 'Missing'}</span>
+      </td>
       <td className="px-6 py-4 text-sm text-[#4E4842]">{item.slug?.current || item.slug || '—'}</td>
       <td className="px-6 py-4 text-sm text-[#161412]">{item.category}</td>
       <td className="px-6 py-4 text-sm text-[#4E4842]">{item.order}</td>
@@ -2045,20 +2055,23 @@ function EditRow({
       </td>
       <td className="px-6 py-4 space-y-1.5">
         <input
+          aria-label="Photo title"
           value={editTitle}
           onChange={(e) => setEditTitle(e.target.value)}
           placeholder="Title"
           className="w-full border border-[#C8B49E] bg-[#FAF7F2] px-3 py-2 text-sm text-[#161412] focus:outline-none focus:border-[#8A6938]"
         />
         <input
+          aria-label="Edit portfolio alt text"
           value={editAlt}
           onChange={(e) => setEditAlt(e.target.value)}
-          placeholder="Alt text"
+          placeholder="Describe the image"
           className="w-full border border-[#C8B49E] bg-[#FAF7F2] px-3 py-1.5 text-xs text-[#4E4842] focus:outline-none focus:border-[#8A6938]"
         />
       </td>
       <td className="px-6 py-4 space-y-1.5">
         <input
+          aria-label="Photo slug"
           value={editSlug}
           onChange={(e) => setEditSlug(e.target.value)}
           placeholder="Slug"
@@ -2066,13 +2079,14 @@ function EditRow({
         />
         <input
           value={editImageUrl}
-          onChange={(e) => setEditImageUrl(e.target.value)}
+          onChange={(e) => { setEditImageUrl(e.target.value); setEditAlt(''); }}
           placeholder="Image URL"
           className="w-full border border-[#C8B49E] bg-[#FAF7F2] px-3 py-1.5 text-xs text-[#4E4842] focus:outline-none focus:border-[#8A6938]"
         />
       </td>
       <td className="px-6 py-4">
         <select
+          aria-label="Photo category"
           value={editCategory}
           onChange={(e) => setEditCategory(e.target.value)}
           className="w-full border border-[#C8B49E] bg-[#FAF7F2] px-3 py-2 text-sm text-[#161412] focus:outline-none focus:border-[#8A6938]"
@@ -2087,6 +2101,7 @@ function EditRow({
       <td className="px-6 py-4">
         <input
           type="number"
+          aria-label="Display order"
           value={editOrder}
           onChange={(e) => setEditOrder(e.target.value)}
           className="w-20 border border-[#C8B49E] bg-[#FAF7F2] px-3 py-2 text-sm text-[#161412] focus:outline-none focus:border-[#8A6938]"

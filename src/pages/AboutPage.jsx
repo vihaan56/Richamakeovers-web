@@ -37,7 +37,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
           <motion.div
             variants={imageReveal}
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={VIEWPORT_ONCE}
             className="lg:col-span-5"

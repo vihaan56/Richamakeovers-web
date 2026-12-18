@@ -1,3 +1,4 @@
+import { deferDecoration } from '../lib/deferDecoration';
 import { Suspense, lazy, useEffect, useState } from 'react';
 
 const LazyFloralCanvas = lazy(() => import('./LuxuryFloralCanvas'));
@@ -11,14 +12,21 @@ export default function AmbientFloralLayer({ variant = 'hero' }) {
     const desktopQuery = window.matchMedia('(min-width: 768px) and (pointer: fine)');
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+    let cancel;
     const evaluate = () => {
-      setEnable3D(desktopQuery.matches && !motionQuery.matches);
+      cancel?.();
+      if (desktopQuery.matches && !motionQuery.matches) {
+        cancel = deferDecoration(() => setEnable3D(true));
+      } else {
+        setEnable3D(false);
+      }
     };
 
     evaluate();
     desktopQuery.addEventListener?.('change', evaluate);
     motionQuery.addEventListener?.('change', evaluate);
     return () => {
+      cancel?.();
       desktopQuery.removeEventListener?.('change', evaluate);
       motionQuery.removeEventListener?.('change', evaluate);
     };

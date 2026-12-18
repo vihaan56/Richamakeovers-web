@@ -201,6 +201,11 @@ export const SCHEMA_STATEMENTS = [
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS image_files (
+    id TEXT PRIMARY KEY,
+    mime_type TEXT NOT NULL,
+    content BLOB NOT NULL
+  )`,
   `CREATE TABLE IF NOT EXISTS media_assets (
     id TEXT PRIMARY KEY,
     filename TEXT NOT NULL,
@@ -234,13 +239,20 @@ async function seedInitialData(client) {
     client.execute('SELECT COUNT(*) AS count FROM categories'),
     client.execute('SELECT COUNT(*) AS count FROM posts'),
     client.execute('SELECT COUNT(*) AS count FROM portfolio_items'),
-    client.execute('SELECT COUNT(*) AS count FROM site_settings'),
+    client.execute("SELECT COUNT(*) AS count, COUNT(CASE WHEN key = 'testimonials' THEN 1 END) AS reviews FROM site_settings"),
   ]);
 
   const catCount = Number(catRes.rows[0]?.count || 0);
   const postCount = Number(postRes.rows[0]?.count || 0);
   const portfolioCount = Number(portRes.rows[0]?.count || 0);
   const settingsCount = Number(setRes.rows[0]?.count || 0);
+
+  if (settingsCount && !Number(setRes.rows[0].reviews)) {
+    await client.execute({
+      sql: "INSERT OR IGNORE INTO site_settings (key, value_json, updated_at) VALUES ('testimonials', ?, ?)",
+      args: [JSON.stringify(TESTIMONIALS), now],
+    });
+  }
 
   if (catCount > 0 && postCount > 0 && portfolioCount > 0 && settingsCount > 0) {
     return;
@@ -529,7 +541,7 @@ function formatMediaAssetRow(row) {
     url: row.url,
     mime_type: row.mime_type,
     size_bytes: Number(row.size_bytes ?? 0),
-    alt: row.alt,
+    alt: row.current_alt ?? row.alt,
     folder: row.folder,
     created_at: row.created_at,
   };
@@ -955,7 +967,7 @@ export async function updatePortfolioItem(id, patch) {
   }
 
   const nextImageUrl = patch.imageUrl ? String(patch.imageUrl).trim() : existing.image_url;
-  const nextFullImageUrl = patch.imageUrl ? String(patch.imageUrl).trim() : existing.full_image_url;
+  const nextFullImageUrl = nextImageUrl === existing.image_url ? existing.full_image_url : nextImageUrl;
   const now = new Date().toISOString();
 
   await db.execute({
@@ -965,6 +977,7 @@ export async function updatePortfolioItem(id, patch) {
       category = ?,
       image_url = ?,
       full_image_url = ?,
+      width = ?, height = ?,
       alt = ?,
       sort_order = ?,
       is_published = ?,
@@ -976,6 +989,7 @@ export async function updatePortfolioItem(id, patch) {
       patch.category !== undefined ? patch.category : existing.category,
       nextImageUrl,
       nextFullImageUrl,
+      Number(patch.width) || existing.width, Number(patch.height) || existing.height,
       patch.alt !== undefined ? String(patch.alt) : existing.alt,
       patch.order !== undefined ? Number(patch.order) : Number(existing.sort_order),
       patch.isPublished !== undefined ? (patch.isPublished ? 1 : 0) : existing.is_published,
@@ -1060,7 +1074,13 @@ export async function deleteInquiry(id) {
 
 export async function listMediaAssets() {
   const db = await getDb();
-  const res = await db.execute('SELECT * FROM media_assets ORDER BY created_at DESC');
+  const res = await db.execute(`SELECT m.*,
+    COALESCE((SELECT alt FROM portfolio_items WHERE image_url = m.url LIMIT 1),
+      (SELECT main_image_alt FROM posts WHERE main_image_url = m.url LIMIT 1),
+      (SELECT json_extract(j.value, '$.alt') FROM site_settings s, json_each(s.value_json) j
+       WHERE s.key = 'testimonials' AND json_extract(j.value, '$.screenshot') = m.url LIMIT 1),
+      m.alt) AS current_alt
+    FROM media_assets m ORDER BY m.created_at DESC`);
   return res.rows.map(formatMediaAssetRow);
 }
 

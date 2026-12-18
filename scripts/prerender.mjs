@@ -44,9 +44,12 @@ async function prerender() {
 
   for (const route of allRoutes) {
     const { appHtml, headTags } = render(route);
+    if (appHtml.includes('<!--$!-->')) throw new Error('Incomplete page: ' + route);
+    // Promote React's responsive image hints ahead of the scripts and stylesheets.
+    const hints = appHtml.match(/<link rel="preload" as="image"[^>]*fetchPriority="high"[^>]*>/gi) || [];
     const html = template
-      .replace('<!--SEO_HEAD-->', headTags)
-      .replace('<!--SSR_OUTLET-->', appHtml);
+      .replace('<!--SEO_HEAD-->', hints.join('\n') + headTags)
+      .replace('<!--SSR_OUTLET-->', hints.reduce((body, hint) => body.replace(hint, ''), appHtml));
 
     const outPath =
       route === '/'

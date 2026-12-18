@@ -117,7 +117,7 @@ export default function PortfolioPage() {
                 key={item.id}
                 type="button"
                 variants={fadeUp}
-                initial="hidden"
+                initial={idx < 3 ? false : 'hidden'}
                 whileInView="visible"
                 viewport={VIEWPORT_ONCE}
                 custom={(idx % 3) * 0.06}
@@ -129,7 +129,7 @@ export default function PortfolioPage() {
                   <img
                     src={item.src}
                     srcSet={imageVariants[item.src]}
-                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 1280px) 384px, (min-width: 1024px) calc((100vw - 128px) / 3), (min-width: 640px) calc(50vw - 36px), calc(100vw - 32px)"
                     alt={item.alt}
                     width={item.width}
                     height={item.height}

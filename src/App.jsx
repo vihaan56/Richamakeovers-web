@@ -1,18 +1,29 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import Layout from './components/Layout';
 import BridalPage from './pages/BridalPage';
 import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import PortfolioPage from './pages/PortfolioPage';
-import PricesPage from './pages/PricesPage';
-import BlogIndexPage from './pages/BlogIndexPage';
-import BlogArticlePage from './pages/BlogArticlePage';
-import ContactPage from './pages/ContactPage';
 import AdminLogin from './pages/AdminLogin';
-import AdminDashboard from './pages/AdminDashboard';
 import { usePageSeo } from './hooks/usePageSeo';
+
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+// Prerender complete HTML on the server. In the browser, request only the current route.
+const pages = import.meta.env.SSR
+  ? import.meta.glob('./pages/*Page.jsx', { eager: true, import: 'default' })
+  : import.meta.glob(['./pages/*Page.jsx', '!./pages/HomePage.jsx', '!./pages/BridalPage.jsx']);
+
+function page(name) {
+  const component = pages[`./pages/${name}.jsx`];
+  return import.meta.env.SSR ? component : lazy(component);
+}
+
+const BlogArticlePage = page('BlogArticlePage');
+const BlogIndexPage = page('BlogIndexPage');
+const PortfolioPage = page('PortfolioPage');
+const PricesPage = page('PricesPage');
+const ContactPage = page('ContactPage');
+const AboutPage = page('AboutPage');
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -45,8 +56,10 @@ export default function App() {
   const location = useLocation();
   const [authenticated, setAuthenticated] = useState(null);
   usePageSeo(location.pathname);
+  const isAdmin = location.pathname.startsWith('/admin');
 
   useEffect(() => {
+    if (!isAdmin) return;
     let active = true;
     fetch('/api/admin/session', {
       credentials: 'include',
@@ -63,42 +76,44 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [isAdmin]);
 
   return (
     <MotionConfig reducedMotion="user">
       <ScrollToTop />
       <Layout>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/bridal-makeup-agra/" element={<BridalPage />} />
-          <Route path="/about/" element={<AboutPage />} />
-          <Route path="/about" element={<Navigate to="/about/" replace />} />
-          <Route path="/portfolio/" element={<PortfolioPage />} />
-          <Route path="/portfolio" element={<Navigate to="/portfolio/" replace />} />
-          <Route path="/prices/" element={<PricesPage />} />
-          <Route path="/prices" element={<Navigate to="/prices/" replace />} />
-          <Route path="/blog/" element={<BlogIndexPage />} />
-          <Route path="/blog" element={<Navigate to="/blog/" replace />} />
-          <Route path="/blog/:slug/" element={<BlogArticlePage />} />
-          <Route path="/blog/:slug" element={<RedirectBlogSlug />} />
-          <Route path="/contact/" element={<ContactPage />} />
-          <Route path="/contact" element={<Navigate to="/contact/" replace />} />
-          <Route
-            path="/admin/"
-            element={
-              <AdminRoute
-                authenticated={authenticated}
-                onLogin={() => setAuthenticated(true)}
-              >
-                <AdminDashboard onLogout={() => setAuthenticated(false)} />
-              </AdminRoute>
-            }
-          />
-          <Route path="/admin" element={<Navigate to="/admin/" replace />} />
-          <Route path="/admin/*" element={<Navigate to="/admin/" replace />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={<p role="status" className="min-h-[60vh] p-10">Loading…</p>}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/bridal-makeup-agra/" element={<BridalPage />} />
+            <Route path="/about/" element={<AboutPage />} />
+            <Route path="/about" element={<Navigate to="/about/" replace />} />
+            <Route path="/portfolio/" element={<PortfolioPage />} />
+            <Route path="/portfolio" element={<Navigate to="/portfolio/" replace />} />
+            <Route path="/prices/" element={<PricesPage />} />
+            <Route path="/prices" element={<Navigate to="/prices/" replace />} />
+            <Route path="/blog/" element={<BlogIndexPage />} />
+            <Route path="/blog" element={<Navigate to="/blog/" replace />} />
+            <Route path="/blog/:slug/" element={<BlogArticlePage />} />
+            <Route path="/blog/:slug" element={<RedirectBlogSlug />} />
+            <Route path="/contact/" element={<ContactPage />} />
+            <Route path="/contact" element={<Navigate to="/contact/" replace />} />
+            <Route
+              path="/admin/"
+              element={
+                <AdminRoute
+                  authenticated={authenticated}
+                  onLogin={() => setAuthenticated(true)}
+                >
+                  <AdminDashboard onLogout={() => setAuthenticated(false)} />
+                </AdminRoute>
+              }
+            />
+            <Route path="/admin" element={<Navigate to="/admin/" replace />} />
+            <Route path="/admin/*" element={<Navigate to="/admin/" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </Layout>
     </MotionConfig>
   );

@@ -1,3 +1,4 @@
+import { deferDecoration } from '../lib/deferDecoration';
 import { useEffect } from 'react';
 
 export function useHeroLuxuryMotion(heroRef) {
@@ -12,7 +13,7 @@ export function useHeroLuxuryMotion(heroRef) {
     let ctx;
     let active = true;
 
-    Promise.all([import('gsap'), import('gsap/ScrollTrigger')])
+    const cancel = deferDecoration(() => Promise.all([import('gsap'), import('gsap/ScrollTrigger')])
       .then(([{ gsap }, { ScrollTrigger }]) => {
         if (!active || !heroEl) return;
         gsap.registerPlugin(ScrollTrigger);
@@ -50,9 +51,10 @@ export function useHeroLuxuryMotion(heroRef) {
       })
       .catch(() => {
         // Ignore dynamic motion load failure gracefully
-      });
+      }));
 
     return () => {
+      cancel();
       active = false;
       ctx?.revert();
     };

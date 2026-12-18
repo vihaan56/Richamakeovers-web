@@ -27,7 +27,6 @@ import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import {
   PRICING_PACKAGES,
   SERVICES,
-  TESTIMONIALS,
   WHY_CHOOSE,
 } from '../data/siteData';
 import { ABOUT_IMAGES, HERO_IMAGE, PORTFOLIO_ITEMS } from '../data/portfolioData';
@@ -38,7 +37,7 @@ import { useHeroLuxuryMotion } from '../hooks/useLuxuryMotion';
 const HOME_CATEGORIES = ['All', 'Bridal', 'Engagement & Reception', 'Party & Glam'];
 
 export default function HomePage() {
-  const { business } = useStudioSettings();
+  const { business, testimonials } = useStudioSettings();
   const heroRef = useRef(null);
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -66,7 +65,7 @@ export default function HomePage() {
   useEffect(() => {
     let active = true;
     loadPortfolioData().then((items) => {
-      if (active && Array.isArray(items) && items.length > 0) {
+      if (active && Array.isArray(items)) {
         setPortfolioItems(
           items.map((item) => ({
             id: item._id || item.slug?.current || item.title,
@@ -111,11 +110,11 @@ export default function HomePage() {
   const lightboxItems = reviewProof
     ? [
         {
-          title: `${reviewProof.name} — Verified Review`,
+          title: `${reviewProof.name} — Client review`,
           category: reviewProof.date,
           src: reviewProof.screenshot,
           fullSrc: reviewProof.screenshot,
-          alt: `Verified 5-star review screenshot from ${reviewProof.name} for Richa Makeovers`,
+          alt: reviewProof.alt || `Review by ${reviewProof.name} for Richa Makeovers`,
           width: 900,
           height: 900,
         },
@@ -590,16 +589,17 @@ export default function HomePage() {
       </section>
 
       {/* F. CLIENT TESTIMONIALS */}
+      {testimonials.length > 0 && (
       <section className="bg-[#FAF7F2] py-16 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
-            eyebrow="Verified Reviews"
+            eyebrow="Client Reviews"
             title="Kind Words From Our Brides"
-            subtitle="Authentic 5-star reviews shared by real brides and makeup clients at Richa Makeovers in Agra."
+            subtitle="Brides and makeup clients share their experiences at Richa Makeovers in Agra."
           />
 
           <div className="mt-12 grid gap-6 sm:mt-14 md:grid-cols-2 lg:grid-cols-3">
-            {TESTIMONIALS.map((review, index) => (
+            {testimonials.map((review, index) => (
               <motion.article
                 key={review.id}
                 variants={fadeUp}
@@ -611,7 +611,7 @@ export default function HomePage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-1 text-[#B08D57]" aria-label="5 out of 5 stars">
+                    <div className="flex items-center gap-1 text-[#B08D57]" role="img" aria-label={`${review.rating} out of 5 stars`}>
                       {Array.from({ length: review.rating }).map((_, sIdx) => (
                         <Star key={sIdx} className="h-4 w-4 fill-current" aria-hidden="true" />
                       ))}
@@ -653,19 +653,20 @@ export default function HomePage() {
                       {review.source}
                     </p>
                   </div>
-                  <button
+                  {review.screenshot && <button
                     type="button"
                     onClick={() => setReviewProof(review)}
                     className="inline-flex min-h-11 items-center px-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#8A6938] underline underline-offset-4 hover:text-[#161412]"
                   >
-                    View Proof
-                  </button>
+                    View review
+                  </button>}
                 </div>
               </motion.article>
             ))}
           </div>
         </div>
       </section>
+      )}
 
       {/* G. LOCATION AND CONTACT */}
       <section className="border-t border-[#E6DACB] bg-[#F3ECE1]/60 py-16 lg:py-28">

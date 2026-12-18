@@ -67,6 +67,9 @@ export default async function handler(req, res) {
 
     if (route === 'site') {
       const settings = await getAllSettings();
+      if (Array.isArray(settings.testimonials)) {
+        settings.testimonials = settings.testimonials.filter(review => review.isPublished !== false);
+      }
 
       return res.status(200).json({
         ok: true,

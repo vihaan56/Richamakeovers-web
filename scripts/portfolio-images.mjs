@@ -13,7 +13,7 @@ for (const src of new Set([HERO_IMAGE.src, ...PORTFOLIO_ITEMS.map(item => item.s
   const sizes = src === HERO_IMAGE.src ? [480, 768, 1080, 1440] : [400, 800];
   variants[src] = [...new Set(sizes.map(size => Math.min(width, size)))].map(size => {
     const output = '/looks/' + basename(src, extname(src)) + '-' + size + '.webp';
-    execFileSync('cwebp', ['-quiet', '-q', '84', '-resize', String(size), '0', file, '-o', 'public' + output]);
+    execFileSync('cwebp', ['-quiet', '-m', '6', '-q', '76', '-resize', String(size), '0', file, '-o', 'public' + output]);
     return output + ' ' + size + 'w';
   }).join(', ');
 }
