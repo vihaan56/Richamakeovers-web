@@ -1,5 +1,5 @@
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -29,6 +29,7 @@ export default function BlogArticlePage() {
   const snapshot = getStaticBlogSnapshot();
   const [posts, setPosts] = useState(snapshot.posts);
   const [loaded, setLoaded] = useState(snapshot.posts.length > 0);
+  const guideRef = useRef(null);
   const [activeHeadingId, setActiveHeadingId] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -50,35 +51,58 @@ export default function BlogArticlePage() {
   );
 
   const headings = useMemo(() => extractHeadings(article?.body || []), [article]);
+  const articleBody = useMemo(() => <MarkdownRenderer content={article?.body} />, [article?.body]);
   const readingTime = useMemo(
     () => calculateReadingTime(article?.body || [], article?.excerpt || ''),
     [article]
   );
 
-  // Scrollspy fallback via IntersectionObserver for browsers without CSS scroll-target-group
+  // Track the last heading above the reading line, even after large scroll jumps.
   useEffect(() => {
-    if (headings.length < 2 || typeof window === 'undefined') return;
-
-    const elements = headings
-      .map((h) => document.getElementById(h.id))
-      .filter(Boolean);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveHeadingId(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    if (headings.length < 2) return;
+    // The live article can arrive after the browser first resolves the fragment.
+    const target = window.location.hash.slice(1);
+    if (headings.some(h => h.id === target)) {
+      document.getElementById(target)?.scrollIntoView({ behavior: 'instant' });
+    }
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const line = window.innerWidth < 1024 ? 168 : 124;
+      // Markdown can replace heading nodes when the live article rerenders.
+      let current = headings[0];
+      for (const { id } of headings) {
+        const heading = document.getElementById(id);
+        if (!heading) continue;
+        if (heading.getBoundingClientRect().top > line) break;
+        current = heading;
+      }
+      setActiveHeadingId(current.id);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    };
   }, [headings]);
+
+  useEffect(() => {
+    const panel = guideRef.current;
+    const link = panel?.querySelector('[aria-current]');
+    if (!link || !panel.clientHeight || window.innerWidth < 1024) return;
+    const bounds = panel.getBoundingClientRect();
+    const item = link.getBoundingClientRect();
+    // Scroll only the guide, never move the reader's position in the article.
+    if (item.top < bounds.top || item.bottom > bounds.bottom) {
+      panel.scrollTop += item.top - bounds.top - panel.clientHeight / 3;
+    }
+  }, [activeHeadingId]);
 
   const relatedArticles = useMemo(() => {
     if (!article) return [];
@@ -247,13 +271,13 @@ export default function BlogArticlePage() {
       </div>
 
       {/* Article Body + Sticky Table of Contents */}
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-20">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-20">
         {headings.length >= 2 && (
           <aside className="lg:col-span-4 lg:order-2">
-            <div className="sticky top-24 space-y-6">
+            <div ref={guideRef} className="space-y-6 lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto">
               <nav
                 aria-label="Table of contents"
-                className="border border-[#E6DACB] bg-[#F3ECE1]/60 p-6 [scroll-target-group:auto]"
+                className="hidden border border-[#E6DACB] bg-[#F3ECE1]/60 p-6 lg:block"
               >
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8A6938]">
                   In This Guide
@@ -316,8 +340,24 @@ export default function BlogArticlePage() {
           </aside>
         )}
 
-        <div className={headings.length >= 2 ? 'lg:col-span-8 lg:order-1' : 'lg:col-span-8 lg:col-start-3'}>
-          <MarkdownRenderer content={article.body} />
+        <div className={headings.length >= 2 ? 'min-w-0 lg:col-span-8 lg:order-1' : 'lg:col-span-8 lg:col-start-3'}>
+          {headings.length >= 2 && (
+            <label className="sticky top-24 z-20 mb-5 block bg-[#FAF7F2] py-2 lg:hidden">
+              <span className="sr-only">In this guide</span>
+              <select
+                className="block min-h-11 w-full max-w-full truncate border border-[#C8B49E] bg-[#F3ECE1] px-3 text-base"
+                value={activeHeadingId || headings[0].id}
+                onChange={event => {
+                  const id = event.target.value;
+                  window.location.hash = id;
+                  document.getElementById(id)?.scrollIntoView();
+                }}
+              >
+                {headings.map(h => <option key={h.key} value={h.id}>{h.text}</option>)}
+              </select>
+            </label>
+          )}
+          {articleBody}
 
           {/* Social Share Bar */}
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-y border-[#E6DACB] py-5">

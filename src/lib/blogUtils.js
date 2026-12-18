@@ -49,7 +49,8 @@ function serializePortableTextChildren(children = [], markDefs = []) {
 
   return (children || [])
     .map((child) => {
-      if (child?._type !== 'span') return '';
+      // Older articles store text children without an explicit span type.
+      if (typeof child?.text !== 'string' || (child._type && child._type !== 'span')) return '';
       let text = String(child.text || '');
       if (!text) return '';
 

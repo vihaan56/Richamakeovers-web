@@ -16,6 +16,12 @@ assert(read('public/robots.txt').includes(SITE_ORIGIN + '/sitemap_index.xml'));
 for (const { loc } of entries) {
   const path = new URL(loc).pathname;
   const html = read('dist' + path + 'index.html');
+  if (path.startsWith('/blog/') && path !== '/blog/') {
+    assert(html.includes('richa-markdown'), 'Missing article body at ' + path);
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
+      assert(html.includes('id="' + id + '"'), 'Broken anchor at ' + path + '#' + id);
+    }
+  }
   assert(html.includes('rel="canonical" href="' + loc + '"'), loc);
   assert(html.includes('property="og:url" content="' + loc + '"'), loc);
   assert.equal(html.match(/<h1\b/g)?.length, 1, loc);

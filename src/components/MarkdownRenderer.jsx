@@ -79,7 +79,7 @@ export default function MarkdownRenderer({ content, className = '' }) {
               <h2
                 id={id}
                 tabIndex={-1}
-                className="scroll-mt-24 pt-6 font-serif text-3xl font-medium tracking-tight text-[#2A1E17] sm:text-4xl"
+                className="scroll-mt-40 lg:scroll-mt-28 pt-6 font-serif text-3xl font-medium tracking-tight text-[#2A1E17] sm:text-4xl"
               >
                 {children}
               </h2>
@@ -91,7 +91,7 @@ export default function MarkdownRenderer({ content, className = '' }) {
               <h3
                 id={id}
                 tabIndex={-1}
-                className="scroll-mt-24 pt-3 font-serif text-2xl font-medium text-[#2A1E17]"
+                className="scroll-mt-40 lg:scroll-mt-28 pt-3 font-serif text-2xl font-medium text-[#2A1E17]"
               >
                 {children}
               </h3>
