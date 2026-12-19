@@ -167,7 +167,7 @@ export const PAGE_SEO = {
   '/': {
     title: 'Best Makeup Artist in Agra | Richa Makeovers',
     description:
-      'Explore bridal, engagement and party makeup by Richa Chhabra in Agra. See real bridal looks, compare studio prices and check your wedding date.',
+      'Richa Chhabra is a professional bridal makeup artist in Agra. Explore natural, long-lasting HD and airbrush looks, compare prices and check your wedding date.',
     canonical: `${SITE_URL}/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',

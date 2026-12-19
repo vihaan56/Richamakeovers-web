@@ -132,14 +132,14 @@ export default function HomePage() {
       >
         <AmbientFloralLayer variant="hero" />
 
-        <div className="relative z-10 mx-auto grid min-h-[82svh] max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:min-h-[88svh] lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-16">
-          <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-6">
+        <div className="relative z-10 mx-auto grid min-h-[82svh] max-w-7xl items-center gap-0 px-4 py-6 sm:px-6 lg:min-h-[88svh] lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-16">
+          <div className="contents lg:order-1 lg:col-span-6 lg:flex lg:flex-col lg:items-start">
             <motion.span
               variants={fadeIn}
               initial={false}
               animate="visible"
               custom={0.05}
-              className="inline-flex items-center gap-2 border border-[#B08D57]/45 bg-[#161412]/60 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.24em] text-[#D9B982] backdrop-blur-xs"
+              className="hidden items-center gap-2 border border-[#B08D57]/45 lg:inline-flex bg-[#161412]/60 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.24em] text-[#D9B982] backdrop-blur-xs"
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Agra&apos;s Bespoke Bridal Atelier
@@ -150,7 +150,7 @@ export default function HomePage() {
               initial={false}
               animate="visible"
               custom={0.12}
-              className="mt-5 font-serif text-4xl leading-[1.06] font-medium tracking-tight text-[#FAF7F2] sm:mt-6 sm:text-6xl lg:text-[4.1rem]"
+              className="font-serif text-4xl leading-[1.06] font-medium tracking-tight text-[#FAF7F2] sm:text-6xl lg:mt-6 lg:text-[4.1rem]"
             >
               Richa Makeovers
               <span className="mt-2 block text-2xl font-normal italic text-[#D9B982] sm:text-3xl lg:text-4xl">
@@ -163,7 +163,7 @@ export default function HomePage() {
               initial={false}
               animate="visible"
               custom={0.22}
-              className="mt-5 max-w-xl text-sm leading-relaxed text-[#E6DACB] sm:mt-6 sm:text-base"
+              className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#E6DACB] lg:mt-6"
             >
               Richa Chhabra creates bridal, engagement and party looks in Agra to suit your
               skin tone, outfit and venue lighting.{' '}
@@ -178,7 +178,7 @@ export default function HomePage() {
               initial={false}
               animate="visible"
               custom={0.32}
-              className="mt-8 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+              className="order-2 mt-6 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
             >
               <Link
                 to="/contact/"
@@ -201,7 +201,7 @@ export default function HomePage() {
               initial={false}
               animate="visible"
               custom={0.42}
-              className="mt-9 grid w-full max-w-lg grid-cols-3 gap-3 border-t border-[#FAF7F2]/15 pt-6 text-xs sm:mt-10 sm:gap-4"
+              className="order-3 mt-9 grid w-full max-w-lg grid-cols-3 gap-3 border-t border-[#FAF7F2]/15 pt-6 text-xs sm:mt-10 sm:gap-4"
             >
               <div>
                 <p className="font-serif text-lg text-[#D9B982] sm:text-2xl">₹18,000/-</p>
@@ -223,7 +223,7 @@ export default function HomePage() {
             initial={false}
             animate="visible"
             custom={0.1}
-            className="order-1 lg:order-2 lg:col-span-6"
+            className="order-1 mt-5 lg:order-2 lg:col-span-6 lg:mt-0"
           >
             <div
               data-hero-portrait

@@ -207,3 +207,14 @@ dialog.nav-drawer::backdrop {
   .studio-tools :is(input, textarea, select) { font-size: 16px; max-width: 100%; }
   .studio-tools button { min-height: 44px; }
 }
+
+/* Keep focused booking fields clear of the sticky header and phone action bar. */
+@media (max-width: 639px) {
+  html {
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+  main .editorial-input {
+    font-size: 16px;
+    scroll-margin-top: 6rem;
+  }
+}

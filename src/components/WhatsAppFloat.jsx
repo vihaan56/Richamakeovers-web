@@ -16,7 +16,7 @@ export default function WhatsAppFloat() {
         <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
           <Link
             to="/contact/"
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 bg-[#B08D57] px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#161412] transition-colors active:bg-[#D9B982]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 bg-[#B08D57] px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#161412] transition-colors active:bg-[#D9B982]"
           >
             <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             Check Date
@@ -26,7 +26,7 @@ export default function WhatsAppFloat() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp with Richa Makeovers"
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 border border-[#FAF7F2]/30 bg-transparent px-3 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF7F2] transition-colors active:border-[#D9B982]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 border border-[#FAF7F2]/30 bg-transparent px-3 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF7F2] transition-colors active:border-[#D9B982]"
           >
             <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#D9B982]" aria-hidden="true" />
             WhatsApp
