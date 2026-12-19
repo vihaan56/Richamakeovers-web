@@ -165,7 +165,7 @@ const SERVICE_ENTITIES = [
 
 export const PAGE_SEO = {
   '/': {
-    title: 'Best Makeup Artist in Agra | Bridal Makeup Artist Richa Chhabra',
+    title: 'Best Makeup Artist in Agra | Richa Makeovers',
     description:
       'Looking for the best makeup artist in Agra? Explore HD and airbrush looks by bridal makeup artist Richa Chhabra, compare prices and check your wedding date.',
     canonical: `${SITE_URL}/`,

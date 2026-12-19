@@ -32,10 +32,9 @@ for (const { loc } of entries) {
   assert(main, path);
   if (path === '/') {
     const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
-    for (const text of [title, description]) {
-      assert.match(text, /best makeup artist in agra/i);
-      assert.match(text, /bridal makeup artist/i);
-    }
+    assert.equal(title, 'Best Makeup Artist in Agra | Richa Makeovers');
+    assert.match(description, /best makeup artist in agra/i);
+    assert.match(description, /bridal makeup artist/i);
     assert.match(main, /best makeup artist in agra/i);
   }
   if (['/', '/about/', '/portfolio/', '/prices/', '/blog/hd-vs-airbrush-makeup-agra/'].includes(path)) {
