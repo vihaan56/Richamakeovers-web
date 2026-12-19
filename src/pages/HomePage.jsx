@@ -165,10 +165,12 @@ export default function HomePage() {
               custom={0.22}
               className="mt-5 max-w-xl text-sm leading-relaxed text-[#E6DACB] sm:mt-6 sm:text-base"
             >
-              Richa Chhabra creates bridal, engagement and party looks around your outfit,
-              skin and ceremony lighting. Explore her work and compare{' '}
-              <Link to="/prices/" className="underline underline-offset-4">studio prices</Link>
-              {' '}before you choose your wedding look.
+              Richa Chhabra creates bridal, engagement and party looks in Agra to suit your
+              skin tone, outfit and venue lighting.{' '}
+              <Link to="/bridal-makeup-agra/" className="underline underline-offset-4">Bridal makeup starts at ₹18,000</Link>
+              {' '}at the studio. Compare{' '}
+              <Link to="/prices/" className="underline underline-offset-4">packages and prices</Link>
+              {' '}for each celebration.
             </motion.p>
 
             <motion.div

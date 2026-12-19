@@ -14,19 +14,19 @@ import {
 } from './_lib/sitemap.js';
 
 export default async function handler(req, res) {
-  if (req.method !== 'GET') {
+  const route = getRequestRoute(req);
+  const sitemap = route === 'sitemap-index' || route === 'page-sitemap';
+  if (req.method !== 'GET' && !(sitemap && req.method === 'HEAD')) {
     res.setHeader('Cache-Control', 'no-store');
-    res.setHeader('Allow', 'GET');
+    res.setHeader('Allow', sitemap ? 'GET, HEAD' : 'GET');
     return res.status(405).json({
       ok: false,
       error: 'Method not allowed.',
     });
   }
 
-  const route = getRequestRoute(req);
-
   try {
-    if (route === 'sitemap-index' || route === 'page-sitemap') {
+    if (sitemap) {
       const sitemapData = await loadPublicSitemapData();
       const xml =
         route === 'sitemap-index'
@@ -36,7 +36,7 @@ export default async function handler(req, res) {
       res.setHeader('Content-Type', 'application/xml; charset=utf-8');
       res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
       res.setHeader('X-Content-Type-Options', 'nosniff');
-      return res.status(200).end(xml);
+      return res.status(200).end(req.method === 'HEAD' ? undefined : xml);
     }
 
     res.setHeader('Cache-Control', 'no-store');
