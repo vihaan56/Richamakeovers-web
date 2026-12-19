@@ -1,4 +1,3 @@
-import { getStaticBlogSnapshot } from '../lib/sanityClient';
 import { resolveArticleImage } from '../lib/blogUtils';
 
 import { SITE_ORIGIN as SITE_URL, articleCanonical } from '../lib/publicUrls.js';
@@ -333,7 +332,7 @@ export function getPageSeo(pathname, customPosts = null) {
 
   if (key.startsWith('/blog/') && key !== '/blog/') {
     const slug = key.replace(/^\/blog\/|\/$/g, '');
-    const posts = customPosts || getStaticBlogSnapshot().posts;
+    const posts = customPosts || [];
     const found = posts.find((p) => p.slug === slug);
     if (found) {
       return getArticleSeo(found);

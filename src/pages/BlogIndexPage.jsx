@@ -22,7 +22,8 @@ import {
   formatEditorialDate,
   resolveArticleImage,
 } from '../lib/blogUtils';
-import { getStaticBlogSnapshot, loadBlogData } from '../lib/sanityClient';
+import { getStaticBlogSnapshot } from '../lib/blogSnapshot';
+import { loadBlogData } from '../lib/sanityClient';
 
 const POSTS_PER_PAGE = 6;
 
@@ -37,7 +38,7 @@ export default function BlogIndexPage() {
 
   useEffect(() => {
     let active = true;
-    loadBlogData().then((data) => {
+    loadBlogData(getStaticBlogSnapshot()).then((data) => {
       if (!active) return;
       if (Array.isArray(data.posts)) setPosts(data.posts);
       if (Array.isArray(data.categories)) setCmsCategories(data.categories);

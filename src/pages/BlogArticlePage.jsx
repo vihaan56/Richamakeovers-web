@@ -1,5 +1,6 @@
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { usePageSeo } from '../hooks/usePageSeo';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -20,7 +21,8 @@ import {
   formatEditorialDate,
   resolveArticleImage,
 } from '../lib/blogUtils';
-import { getStaticBlogSnapshot, loadBlogData } from '../lib/sanityClient';
+import { getStaticBlogSnapshot } from '../lib/blogSnapshot';
+import { loadBlogData } from '../lib/sanityClient';
 import { SITE_URL } from '../seo/metadata';
 
 export default function BlogArticlePage() {
@@ -28,6 +30,7 @@ export default function BlogArticlePage() {
   const { slug } = useParams();
   const snapshot = getStaticBlogSnapshot();
   const [posts, setPosts] = useState(snapshot.posts);
+  usePageSeo(`/blog/${slug}/`, posts);
   const [loaded, setLoaded] = useState(snapshot.posts.length > 0);
   const guideRef = useRef(null);
   const [activeHeadingId, setActiveHeadingId] = useState('');
@@ -35,7 +38,7 @@ export default function BlogArticlePage() {
 
   useEffect(() => {
     let active = true;
-    loadBlogData().then((data) => {
+    loadBlogData(getStaticBlogSnapshot()).then((data) => {
       if (!active) return;
       if (Array.isArray(data.posts)) setPosts(data.posts);
       setLoaded(true);

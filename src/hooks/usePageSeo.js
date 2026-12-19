@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { buildStructuredData, getPageSeo, normalizeRoute } from '../seo/metadata';
-import { loadBlogData } from '../lib/sanityClient';
 
 function upsertMeta(attrName, attrValue, content) {
   let el = document.head.querySelector(`meta[${attrName}="${attrValue}"]`);
@@ -54,17 +53,11 @@ function applySeoToDocument(pathname, customPosts = null) {
   script.textContent = JSON.stringify(jsonLd);
 }
 
-export function usePageSeo(pathname) {
+export function usePageSeo(pathname, posts = null) {
   useEffect(() => {
-    applySeoToDocument(pathname);
-
+    // The article route provides its own posts so metadata shares the page request.
     const normalized = normalizeRoute(pathname);
-    if (normalized.startsWith('/blog/') && normalized !== '/blog/') {
-      loadBlogData().then((data) => {
-        if (data?.posts?.length) {
-          applySeoToDocument(pathname, data.posts);
-        }
-      });
-    }
-  }, [pathname]);
+    if (!posts && normalized.startsWith('/blog/') && normalized !== '/blog/') return;
+    applySeoToDocument(pathname, posts);
+  }, [pathname, posts]);
 }
