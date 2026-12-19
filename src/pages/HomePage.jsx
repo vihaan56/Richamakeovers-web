@@ -223,7 +223,7 @@ export default function HomePage() {
             initial={false}
             animate="visible"
             custom={0.1}
-            className="order-1 mt-5 lg:order-2 lg:col-span-6 lg:mt-0"
+            className="order-first mb-5 lg:order-2 lg:col-span-6 lg:mb-0"
           >
             <div
               data-hero-portrait
