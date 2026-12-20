@@ -1,4 +1,4 @@
-export const SITE_ORIGIN = 'https://www.richamakeovers.com';
+export const SITE_ORIGIN = 'https://richamakeovers.com';
 
 const legacySlug = 'hd-vs-airbrush-makeup';
 const currentSlug = 'hd-vs-airbrush-makeup-agra';

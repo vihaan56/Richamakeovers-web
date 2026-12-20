@@ -11,10 +11,10 @@ globalThis.document = {
 };
 globalThis.location = new URL('https://preview.example/contact/');
 visit();
-location = new URL('https://www.richamakeovers.com/admin/');
+location = new URL('https://richamakeovers.com/admin/');
 visit();
 assert.equal(scripts.length, 0);
-location = new URL('https://www.richamakeovers.com/?email=private');
+location = new URL('https://richamakeovers.com/?email=private');
 savedEnquiry({ ok: true, inquiryId: 'private' });
 assert.equal(window.dataLayer, undefined);
 visit();
