@@ -3,7 +3,7 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "functions": { "api/article.js": { "includeFiles": "dist-server/**" } },
+  "functions": { "api/article.js": { "includeFiles": "{dist-server/**,node_modules/react-router/dist/**}" } },
   "redirects": [
     {
       "source": "/conta",
