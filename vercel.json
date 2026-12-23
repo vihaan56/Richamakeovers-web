@@ -3,6 +3,7 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": { "api/article.js": { "includeFiles": "dist-server/**" } },
   "redirects": [
     {
       "source": "/conta",
@@ -134,11 +135,11 @@
     },
     {
       "source": "/blog/:slug/",
-      "destination": "/app-shell.html"
+      "destination": "/api/article?slug=:slug"
     },
     {
       "source": "/blog/:slug",
-      "destination": "/app-shell.html"
+      "destination": "/api/article?slug=:slug"
     }
   ],
   "headers": [

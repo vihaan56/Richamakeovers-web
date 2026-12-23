@@ -206,6 +206,7 @@ export async function loadBlogData(fallback) {
         const json = await res.json();
         if (json?.ok && Array.isArray(json.posts)) {
           return {
+            live: true,
             posts: publicPosts(json.posts),
             categories: Array.isArray(json.categories) ? json.categories : fallback.categories,
           };

@@ -470,7 +470,7 @@ export function renderHeadTags(pathname, customPosts = null) {
     `<meta name="twitter:title" content="${esc(seo.title)}" />`,
     `<meta name="twitter:description" content="${esc(seo.description)}" />`,
     `<meta name="twitter:image" content="${esc(seo.ogImage)}" />`,
-    `<script id="structured-data" type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
+    `<script id="structured-data" type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`,
   ]
     .filter(Boolean)
     .join('\n    ');

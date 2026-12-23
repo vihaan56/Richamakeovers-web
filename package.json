@@ -10,7 +10,7 @@
     "dev": "vite",
     "sync:sanity": "node scripts/sync-sanity.mjs",
     "migrate:turso": "node scripts/migrate-sqlite-to-turso.mjs",
-    "build": "node scripts/sync-sanity.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.mjs",
+    "build": "node scripts/sync-sanity.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.mjs && node scripts/check-live-article.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -1,5 +1,6 @@
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArticleContext } from '../lib/articleContext';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -28,10 +29,10 @@ import { SITE_URL } from '../seo/metadata';
 export default function BlogArticlePage() {
   const { business } = useStudioSettings();
   const { slug } = useParams();
-  const snapshot = getStaticBlogSnapshot();
-  const [posts, setPosts] = useState(snapshot.posts);
-  usePageSeo(`/blog/${slug}/`, posts);
-  const [loaded, setLoaded] = useState(snapshot.posts.length > 0);
+  const initial = useContext(ArticleContext);
+  const [posts, setPosts] = useState(() => initial?.slug === slug ? [initial] : getStaticBlogSnapshot().posts);
+  const [resolvedSlug, setResolvedSlug] = useState(null);
+  const loaded = resolvedSlug === slug;
   const guideRef = useRef(null);
   const [activeHeadingId, setActiveHeadingId] = useState('');
   const [copied, setCopied] = useState(false);
@@ -40,8 +41,11 @@ export default function BlogArticlePage() {
     let active = true;
     loadBlogData(getStaticBlogSnapshot()).then((data) => {
       if (!active) return;
-      if (Array.isArray(data.posts)) setPosts(data.posts);
-      setLoaded(true);
+      // A stale build snapshot cannot establish that a newer article is missing.
+      if (data.live || data.posts.some(post => post.slug === slug)) {
+        setPosts(data.posts);
+        setResolvedSlug(slug);
+      }
     });
     return () => {
       active = false;
@@ -52,6 +56,9 @@ export default function BlogArticlePage() {
     () => posts.find((item) => item.slug === slug) || null,
     [posts, slug]
   );
+
+  // Never emit a temporary noindex while the public feed is still loading.
+  usePageSeo(`/blog/${slug}/`, article || loaded ? posts : null);
 
   const headings = useMemo(() => extractHeadings(article?.body || []), [article]);
   const articleBody = useMemo(() => <MarkdownRenderer content={article?.body} />, [article?.body]);

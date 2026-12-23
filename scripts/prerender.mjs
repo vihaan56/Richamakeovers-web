@@ -48,8 +48,8 @@ async function prerender() {
     // Promote React's responsive image hints ahead of the scripts and stylesheets.
     const hints = appHtml.match(/<link rel="preload" as="image"[^>]*fetchPriority="high"[^>]*>/gi) || [];
     const html = template
-      .replace('<!--SEO_HEAD-->', hints.join('\n') + headTags)
-      .replace('<!--SSR_OUTLET-->', hints.reduce((body, hint) => body.replace(hint, ''), appHtml));
+      .replace('<!--SEO_HEAD-->', () => hints.join('\n') + headTags)
+      .replace('<!--SSR_OUTLET-->', () => hints.reduce((body, hint) => body.replace(hint, ''), appHtml));
 
     const outPath =
       route === '/'
@@ -61,7 +61,7 @@ async function prerender() {
     console.log(`Pre-rendered ${route} -> ${path.relative(rootDir, outPath)}`);
   }
 
-  await fs.rm(path.join(rootDir, 'dist-server'), { recursive: true, force: true });
+  await fs.writeFile(path.join(rootDir, 'dist-server', 'article.html'), template);
 }
 
 prerender().catch((err) => {

@@ -5,15 +5,19 @@ import App from './App';
 import { getStaticBlogSnapshot } from './lib/blogSnapshot';
 import { renderHeadTags } from './seo/metadata';
 
-export function render(url) {
+import { ArticleContext } from './lib/articleContext';
+
+export function render(url, article = null) {
   const appHtml = renderToString(
     <StrictMode>
       <StaticRouter location={url}>
-        <App />
+        <ArticleContext.Provider value={article}>
+          <App />
+        </ArticleContext.Provider>
       </StaticRouter>
     </StrictMode>
   );
 
-  const headTags = renderHeadTags(url, getStaticBlogSnapshot().posts);
+  const headTags = renderHeadTags(url, article ? [article] : getStaticBlogSnapshot().posts);
   return { appHtml, headTags };
 }
