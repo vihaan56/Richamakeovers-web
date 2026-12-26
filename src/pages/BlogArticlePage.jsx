@@ -275,7 +275,7 @@ export default function BlogArticlePage() {
             height={imgDims?.height || 1500}
             fetchPriority="high"
             loading="eager"
-            className="max-h-[78dvh] w-full object-cover object-top"
+            className="max-h-[78dvh] w-full object-cover object-top lg:max-h-[60rem]"
           />
         </div>
       </div>
