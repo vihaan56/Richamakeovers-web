@@ -1,3 +1,4 @@
+import { archiveNumber } from '../lib/blogPagination.js';
 import { resolveArticleImage } from '../lib/blogUtils';
 
 import { SITE_ORIGIN as SITE_URL, articleCanonical } from '../lib/publicUrls.js';
@@ -314,6 +315,11 @@ export function getArticleSeo(article) {
 
 export function getPageSeo(pathname, customPosts = null) {
   const key = normalizeRoute(pathname);
+  const page = archiveNumber(key);
+  if (page) {
+    const blog = PAGE_SEO['/blog/'];
+    return { ...blog, title: blog.title + ' – Page ' + page, canonical: SITE_URL + key };
+  }
   if (PAGE_SEO[key]) return PAGE_SEO[key];
 
   if (key.startsWith('/admin/')) {

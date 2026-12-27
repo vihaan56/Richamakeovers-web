@@ -1,3 +1,4 @@
+import { archiveNumber } from '../lib/blogPagination.js';
 import { useEffect } from 'react';
 import { buildStructuredData, getPageSeo, normalizeRoute } from '../seo/metadata';
 
@@ -57,7 +58,7 @@ export function usePageSeo(pathname, posts = null) {
   useEffect(() => {
     // The article route provides its own posts so metadata shares the page request.
     const normalized = normalizeRoute(pathname);
-    if (!posts && normalized.startsWith('/blog/') && normalized !== '/blog/') return;
+    if (!posts && !archiveNumber(normalized) && normalized.startsWith('/blog/') && normalized !== '/blog/') return;
     applySeoToDocument(pathname, posts);
   }, [pathname, posts]);
 }

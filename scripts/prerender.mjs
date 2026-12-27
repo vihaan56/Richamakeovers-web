@@ -1,3 +1,5 @@
+import { archivePath, POSTS_PER_PAGE } from '../src/lib/blogPagination.js';
+import { publicPosts } from '../src/lib/publicUrls.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -38,7 +40,9 @@ async function prerender() {
     : [];
 
   const articleRoutes = publishedPosts.map((p) => `/blog/${p.slug}/`);
-  const allRoutes = [...STATIC_ROUTES, ...articleRoutes];
+  const count = publicPosts(publishedPosts.filter(post => post.isPublished !== false)).length;
+  const archives = Array.from({ length: Math.ceil(count / POSTS_PER_PAGE) - 1 }, (_, i) => archivePath(i + 2));
+  const allRoutes = [...STATIC_ROUTES, ...archives, ...articleRoutes];
 
   const { render } = await import(serverEntryUrl);
 

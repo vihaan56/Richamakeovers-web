@@ -1,6 +1,6 @@
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -25,7 +25,12 @@ import {
 import { getStaticBlogSnapshot } from '../lib/blogSnapshot';
 import { loadBlogData } from '../lib/sanityClient';
 
-const POSTS_PER_PAGE = 9;
+import { archivePath, POSTS_PER_PAGE } from '../lib/blogPagination';
+
+function PageLink({ disabled, to, ...props }) {
+  if (disabled) return <button type="button" disabled {...props} />;
+  return <Link to={to} state={{ blogPagination: true }} {...props} />;
+}
 
 export default function BlogIndexPage() {
   const { business } = useStudioSettings();
@@ -34,20 +39,29 @@ export default function BlogIndexPage() {
   const [cmsCategories, setCmsCategories] = useState(initialSnapshot.categories);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [params, setParams] = useSearchParams();
-  const currentPage = Math.max(1, parseInt(params.get('page'), 10) || 1);
+  const { state } = useLocation();
+  const [params] = useSearchParams();
+  const { page } = useParams();
+  const navigate = useNavigate();
+  // Keep older bookmarks using /blog/?page=2 working.
+  const currentPage = Math.max(1, parseInt(page || params.get('page'), 10) || 1);
 
-  function setCurrentPage(page, navigate = false) {
+  function pageUrl(number) {
     const next = new URLSearchParams(params);
-    if (page === 1) next.delete('page');
-    else next.set('page', String(page));
-    if (next.toString() !== params.toString()) setParams(next, { replace: !navigate });
-    if (navigate) {
-      const heading = document.getElementById('latest-articles');
-      heading?.focus({ preventScroll: true });
-      heading?.scrollIntoView();
-    }
+    next.delete('page');
+    return { pathname: archivePath(number), search: next.toString() };
   }
+
+  function resetPage() {
+    if (page || params.has('page')) navigate(pageUrl(1), { replace: true });
+  }
+
+  useEffect(() => {
+    if (!state?.blogPagination) return;
+    const heading = document.getElementById('latest-articles');
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView();
+  }, [currentPage, state]);
 
   useEffect(() => {
     let active = true;
@@ -94,7 +108,7 @@ export default function BlogIndexPage() {
 
   const handleCategorySelect = (slug) => {
     setSelectedCategory(slug);
-    setCurrentPage(1);
+    resetPage();
   };
 
   return (
@@ -245,7 +259,7 @@ export default function BlogIndexPage() {
                   value={searchQuery}
                   onChange={(e) => {
                     setSearchQuery(e.target.value);
-                    setCurrentPage(1);
+                    resetPage();
                   }}
                   className="min-h-11 w-full border border-[#C8B49E] bg-[#FAF7F2] py-2.5 pr-4 pl-10 text-sm text-[#161412] placeholder:text-[#787068]"
                 />
@@ -308,7 +322,7 @@ export default function BlogIndexPage() {
                       onClick={() => {
                         setSelectedCategory('all');
                         setSearchQuery('');
-                        setCurrentPage(1);
+                        resetPage();
                       }}
                       className="mt-5 border border-[#2A1E17] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#2A1E17] hover:bg-[#2A1E17] hover:text-[#FAF7F2]"
                     >
@@ -381,48 +395,45 @@ export default function BlogIndexPage() {
                     aria-label="Blog pagination"
                     className="mt-8 flex flex-wrap items-center justify-between gap-1 border-t border-[#E6DACB] pt-5"
                   >
-                    <button
+                    <PageLink
                       aria-label="Previous page"
-                      type="button"
                       disabled={safePage === 1}
-                      onClick={() => setCurrentPage(safePage - 1, true)}
+                      to={pageUrl(safePage - 1)}
                       className="inline-flex min-h-11 items-center gap-1 px-1 py-2 text-xs uppercase tracking-[0.16em] text-[#2A1E17] disabled:opacity-40"
                     >
                       <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                       Prev
-                    </button>
+                    </PageLink>
 
                     <div className="flex gap-1">
                     {Array.from({ length: Math.min(3, totalPages) }).map((_, idx) => {
                       const pageNum = idx + firstPage;
                       return (
-                        <button
+                        <PageLink
                           key={pageNum}
-                          type="button"
-                          onClick={() => setCurrentPage(pageNum, true)}
+                          to={pageUrl(pageNum)}
                           aria-current={safePage === pageNum ? 'page' : undefined}
-                          className={`min-h-11 min-w-11 px-3 py-2 text-xs font-medium ${
+                          className={`inline-flex items-center justify-center min-h-11 min-w-11 px-3 py-2 text-xs font-medium ${
                             safePage === pageNum
                               ? 'bg-[#2A1E17] text-[#FAF7F2]'
                               : 'border border-[#E6DACB] text-[#2A1E17] hover:border-[#2A1E17]'
                           }`}
                         >
                           {pageNum}
-                        </button>
+                        </PageLink>
                       );
                     })}
                     </div>
 
-                    <button
-                      type="button"
+                    <PageLink
                       aria-label="Next page"
                       disabled={safePage === totalPages}
-                      onClick={() => setCurrentPage(safePage + 1, true)}
+                      to={pageUrl(safePage + 1)}
                       className="inline-flex min-h-11 items-center gap-1 px-1 py-2 text-xs uppercase tracking-[0.16em] text-[#2A1E17] disabled:opacity-40"
                     >
                       Next
                       <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
+                    </PageLink>
                   </nav>
                 )}
               </div>

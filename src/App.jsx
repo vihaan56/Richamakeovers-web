@@ -26,10 +26,11 @@ const ContactPage = page('ContactPage');
 const AboutPage = page('AboutPage');
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
   useEffect(() => {
+    if (state?.blogPagination) return;
     if (!window.location.hash) window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, state]);
   return null;
 }
 
@@ -94,6 +95,7 @@ export default function App() {
             <Route path="/prices" element={<Navigate to="/prices/" replace />} />
             <Route path="/blog/" element={<BlogIndexPage />} />
             <Route path="/blog" element={<Navigate to="/blog/" replace />} />
+            <Route path="/blog/page/:page/" element={<BlogIndexPage />} />
             <Route path="/blog/:slug/" element={<BlogArticlePage />} />
             <Route path="/blog/:slug" element={<RedirectBlogSlug />} />
             <Route path="/contact/" element={<ContactPage />} />
