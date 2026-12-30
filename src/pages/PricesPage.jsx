@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Check, MessageCircle, Sparkles } from 'lucide-react';
 import { fadeUp, VIEWPORT_ONCE } from '../animations/variants';
 import GuideLinks from '../components/GuideLinks';
+import ReviewProof from '../components/ReviewProof';
 import SectionHeading from '../components/SectionHeading';
 import { useStudioSettings } from '../hooks/useStudioSettings';
 import {
@@ -38,6 +39,7 @@ export default function PricesPage() {
               compare packages. See our{' '}
               <Link to="/portfolio/" className="underline underline-offset-4">bridal and engagement looks</Link>.
             </p>
+            <ReviewProof className="mt-4 text-[#4E4842]" />
           </motion.div>
         </div>
       </section>
@@ -115,6 +117,11 @@ export default function PricesPage() {
                   {pkg.id === 'bridal-studio' && (
                     <Link to="/bridal-makeup-agra/" className="mt-5 inline-block text-sm text-[#D9B982] underline underline-offset-4">
                       Bridal makeup and venue booking details
+                    </Link>
+                  )}
+                  {pkg.id !== 'bridal-studio' && (
+                    <Link to="/party-makeup-agra/" className="mt-5 inline-block text-sm text-[#8A6938] underline underline-offset-4">
+                      See party and engagement looks
                     </Link>
                   )}
                 </div>

@@ -15,8 +15,12 @@ import {
   Send,
 } from 'lucide-react';
 import { fadeUp } from '../animations/variants';
+import ReviewProof from '../components/ReviewProof';
 import { FORM_SERVICES } from '../data/siteData';
 import { useStudioSettings } from '../hooks/useStudioSettings';
+
+const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=' +
+  encodeURIComponent('Richa Makeovers, 138 Sikandra-Bodla Road, near Kargil Hospital, Agra 282007');
 
 export default function ContactPage() {
   const { business } = useStudioSettings();
@@ -199,11 +203,12 @@ export default function ContactPage() {
               Reservations &amp; Inquiries
             </span>
             <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#161412] sm:text-5xl lg:text-6xl">
-              Check Your Makeup Date in Agra
+              Makeup Artist in Sikandra, Agra
             </h1>
             <p className="mt-5 text-sm leading-relaxed text-[#4E4842] sm:text-base">
+              Richa Makeovers is on Sikandra-Bodla Road, near Kargil Hospital.
               Share your date, venue and the time you need to be ready. Send an enquiry
-              below or message Richa Makeovers on WhatsApp. Your booking is confirmed
+              below or message the studio on WhatsApp. Your booking is confirmed
               only after the studio confirms availability and arrangements with you.
             </p>
           </motion.div>
@@ -566,6 +571,34 @@ export default function ContactPage() {
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-[320px] w-full border-0"
               />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-[#E6DACB] bg-[#F3ECE1]/50">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+          <h2 className="font-serif text-4xl font-medium">Finding the studio in Sikandra</h2>
+          <div className="mt-6 grid gap-8 leading-relaxed text-[#4E4842] md:grid-cols-2 lg:gap-16">
+            <div>
+              <p>
+                Look for Kargil Hospital on Sikandra-Bodla Road. The studio is close by in
+                Dushyant Nagar, about 2 km by road from Akbar’s Tomb. Call when you’re near
+                and the studio can guide you to the entrance.
+              </p>
+              <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-12 items-center gap-2 bg-[#161412] px-5 py-3 text-xs font-semibold uppercase tracking-[0.13em] text-[#FAF7F2] hover:bg-[#493B31]">
+                <MapPin size={16} aria-hidden="true" /> Get directions
+              </a>
+            </div>
+            <div>
+              <p>
+                Getting several people ready? Read{' '}
+                <Link to="/blog/makeup-artist-near-kargil-hospital-agra/" className="font-medium underline decoration-[#B08D57] underline-offset-4">how to choose between the studio and your venue</Link>.
+                You can also see <Link to="/bridal-makeup-agra/" className="font-medium underline decoration-[#B08D57] underline-offset-4">bridal makeup</Link>
+                {' '}and <Link to="/party-makeup-agra/" className="font-medium underline decoration-[#B08D57] underline-offset-4">party makeup</Link> before you enquire.
+              </p>
+              <ReviewProof className="mt-4" />
             </div>
           </div>
         </div>

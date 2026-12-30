@@ -140,7 +140,8 @@ const SERVICE_ENTITIES = [
   {
     '@type': 'Service',
     '@id': `${SITE_URL}/#service-party-makeup`,
-    name: 'Party & Wedding Guest Makeup',
+    name: 'Party Makeup in Agra',
+    url: `${SITE_URL}/party-makeup-agra/`,
     serviceType: 'Party Makeup',
     description:
       'Long-wearing, camera-ready party makeup services in Agra for wedding guests and evening events.',
@@ -205,6 +206,21 @@ export const PAGE_SEO = {
     breadcrumbs: [
       { name: 'Home', url: `${SITE_URL}/` },
       { name: 'Bridal Makeup', url: `${SITE_URL}/bridal-makeup-agra/` },
+    ],
+    pageType: 'WebPage',
+  },
+  '/party-makeup-agra/': {
+    title: 'Party Makeup Artist in Agra from ₹4,000 | Richa Makeovers',
+    description:
+      'Party and wedding guest makeup in Agra from ₹4,000, engagement and sangeet looks from ₹11,000. See photos by Richa Chhabra and check your date.',
+    canonical: `${SITE_URL}/party-makeup-agra/`,
+    robots: INDEX_ROBOTS,
+    ogType: 'website',
+    ogImage: `${SITE_URL}/wp-content/uploads/2025/12/IMG_4252.jpg`,
+    keywords: 'party makeup artist in Agra, wedding guest makeup Agra, engagement makeup Agra',
+    breadcrumbs: [
+      { name: 'Home', url: `${SITE_URL}/` },
+      { name: 'Party Makeup', url: `${SITE_URL}/party-makeup-agra/` },
     ],
     pageType: 'WebPage',
   },
@@ -274,15 +290,15 @@ export const PAGE_SEO = {
     pageType: 'CollectionPage',
   },
   '/contact/': {
-    title: 'Check Makeup Availability in Agra | Richa Makeovers',
+    title: 'Makeup Artist in Sikandra, Agra | Richa Makeovers',
     description:
-      'Book bridal, engagement, HD, or party makeup appointments with Richa Makeovers at 138-Dushyant Nagar, Agra. Call +91 8218754368 or inquire via WhatsApp.',
+      'Visit Richa Makeovers on Sikandra-Bodla Road, near Kargil Hospital. Get directions, check your date for bridal or party makeup, or call +91 8218754368.',
     canonical: `${SITE_URL}/contact/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',
     ogImage: LOGO_URL,
     keywords:
-      'book makeup artist Agra, contact Richa Makeovers, Richa Makeovers studio Dushyant Nagar Agra',
+      'makeup artist in Sikandra Agra, book makeup artist Agra, contact Richa Makeovers, Richa Makeovers studio Dushyant Nagar Agra',
     breadcrumbs: [
       { name: 'Home', url: `${SITE_URL}/` },
       { name: 'Contact', url: `${SITE_URL}/contact/` },

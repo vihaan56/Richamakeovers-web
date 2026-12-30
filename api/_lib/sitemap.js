@@ -11,9 +11,10 @@ const FALLBACK_SNAPSHOT_PATH = path.resolve(__dirname, '../../src/data/published
 
 const CORE_ROUTE_BASELINES = {
   bridal: '2026-12-31T00:00:00+00:00',
+  party: '2026-12-31T00:00:00+00:00',
   home: '2026-12-11T00:00:00+00:00',
   about: '2026-12-11T00:00:00+00:00',
-  contact: '2026-12-11T00:00:00+00:00',
+  contact: '2026-12-31T00:00:00+00:00',
   prices: '2026-12-31T00:00:00+00:00',
   portfolio: '2026-12-07T19:50:49+00:00',
   blog: '2026-12-07T20:20:08+00:00',
@@ -76,6 +77,10 @@ export function buildSitemapEntries({
     {
       loc: `${SITE_ORIGIN}/bridal-makeup-agra/`,
       lastmod: pickLatestDate(settingsLatestDate, CORE_ROUTE_BASELINES.bridal),
+    },
+    {
+      loc: `${SITE_ORIGIN}/party-makeup-agra/`,
+      lastmod: pickLatestDate(settingsLatestDate, CORE_ROUTE_BASELINES.party),
     },
     {
       loc: `${SITE_ORIGIN}/about/`,

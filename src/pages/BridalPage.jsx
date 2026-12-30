@@ -2,6 +2,7 @@ import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import GuideLinks from '../components/GuideLinks';
+import ReviewProof from '../components/ReviewProof';
 import { ABOUT_IMAGES, PORTFOLIO_ITEMS } from '../data/portfolioData';
 import imageVariants from '../data/imageVariants.json';
 import { PRICING_PACKAGES } from '../data/siteData';
@@ -47,7 +48,11 @@ export default function BridalPage() {
               bridal look around those details, your outfit and the light at your ceremony.
             </p>
             <p className="mt-6 font-serif text-2xl font-semibold">Studio bridal makeup from {price}</p>
-            <p className="mt-1 text-sm text-[#62574D]">{business.address}</p>
+            <ReviewProof className="mt-2 text-[#62574D]" />
+            <p className="mt-2 text-sm text-[#62574D]">
+              Studio in Sikandra, near Kargil Hospital.{' '}
+              <Link to="/contact/" className={inlineLink}>Map and directions</Link>
+            </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
               <Link to={enquiry} className={action + ' bg-[#161412] text-[#FAF7F2] hover:bg-[#493B31]'}>
                 Check my date <ArrowRight size={16} aria-hidden="true" />
@@ -127,7 +132,8 @@ export default function BridalPage() {
                 The {price} starting rate is for bridal makeup at our Agra studio, with shade
                 matching and a look tailored to your outfit. Ask for an itemised quote for
                 hair styling, draping, lashes or a change of look. You can also{' '}
-                <Link className={inlineLink} to="/prices/">compare engagement and guest makeup prices</Link>.
+                <Link className={inlineLink} to="/party-makeup-agra/">see engagement and guest makeup</Link>
+                {' '}or <Link className={inlineLink} to="/prices/">compare all prices</Link>.
               </p>
             </details>
             <details className="py-5">

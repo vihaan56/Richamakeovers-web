@@ -36,6 +36,17 @@ export const BUSINESS = {
   },
 };
 
+// Shown beside prices. Counts read from each listing on 30 December 2026; update all
+// the figures and the month together. Text only: Google does not allow a business to
+// mark up reviews of itself.
+export const REVIEW_PROOF = {
+  checked: 'December 2026',
+  sources: [
+    { name: 'WedMeGood', rating: '4.9', count: 131, url: BUSINESS.listings.wedmegood },
+    { name: 'Google', rating: '4.7', count: 108, url: 'https://www.google.com/search?kgmid=/g/11h3g3rjhb' },
+  ],
+};
+
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about/' },

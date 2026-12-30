@@ -71,6 +71,7 @@ export default function PortfolioPage() {
                 studio packages &amp; pricing
               </Link>{' '}
               or <Link to="/bridal-makeup-agra/" className="underline underline-offset-4">plan your wedding look with Richa</Link>.
+              Going as a guest? See <Link to="/party-makeup-agra/" className="underline underline-offset-4">party makeup</Link>.
               Select any portrait below for a closer look.
             </p>
           </motion.div>

@@ -61,6 +61,11 @@ export default function Footer() {
                   Bridal Makeup
                 </Link>
               </li>
+              <li>
+                <Link to="/party-makeup-agra/" className="text-[#C8B49E] hover:text-[#FAF7F2]">
+                  Party Makeup
+                </Link>
+              </li>
             </ul>
           </div>
 

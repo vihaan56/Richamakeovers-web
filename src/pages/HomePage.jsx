@@ -21,6 +21,7 @@ import {
   staggerContainer,
   VIEWPORT_ONCE,
 } from '../animations/variants';
+import ReviewProof from '../components/ReviewProof';
 import SectionHeading from '../components/SectionHeading';
 import LightboxDialog from '../components/LightboxDialog';
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
@@ -394,6 +395,11 @@ export default function HomePage() {
                       Plan your bridal look
                     </Link>
                   )}
+                  {['engagement', 'party'].includes(service.id) && (
+                    <Link className="mt-3 inline-block text-sm underline underline-offset-4" to="/party-makeup-agra/">
+                      See party and engagement looks
+                    </Link>
+                  )}
                   {['hd', 'airbrush'].includes(service.id) && (
                     <Link className="mt-3 inline-block text-sm underline underline-offset-4" to="/blog/hd-vs-airbrush-makeup-agra/">
                       Compare HD and airbrush makeup
@@ -666,11 +672,7 @@ export default function HomePage() {
               </motion.article>
             ))}
           </div>
-          <p className="mt-10 text-center">
-            <a href={business.listings.wedmegood} target="_blank" rel="noopener noreferrer" className="inline-block py-2 text-sm underline decoration-[#B08D57] underline-offset-4">
-              Read more reviews on WedMeGood
-            </a>
-          </p>
+          <ReviewProof className="mt-10 text-center" />
         </div>
       </section>
       )}

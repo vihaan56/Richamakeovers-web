@@ -11,7 +11,7 @@ const distDir = path.join(rootDir, 'dist');
 const snapshotPath = path.join(rootDir, 'src/data/publishedPosts.json');
 const serverEntryUrl = pathToFileURL(path.join(rootDir, 'dist-server', 'entry-server.js')).href;
 
-const STATIC_ROUTES = ['/', '/bridal-makeup-agra/', '/about/', '/portfolio/', '/prices/', '/blog/', '/contact/'];
+const STATIC_ROUTES = ['/', '/bridal-makeup-agra/', '/party-makeup-agra/', '/about/', '/portfolio/', '/prices/', '/blog/', '/contact/'];
 
 async function prerender() {
   const template = await fs.readFile(path.join(distDir, 'index.html'), 'utf-8');
