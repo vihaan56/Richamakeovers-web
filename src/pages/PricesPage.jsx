@@ -3,12 +3,20 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Check, MessageCircle, Sparkles } from 'lucide-react';
 import { fadeUp, VIEWPORT_ONCE } from '../animations/variants';
+import GuideLinks from '../components/GuideLinks';
 import SectionHeading from '../components/SectionHeading';
 import { useStudioSettings } from '../hooks/useStudioSettings';
 import {
   CONSULTATION_SERVICES,
   PRICING_PACKAGES,
 } from '../data/siteData';
+
+const guides = [
+  ['bridal-makeup-packages-agra-price', 'Bridal makeup packages with a reception look: compare the cost'],
+  ['party-makeup-price-agra-wedding-guests', 'Party makeup price in Agra for wedding guests'],
+  ['reception-makeup-artist-agra', 'Reception makeup: touch-up or a new look?'],
+  ['agra-makeup-artist-reviews-prices', 'How to compare Agra makeup artists on reviews and prices'],
+];
 
 export default function PricesPage() {
   const { business } = useStudioSettings();
@@ -210,6 +218,39 @@ export default function PricesPage() {
           </div>
         </div>
       </section>
+
+      <section className="border-t border-[#E6DACB] bg-[#F3ECE1]/50">
+        <div className="mx-auto max-w-4xl px-5 py-14 sm:px-8 lg:py-20">
+          <h2 className="font-serif text-4xl font-medium">Makeup price list in Agra</h2>
+          <table className="mt-6 w-full text-left text-[#4E4842]">
+            <thead>
+              <tr className="border-b border-[#B08D57] text-sm text-[#161412]">
+                <th scope="col" className="py-3 pr-4">Makeup</th>
+                <th scope="col" className="py-3">Starting price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PRICING_PACKAGES.map(pkg => (
+                <tr key={pkg.id} className="border-b border-[#D6C6AF]">
+                  <th scope="row" className="py-4 pr-4 font-normal">{pkg.name}</th>
+                  <td className="py-4 font-medium text-[#161412]">{pkg.price.replace('/-', '')}</td>
+                </tr>
+              ))}
+              {CONSULTATION_SERVICES.map(item => (
+                <tr key={item.name} className="border-b border-[#D6C6AF]">
+                  <th scope="row" className="py-4 pr-4 font-normal">{item.name}</th>
+                  <td className="py-4">By quote</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-4 text-sm leading-relaxed text-[#4E4842]">
+            Venue bookings are quoted separately because travel and start time change the cost.
+          </p>
+        </div>
+      </section>
+
+      <GuideLinks title="Compare costs before you book" guides={guides} />
     </>
   );
 }

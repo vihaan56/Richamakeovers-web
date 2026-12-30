@@ -34,11 +34,13 @@ const BEAUTY_SALON_ENTITY = {
   },
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '138-Dushyant Nagar, Near Kargil Hospital',
+    streetAddress: '138, Sikandra-Bodla Road, near Kargil Hospital, Dushyant Nagar, Sikandra',
     addressLocality: 'Agra',
     addressRegion: 'Uttar Pradesh',
+    postalCode: '282007',
     addressCountry: 'IN',
   },
+  hasMap: 'https://www.google.com/search?kgmid=/g/11h3g3rjhb',
   areaServed: {
     '@type': 'City',
     name: 'Agra',

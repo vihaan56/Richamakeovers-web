@@ -154,7 +154,7 @@ export default function HomePage() {
             >
               Richa Makeovers
               <span className="mt-2 block text-2xl font-normal italic text-[#D9B982] sm:text-3xl lg:text-4xl">
-                Bridal Makeup Artist in Agra
+                Bridal &amp; Party Makeup Artist in Agra
               </span>
             </motion.h1>
 

@@ -1,19 +1,30 @@
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { ABOUT_IMAGES } from '../data/portfolioData';
+import GuideLinks from '../components/GuideLinks';
+import { ABOUT_IMAGES, PORTFOLIO_ITEMS } from '../data/portfolioData';
 import imageVariants from '../data/imageVariants.json';
 import { PRICING_PACKAGES } from '../data/siteData';
 import { useStudioSettings } from '../hooks/useStudioSettings';
 
 const portrait = ABOUT_IMAGES.secondary;
+const looks = ['img-4113', 'img-4241', 'img-4120', 'img-7096', 'img-7094', 'img-4122']
+  .map(id => PORTFOLIO_ITEMS.find(item => item.id === id));
+const guides = [
+  ['bridal-makeup-packages-agra-price', 'Bridal makeup packages in Agra: prices and a quote worksheet'],
+  ['bridal-makeup-trial-agra', 'What to bring and check at your bridal makeup trial'],
+  ['natural-bridal-makeup-agra', 'Natural bridal makeup for a day wedding'],
+  ['hd-bridal-makeup-agra-close-ups', 'HD bridal makeup: a camera check for close-up photos'],
+  ['bridal-hairstyle-double-dupatta-agra', 'Bridal hairstyles that work with a double dupatta'],
+  ['destination-wedding-makeup-artist-agra', 'Booking a makeup artist for a destination wedding in Agra'],
+];
 const price = PRICING_PACKAGES.find(pkg => pkg.id === 'bridal-studio').price.replace('/-', '');
 const enquiry = '/contact/?service=Bridal%20Makeup';
 const inlineLink = 'font-medium underline decoration-[#B08D57] underline-offset-4 hover:decoration-current';
 const action = 'inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.13em]';
 
 export default function BridalPage() {
-  const { business } = useStudioSettings();
+  const { business, testimonials } = useStudioSettings();
   const message = 'Hi Richa, could you check your availability for bridal makeup?\nWedding date: \nStudio or venue: \nReady by: \nOther functions: ';
   return (
     <>
@@ -27,7 +38,7 @@ export default function BridalPage() {
               <span aria-current="page">Bridal Makeup</span>
             </nav>
             <h1 className="font-serif text-5xl font-medium leading-[1.04] lg:text-7xl">
-              Bridal Makeup in Agra
+              Bridal Makeup Artist in Agra
             </h1>
             <p className="mt-5 leading-relaxed text-[#4E4842]">
               What do you want to recognise first in your wedding photos? Your favourite
@@ -74,6 +85,36 @@ export default function BridalPage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 lg:pb-20">
+        <h2 className="font-serif text-4xl font-medium sm:text-5xl">Bridal looks by Richa</h2>
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3">
+          {looks.map(look => (
+            <figure key={look.id}>
+              <img src={look.src} srcSet={imageVariants[look.src]}
+                sizes="(min-width: 1152px) 350px, (min-width: 768px) 30vw, 46vw"
+                alt={look.alt} width={look.width} height={look.height} loading="lazy"
+                className="aspect-[3/4] w-full object-cover object-top" />
+              <figcaption className="mt-2 text-sm text-[#4E4842]">{look.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <Link to="/portfolio/" className={inlineLink + ' mt-6 inline-block py-2 text-sm'}>See the full makeup portfolio</Link>
+      </section>
+
+      {testimonials.length > 0 && (
+        <section className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 lg:pb-20">
+          <h2 className="font-serif text-4xl font-medium">What brides say</h2>
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            {testimonials.slice(0, 3).map(review => (
+              <blockquote key={review.id} className="border-t border-[#B08D57] pt-5">
+                <p className="leading-relaxed text-[#4E4842]">{review.quote}</p>
+                <footer className="mt-3 text-sm font-medium">{review.name}</footer>
+              </blockquote>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="border-y border-[#E6DACB] bg-[#F3ECE1]/50">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 py-14 sm:px-8 md:grid-cols-[1fr_2fr] lg:py-20">
           <h2 className="font-serif text-4xl font-medium">Before you book</h2>
@@ -108,6 +149,8 @@ export default function BridalPage() {
           </div>
         </div>
       </section>
+
+      <GuideLinks title="Plan your bridal look" guides={guides} />
 
       <section className="bg-[#161412] px-5 py-14 text-center text-[#FAF7F2]">
         <h2 className="font-serif text-4xl font-medium">When is your wedding?</h2>
