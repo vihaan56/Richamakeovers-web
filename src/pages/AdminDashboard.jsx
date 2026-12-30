@@ -1731,6 +1731,9 @@ export default function AdminDashboard({ onLogout }) {
                           })}
                         </span>
                       </div>
+                      {inq.notes && (
+                        <p className="text-sm font-medium text-[#B42318]">{inq.notes}</p>
+                      )}
                       {inq.message && (
                         <p className="mt-2 text-sm text-[#3D2B22] bg-[#F3ECE1]/60 p-3 border border-[#E6DACB]">
                           {inq.message}

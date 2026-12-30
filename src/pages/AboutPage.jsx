@@ -87,7 +87,7 @@ export default function AboutPage() {
 
             <div className="space-y-5 text-sm leading-relaxed text-[#4E4842] sm:text-base">
               <p>
-                My journey as a makeup artist began with a deep love for beauty, creativity, and
+                I have worked as a makeup artist since 2010. My journey began with a deep love for beauty, creativity, and
                 self-expression. What started as a heartfelt passion naturally evolved into a
                 profession the moment I saw how transformative thoughtful artistry can be—makeup
                 does not mask who you are, it illuminates what already exists.

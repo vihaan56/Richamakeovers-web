@@ -134,6 +134,14 @@
       "destination": "/admin/index.html"
     },
     {
+      "source": "/blog/",
+      "destination": "/api/article?archive=1"
+    },
+    {
+      "source": "/blog/page/:page/",
+      "destination": "/api/article?archive=:page"
+    },
+    {
       "source": "/blog/:slug/",
       "destination": "/api/article?slug=:slug"
     },

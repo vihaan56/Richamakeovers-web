@@ -6,6 +6,7 @@ import {
   SERVICES,
   WHY_CHOOSE,
 } from '../data/siteData';
+import publishedReviews from '../data/publishedReviews.json';
 import { loadSiteSettings } from '../lib/sanityClient';
 
 const DEFAULT_SETTINGS = {
@@ -14,7 +15,7 @@ const DEFAULT_SETTINGS = {
   pricing: PRICING_PACKAGES,
   consultationServices: CONSULTATION_SERVICES,
   whyChoose: WHY_CHOOSE,
-  testimonials: [],
+  testimonials: publishedReviews,
 };
 
 let cachedSettings = DEFAULT_SETTINGS;

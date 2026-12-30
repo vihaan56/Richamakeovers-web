@@ -1,5 +1,6 @@
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
-import { useEffect, useMemo, useState } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
+import { BlogContext } from '../lib/articleContext';
 import { Link, useSearchParams, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -34,7 +35,8 @@ function PageLink({ disabled, to, ...props }) {
 
 export default function BlogIndexPage() {
   const { business } = useStudioSettings();
-  const initialSnapshot = getStaticBlogSnapshot();
+  const serverPosts = useContext(BlogContext);
+  const initialSnapshot = serverPosts || getStaticBlogSnapshot();
   const [posts, setPosts] = useState(initialSnapshot.posts);
   const [cmsCategories, setCmsCategories] = useState(initialSnapshot.categories);
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -123,7 +125,7 @@ export default function BlogIndexPage() {
               The Bridal Beauty Journal
             </span>
             <h1 className="mt-5 font-serif text-4xl font-medium tracking-tight text-[#FAF7F2] sm:text-5xl lg:text-6xl">
-              Richa Makeovers Editorial Blog
+              Bridal Makeup Guides for Agra Weddings
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[#E6DACB] sm:text-base">
               Bridal makeup insights, pre-bridal skincare preparation, HD vs. airbrush guidance,
@@ -186,7 +188,7 @@ export default function BlogIndexPage() {
                   )}
                   <span className="inline-flex items-center gap-1.5">
                     <Clock className="h-3.5 w-3.5 text-[#8A6938]" aria-hidden="true" />
-                    {calculateReadingTime(featuredPost.body, featuredPost.excerpt)} min read
+                    {featuredPost.readingTime ?? calculateReadingTime(featuredPost.body, featuredPost.excerpt)} min read
                   </span>
                 </div>
 
@@ -354,7 +356,7 @@ export default function BlogIndexPage() {
                           <div className="p-6">
                             <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.18em] text-[#8A6938]">
                               <span>{post.category?.title || 'Editorial'}</span>
-                              <span>{calculateReadingTime(post.body, post.excerpt)} min read</span>
+                              <span>{post.readingTime ?? calculateReadingTime(post.body, post.excerpt)} min read</span>
                             </div>
 
                             <h3 className="mt-3 font-serif text-[1.7rem] leading-tight font-medium text-[#2A1E17]">

@@ -1,4 +1,5 @@
 
+import { publicSettings } from '../src/lib/publicSettings.js';
 import { getRequestRoute } from './_lib/auth.js';
 
 import {
@@ -66,10 +67,7 @@ export default async function handler(req, res) {
     }
 
     if (route === 'site') {
-      const settings = await getAllSettings();
-      if (Array.isArray(settings.testimonials)) {
-        settings.testimonials = settings.testimonials.filter(review => review.isPublished !== false);
-      }
+      const settings = publicSettings(await getAllSettings());
 
       return res.status(200).json({
         ok: true,

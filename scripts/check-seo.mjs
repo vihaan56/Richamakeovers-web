@@ -15,7 +15,7 @@ assert(redirects.some(r => r.source === bridalPath.slice(0, -1) && r.destination
 assert(read('public/robots.txt').includes(SITE_ORIGIN + '/sitemap_index.xml'));
 for (const { loc } of entries) {
   const path = new URL(loc).pathname;
-  const html = read('dist' + path + 'index.html');
+  const html = read((path === '/blog/' ? 'dist-server' : 'dist') + path + 'index.html');
   if (path.startsWith('/blog/') && path !== '/blog/') {
     assert(html.includes('richa-markdown'), 'Missing article body at ' + path);
     for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
@@ -39,6 +39,10 @@ for (const { loc } of entries) {
   }
   if (['/', '/about/', '/portfolio/', '/prices/', '/blog/hd-vs-airbrush-makeup-agra/'].includes(path)) {
     assert(main.includes('href="' + bridalPath + '"'), 'Missing contextual bridal link on ' + path);
+  }
+  if (path === '/' || path === bridalPath) {
+    const reviews = JSON.parse(read('src/data/publishedReviews.json'));
+    assert(reviews.length && main.includes(reviews[0].name), 'Missing reviews on ' + path);
   }
   if (path === bridalPath) {
     for (const target of ['/portfolio/', '/prices/', '/about/', '/blog/hd-vs-airbrush-makeup-agra/', '/contact/?service=Bridal%20Makeup']) {

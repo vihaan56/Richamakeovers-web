@@ -131,9 +131,9 @@ export default function MarkdownRenderer({ content, className = '' }) {
 
             const internalMatch = safeHref.match(INTERNAL_HOST_RE);
             if (safeHref.startsWith('/') || internalMatch) {
-              const targetPath = safeHref.startsWith('/')
-                ? safeHref
-                : internalMatch[1] || '/';
+              // Page addresses end in a slash. Without it every click is redirected.
+              const targetPath = (safeHref.startsWith('/') ? safeHref : internalMatch[1] || '/')
+                .replace(/^(\/[^?#.]*[^/?#.])(?=[?#]|$)/, '$1/');
               return (
                 <Link
                   to={targetPath}

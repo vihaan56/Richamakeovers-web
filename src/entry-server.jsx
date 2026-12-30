@@ -5,14 +5,18 @@ import App from './App';
 import { getStaticBlogSnapshot } from './lib/blogSnapshot';
 import { renderHeadTags } from './seo/metadata';
 
-import { ArticleContext } from './lib/articleContext';
+import { ArticleContext, BlogContext } from './lib/articleContext';
 
-export function render(url, article = null) {
+export { summarizePosts } from './lib/blogSummary';
+
+export function render(url, article = null, blog = null) {
   const appHtml = renderToString(
     <StrictMode>
       <StaticRouter location={url}>
         <ArticleContext.Provider value={article}>
-          <App />
+          <BlogContext.Provider value={blog}>
+            <App />
+          </BlogContext.Provider>
         </ArticleContext.Provider>
       </StaticRouter>
     </StrictMode>

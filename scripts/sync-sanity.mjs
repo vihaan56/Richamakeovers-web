@@ -2,7 +2,8 @@ import { publicPosts } from '../src/lib/publicUrls.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { listCategories, listPosts } from '../api/_lib/db.js';
+import { publicTestimonials } from '../src/lib/publicSettings.js';
+import { getAllSettings, listCategories, listPosts } from '../api/_lib/db.js';
 import { buildSitemapEntries } from '../api/_lib/sitemap.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -128,14 +129,18 @@ async function readLocalJsonFallback() {
 async function sync() {
   let posts = [];
   let categories = [];
+  let reviews = null;
   let sourceLabel = 'local JSON fallback';
 
   if (process.env.TURSO_DATABASE_URL?.trim()) {
     try {
-      [posts, categories] = await Promise.all([
+      let settings;
+      [posts, categories, settings] = await Promise.all([
         listPosts({ publishedOnly: true }),
         listCategories(),
+        getAllSettings(),
       ]);
+      if (Array.isArray(settings.testimonials)) reviews = publicTestimonials(settings.testimonials);
       sourceLabel = 'Turso database';
     } catch (err) {
       if (process.env.VERCEL_ENV === 'production') throw err;
@@ -174,6 +179,10 @@ async function sync() {
     JSON.stringify({ generatedAt: new Date().toISOString(), categories, posts }, null, 2) + '\n',
     'utf-8'
   );
+  if (reviews) {
+    await fs.writeFile(path.join(rootDir, 'src/data/publishedReviews.json'), JSON.stringify(reviews, null, 2) + '\n');
+    console.log(`Synced ${reviews.length} published review(s).`);
+  }
   const sitemapEntries = buildSitemapEntries({ posts });
   console.log(
     `Validated dynamic sitemap entries for /sitemap_index.xml -> /page-sitemap.xml (${sitemapEntries.length} URLs).`

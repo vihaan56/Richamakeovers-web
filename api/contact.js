@@ -1,4 +1,49 @@
-import { createInquiry } from './_lib/db.js';
+import { createInquiry, updateInquiry } from './_lib/db.js';
+
+export const ALERT_FAILED_NOTE = 'Alert not sent. No email went out for this enquiry.';
+
+async function post(label, url, headers, body) {
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...headers },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.ok) return true;
+    console.error(`${label} rejected the enquiry alert: HTTP ${res.status}`);
+  } catch (err) {
+    console.error(`${label} could not be reached for the enquiry alert:`, err.message);
+  }
+  return false;
+}
+
+// Returns true once one channel has accepted the alert.
+async function notifyStudio(enquiry) {
+  const { name, phone, email, service, eventDate, message } = enquiry;
+  const { RESEND_API_KEY, CONTACT_WEBHOOK_URL, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env;
+  if (RESEND_API_KEY) {
+    const sent = await post('Resend', 'https://api.resend.com/emails', { Authorization: `Bearer ${RESEND_API_KEY}` }, {
+      from: CONTACT_FROM_EMAIL || 'Richa Makeovers <onboarding@resend.dev>',
+      to: [CONTACT_TO_EMAIL || 'rsdchhabra1@gmail.com'],
+      reply_to: email,
+      subject: `New Appointment Inquiry: ${service || 'Makeup'} — ${name}`,
+      text: [
+        `Name: ${name}`,
+        `Contact No.: ${phone}`,
+        `Email: ${email}`,
+        `Service: ${service || 'Not specified'}`,
+        `Preferred Event Date: ${eventDate || 'Not specified'}`,
+        '',
+        `Message:\n${message || 'None'}`,
+      ].join('\n'),
+    });
+    if (sent) return true;
+  }
+  if (CONTACT_WEBHOOK_URL && await post('Webhook', CONTACT_WEBHOOK_URL, {}, enquiry)) return true;
+  if (!RESEND_API_KEY && !CONTACT_WEBHOOK_URL) console.error('No enquiry alert is configured.');
+  return false;
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -42,53 +87,19 @@ export default async function handler(req, res) {
     });
   }
 
-  const resendApiKey = process.env.RESEND_API_KEY;
-  const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
-  const recipientEmail = process.env.CONTACT_TO_EMAIL || 'rsdchhabra1@gmail.com';
-
-  if (resendApiKey) {
-    try {
-      await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${resendApiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from: process.env.CONTACT_FROM_EMAIL || 'Richa Makeovers <onboarding@resend.dev>',
-          to: [recipientEmail],
-          reply_to: email,
-          subject: `New Appointment Inquiry: ${service || 'Makeup'} — ${name}`,
-          text: [
-            `Name: ${name}`,
-            `Contact No.: ${phone}`,
-            `Email: ${email}`,
-            `Service: ${service || 'Not specified'}`,
-            `Preferred Event Date: ${eventDate || 'Not specified'}`,
-            '',
-            `Message:\n${message || 'None'}`,
-          ].join('\n'),
-        }),
-      });
-    } catch (err) {
-      console.warn('Email relay failed (inquiry saved in DB):', err.message);
-    }
-  } else if (webhookUrl) {
-    try {
-      await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, email, service, eventDate, message }),
-      });
-    } catch (err) {
-      console.warn('Webhook relay failed (inquiry saved in DB):', err.message);
-    }
+  const notified = await notifyStudio({ name, phone, email, service, eventDate, message });
+  if (!notified) {
+    // The dashboard shows this note beside the enquiry.
+    await updateInquiry(savedInquiry._id, { notes: ALERT_FAILED_NOTE })
+      .catch(err => console.error('Could not flag enquiry', savedInquiry._id, err.message));
   }
 
   return res.status(200).json({
     ok: true,
     inquiryId: savedInquiry?.id || savedInquiry?._id,
-    message:
-      'Thank you! Your appointment inquiry has been saved for Richa Makeovers. We will reach out shortly.',
+    notified,
+    message: notified
+      ? 'Thank you! Your appointment inquiry has been saved for Richa Makeovers. We will reach out shortly.'
+      : 'Your enquiry is saved, but our instant alert did not go out. Please also send it on WhatsApp so Richa sees it quickly.',
   });
 }

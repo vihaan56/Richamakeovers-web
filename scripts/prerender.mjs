@@ -1,4 +1,5 @@
 import { archivePath, POSTS_PER_PAGE } from '../src/lib/blogPagination.js';
+import { fillTemplate } from '../api/_lib/page.js';
 import { publicPosts } from '../src/lib/publicUrls.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -49,16 +50,15 @@ async function prerender() {
   for (const route of allRoutes) {
     const { appHtml, headTags } = render(route);
     if (appHtml.includes('<!--$!-->')) throw new Error('Incomplete page: ' + route);
-    // Promote React's responsive image hints ahead of the scripts and stylesheets.
-    const hints = appHtml.match(/<link rel="preload" as="image"[^>]*fetchPriority="high"[^>]*>/gi) || [];
-    const html = template
-      .replace('<!--SEO_HEAD-->', () => hints.join('\n') + headTags)
-      .replace('<!--SSR_OUTLET-->', () => hints.reduce((body, hint) => body.replace(hint, ''), appHtml));
+    const html = fillTemplate(template, { appHtml, headTags });
+    // A file in dist would hide newer posts, so api/article.js serves the blog list
+    // from the database and keeps this copy for when the database is unavailable.
+    const outDir = route === '/blog/' || archives.includes(route) ? path.join(rootDir, 'dist-server') : distDir;
 
     const outPath =
       route === '/'
         ? path.join(distDir, 'index.html')
-        : path.join(distDir, route.replace(/^\/|\/$/g, ''), 'index.html');
+        : path.join(outDir, route.replace(/^\/|\/$/g, ''), 'index.html');
 
     await fs.mkdir(path.dirname(outPath), { recursive: true });
     await fs.writeFile(outPath, html, 'utf-8');

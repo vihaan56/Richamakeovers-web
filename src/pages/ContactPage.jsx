@@ -141,6 +141,12 @@ export default function ContactPage() {
 
       if (response.ok && payload.ok) {
         savedEnquiry(payload);
+        if (payload.notified === false) {
+          // Keep the form filled so the WhatsApp button carries the details.
+          setStatus({ type: 'fallback', text: payload.message });
+          setAnnouncement(payload.message);
+          return;
+        }
         setStatus({
           type: 'success',
           text:

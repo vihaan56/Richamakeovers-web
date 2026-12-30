@@ -221,6 +221,11 @@ export const SCHEMA_STATEMENTS = [
     value_json TEXT NOT NULL,
     updated_at TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS login_attempts (
+    client TEXT PRIMARY KEY,
+    attempts INTEGER NOT NULL,
+    reset_at INTEGER NOT NULL
+  )`,
   'CREATE INDEX IF NOT EXISTS idx_posts_published_date ON posts(is_published, published_at DESC)',
   'CREATE INDEX IF NOT EXISTS idx_posts_category ON posts(category_slug)',
   'CREATE INDEX IF NOT EXISTS idx_portfolio_order ON portfolio_items(is_published, sort_order ASC)',
@@ -1008,6 +1013,27 @@ export async function deletePortfolioItem(id) {
   if (res.rowsAffected === 0) {
     throw Object.assign(new Error('Portfolio item not found.'), { statusCode: 404 });
   }
+}
+
+// ---------- Admin sign-in limit ----------
+
+// Counts the attempt before the password is checked, so parallel guesses cannot slip through.
+export async function countLoginAttempt(client, windowMs) {
+  const db = await getDb();
+  const now = Date.now();
+  await db.execute({ sql: 'DELETE FROM login_attempts WHERE reset_at <= ?', args: [now] });
+  const res = await db.execute({
+    sql: `INSERT INTO login_attempts (client, attempts, reset_at) VALUES (?, 1, ?)
+          ON CONFLICT(client) DO UPDATE SET attempts = attempts + 1
+          RETURNING attempts, reset_at`,
+    args: [client, now + windowMs],
+  });
+  return { attempts: Number(res.rows[0].attempts), waitMs: Number(res.rows[0].reset_at) - now };
+}
+
+export async function clearLoginAttempts(client) {
+  const db = await getDb();
+  await db.execute({ sql: 'DELETE FROM login_attempts WHERE client = ?', args: [client] });
 }
 
 // ---------- Inquiries CRUD ----------

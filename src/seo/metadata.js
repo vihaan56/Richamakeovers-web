@@ -1,11 +1,25 @@
 import { archiveNumber } from '../lib/blogPagination.js';
 import { resolveArticleImage } from '../lib/blogUtils';
 
+import { BUSINESS } from '../data/siteData.js';
 import { SITE_ORIGIN as SITE_URL, articleCanonical } from '../lib/publicUrls.js';
 export { SITE_URL };
 export const BRAND_NAME = 'Richa Makeovers';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/wp-content/uploads/2025/12/DSC00361-copy-1-scaled.webp`;
 export const LOGO_URL = `${SITE_URL}/wp-content/uploads/2026/01/Untitled-design.webp`;
+
+const RICHA_ID = `${SITE_URL}/about/#richa-chhabra`;
+const RICHA_ENTITY = {
+  '@type': 'Person',
+  '@id': RICHA_ID,
+  name: 'Richa Chhabra',
+  jobTitle: 'Makeup Artist',
+  description: 'Makeup artist in Agra since 2010.',
+  url: `${SITE_URL}/about/`,
+  image: `${SITE_URL}/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-03-at-16.04.20.webp`,
+  worksFor: { '@id': `${SITE_URL}/#organization` },
+  sameAs: [BUSINESS.social.instagram],
+};
 
 const BEAUTY_SALON_ENTITY = {
   '@type': 'BeautySalon',
@@ -28,10 +42,7 @@ const BEAUTY_SALON_ENTITY = {
   telephone: '+91-8218754368',
   email: 'rsdchhabra1@gmail.com',
   priceRange: '₹4,000 - ₹18,000+',
-  founder: {
-    '@type': 'Person',
-    name: 'Richa Chhabra',
-  },
+  founder: { '@id': RICHA_ID },
   address: {
     '@type': 'PostalAddress',
     streetAddress: '138, Sikandra-Bodla Road, near Kargil Hospital, Dushyant Nagar, Sikandra',
@@ -40,6 +51,7 @@ const BEAUTY_SALON_ENTITY = {
     postalCode: '282007',
     addressCountry: 'IN',
   },
+  geo: { '@type': 'GeoCoordinates', latitude: 27.1985149, longitude: 77.95319 },
   hasMap: 'https://www.google.com/search?kgmid=/g/11h3g3rjhb',
   areaServed: {
     '@type': 'City',
@@ -66,6 +78,7 @@ const BEAUTY_SALON_ENTITY = {
     'https://www.facebook.com/richamakeover',
     'https://www.instagram.com/richa_makeovers_',
     'https://youtube.com/@richamakeovers2281',
+    ...Object.values(BUSINESS.listings),
   ],
 };
 
@@ -198,7 +211,7 @@ export const PAGE_SEO = {
   '/about/': {
     title: 'About Richa Chhabra | Professional Makeup Artist in Agra',
     description:
-      'Learn more about Richa Chhabra, a professional bridal makeup artist in Agra with years of experience in bridal, party & HD makeup.',
+      'Learn more about Richa Chhabra, a makeup artist in Agra since 2010. See how she plans bridal, party and HD looks around you.',
     canonical: `${SITE_URL}/about/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',
@@ -398,7 +411,8 @@ export function buildStructuredData(pathname, customPosts = null) {
     },
   };
 
-  const graph = [webPage, breadcrumbList, WEBSITE_ENTITY, BEAUTY_SALON_ENTITY];
+  const graph = [webPage, breadcrumbList, WEBSITE_ENTITY, BEAUTY_SALON_ENTITY, RICHA_ENTITY];
+  if (seo.canonical === `${SITE_URL}/about/`) webPage.mainEntity = { '@id': RICHA_ID };
 
   const service = SERVICE_ENTITIES.find(item => item.url === seo.canonical);
   if (service) {
@@ -421,8 +435,10 @@ export function buildStructuredData(pathname, customPosts = null) {
       dateModified: a.updatedAt || a.publishedAt || undefined,
       articleSection: a.category?.title || 'Bridal Makeup',
       author: {
+        ...(!a.author?.name || a.author.name === RICHA_ENTITY.name
+          ? { '@id': RICHA_ID } : {}),
         '@type': 'Person',
-        name: a.author?.name || 'Richa Chhabra',
+        name: a.author?.name || RICHA_ENTITY.name,
       },
       publisher: {
         '@id': `${SITE_URL}/#organization`,

@@ -666,6 +666,11 @@ export default function HomePage() {
               </motion.article>
             ))}
           </div>
+          <p className="mt-10 text-center">
+            <a href={business.listings.wedmegood} target="_blank" rel="noopener noreferrer" className="inline-block py-2 text-sm underline decoration-[#B08D57] underline-offset-4">
+              Read more reviews on WedMeGood
+            </a>
+          </p>
         </div>
       </section>
       )}

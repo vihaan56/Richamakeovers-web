@@ -31,7 +31,7 @@ export default function MeasurementChoice() {
     <>
       <button type="button" className="underline" onClick={() => setOpen(true)}>Cookie settings</button>
       {open && (
-        <section aria-label="Analytics cookies" className="fixed bottom-4 left-4 z-[100] max-w-[min(23rem,calc(100vw-2rem))] border border-[#C8B49E] bg-[#FAF7F2] p-5 text-left text-sm leading-relaxed text-[#161412] shadow-lg">
+        <section aria-label="Analytics cookies" className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-4 sm:bottom-4 z-[100] max-w-[min(23rem,calc(100vw-2rem))] border border-[#C8B49E] bg-[#FAF7F2] p-5 text-left text-sm leading-relaxed text-[#161412] shadow-lg">
           <p>May we use Google Analytics cookies to measure visits, ad performance and enquiries? You can change your choice in Cookie settings.</p>
           <div className="mt-3 flex gap-3">
             {['allow', 'decline'].map(value => (

@@ -112,6 +112,8 @@ export default function BridalPage() {
               </blockquote>
             ))}
           </div>
+          <a href={business.listings.wedmegood} target="_blank" rel="noopener noreferrer"
+            className={inlineLink + ' mt-6 inline-block py-2 text-sm'}>Read more reviews on WedMeGood</a>
         </section>
       )}
 

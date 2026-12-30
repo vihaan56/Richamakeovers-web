@@ -10,6 +10,7 @@ import content from '../api/admin/content.js';
 import upload from '../api/admin/upload-image.js';
 import media from '../api/media.js';
 import site from '../api/public.js';
+import contact, { ALERT_FAILED_NOTE } from '../api/contact.js';
 import { getDb, listMediaAssets } from '../api/_lib/db.js';
 import { imageDescriptionError } from '../src/lib/studioImages.js';
 
@@ -80,6 +81,35 @@ try {
   assert.equal(changed.image.asset.fullUrl, assetUrl);
   assert.equal(changed.image.asset.metadata.dimensions.width, 480);
   assert(imageDescriptionError('  '));
+
+  // A rejected email is flagged for the studio and the visitor.
+  const enquiry = { name: 'Test Bride', phone: '9999999999', email: 'bride@example.com' };
+  const realFetch = globalThis.fetch;
+  delete process.env.CONTACT_WEBHOOK_URL;
+  process.env.RESEND_API_KEY = 'test';
+  try {
+    globalThis.fetch = async () => new Response('{}', { status: 200 });
+    assert.equal((await request(contact, '', 'POST', enquiry)).notified, true);
+    globalThis.fetch = async () => new Response('{}', { status: 403 });
+    assert.equal((await request(contact, '', 'POST', enquiry)).notified, false);
+    globalThis.fetch = async () => { throw new Error('offline'); };
+    assert.equal((await request(contact, '', 'POST', enquiry)).notified, false);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  const notes = (await request(manage, 'inquiries')).inquiries.map(item => item.notes).sort();
+  assert.deepEqual(notes, ['', ALERT_FAILED_NOTE, ALERT_FAILED_NOTE]);
+
+  // Five wrong passwords block that address, even with the right one, and nobody else.
+  const signIn = (password, ip, status) =>
+    request(auth, 'login', 'POST', { password }, status, { headers: { 'x-real-ip': ip } });
+  for (let i = 0; i < 5; i++) await signIn('wrong', '192.0.2.1', 401);
+  await signIn(process.env.ADMIN_PASSWORD, '192.0.2.1', 429);
+  await signIn(process.env.ADMIN_PASSWORD, '192.0.2.2', 200);
+  const db = await getDb();
+  await db.execute('UPDATE login_attempts SET reset_at = 0');
+  await signIn(process.env.ADMIN_PASSWORD, '192.0.2.1', 200);
+  assert.equal((await db.execute('SELECT * FROM login_attempts')).rows.length, 0);
   console.log('Studio checks passed: sign-in, upload, image retrieval, review visibility, editing, deletion, alt text and full-size photos.');
 } finally {
   (await getDb()).close();
