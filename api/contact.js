@@ -45,6 +45,24 @@ async function notifyStudio(enquiry) {
   return false;
 }
 
+// The persisted inquiry ID makes retrying safe even after a network timeout.
+async function forwardToCRM(saved, enquiry) {
+  const { BB_CRM_URL, BB_CRM_KEY } = process.env;
+  if (!BB_CRM_URL || !BB_CRM_KEY) return false;
+  const submission_id = saved?.id || saved?._id;
+  if (!submission_id) return false;
+  const { name, phone, email, service, eventDate, message } = enquiry;
+  const payload = {
+    submission_id: String(submission_id), name: name.slice(0, 120), phone, email,
+    service: service.slice(0, 120),
+    notes: [eventDate && 'Preferred date: ' + eventDate, message].filter(Boolean).join('\n').slice(0, 5000),
+  };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (await post('Brand Buddies CRM', BB_CRM_URL, { Authorization: 'Bearer ' + BB_CRM_KEY }, payload)) return true;
+  }
+  return false;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -87,10 +105,15 @@ export default async function handler(req, res) {
     });
   }
 
-  const notified = await notifyStudio({ name, phone, email, service, eventDate, message });
-  if (!notified) {
+  const enquiry = { name, phone, email, service, eventDate, message };
+  const [forwarded, alerted] = await Promise.all([
+    forwardToCRM(savedInquiry, enquiry),
+    process.env.RESEND_API_KEY || process.env.CONTACT_WEBHOOK_URL ? notifyStudio(enquiry) : false,
+  ]);
+  const notified = forwarded || alerted;
+  if (!notified || (process.env.BB_CRM_KEY && !forwarded)) {
     // The dashboard shows this note beside the enquiry.
-    await updateInquiry(savedInquiry._id, { notes: ALERT_FAILED_NOTE })
+    await updateInquiry(savedInquiry._id, { notes: notified ? "CRM sync failed. Check the website enquiry." : ALERT_FAILED_NOTE })
       .catch(err => console.error('Could not flag enquiry', savedInquiry._id, err.message));
   }
 
