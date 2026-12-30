@@ -208,6 +208,7 @@ function localApiPlugin() {
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss(), localApiPlugin()],
   build: {
+    copyPublicDir: !isSsrBuild,
     target: 'es2020',
     rollupOptions: isSsrBuild
       ? {}

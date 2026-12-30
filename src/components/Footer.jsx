@@ -1,3 +1,4 @@
+import MeasurementChoice from './MeasurementChoice';
 import { Link } from 'react-router-dom';
 import { Instagram, Facebook, Youtube, MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { NAV_LINKS } from '../data/siteData';
@@ -55,6 +56,16 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to="/bridal-makeup-agra/" className="text-[#C8B49E] hover:text-[#FAF7F2]">
+                  Bridal Makeup
+                </Link>
+              </li>
+              <li>
+                <Link to="/party-makeup-agra/" className="text-[#C8B49E] hover:text-[#FAF7F2]">
+                  Party Makeup
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -134,9 +145,19 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#FAF7F2]/10 pt-8 text-xs text-[#C8B49E]/80 sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#FAF7F2]/10 pt-8 text-xs text-[#C8B49E]/80 sm:flex-row sm:flex-wrap sm:items-center">
           <p>Copyright © 2026 Makeup by Richamakeovers</p>
+          <MeasurementChoice />
           <p className="tracking-wide">Agra, Uttar Pradesh, India</p>
+          <p className="text-balance">
+            Website created and managed by{' '}
+            <a
+              href="https://www.brandbuddies.co.in/"
+              className="whitespace-nowrap text-[#C8B49E] underline underline-offset-4 transition-colors hover:text-[#FAF7F2]"
+            >
+              Brand Buddies
+            </a>
+          </p>
         </div>
       </div>
     </footer>

@@ -53,7 +53,7 @@ export default function Navbar() {
             alt={business.logo.alt}
             width={44}
             height={44}
-            className="h-11 w-11 rounded-full object-contain transition-transform duration-500 group-hover:scale-105"
+            className="h-[44px] w-[44px] rounded-full object-contain transition-transform duration-500 group-hover:scale-105"
           />
           <div className="flex flex-col">
             <span className="font-serif text-xl font-semibold tracking-wide text-[#161412] sm:text-2xl">
@@ -65,7 +65,7 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-4 lg:flex xl:gap-8">
           {NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}
@@ -84,7 +84,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3 whitespace-nowrap">
           <Link
             to="/contact/"
             className="hidden items-center gap-2 border border-[#161412] bg-[#161412] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] transition-colors duration-300 hover:border-[#8A6938] hover:bg-[#8A6938] sm:inline-flex"
@@ -99,7 +99,7 @@ export default function Navbar() {
             aria-label="Open navigation menu"
             aria-expanded={open}
             aria-controls="mobile-nav-drawer"
-            className="inline-flex h-11 w-11 items-center justify-center border border-[#E6DACB] bg-[#FAF7F2] text-[#161412] transition-colors hover:border-[#B08D57] md:hidden"
+            className="inline-flex h-[44px] w-[44px] items-center justify-center border border-[#E6DACB] bg-[#FAF7F2] text-[#161412] transition-colors hover:border-[#B08D57] lg:hidden"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -125,7 +125,7 @@ export default function Navbar() {
                 onClick={closeDrawer}
                 aria-label="Close navigation menu"
                 autoFocus
-                className="inline-flex h-11 w-11 items-center justify-center border border-[#E6DACB] text-[#161412] transition-colors hover:border-[#161412]"
+                className="inline-flex h-[44px] w-[44px] items-center justify-center border border-[#E6DACB] text-[#161412] transition-colors hover:border-[#161412]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>

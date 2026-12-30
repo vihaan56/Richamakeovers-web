@@ -1,0 +1,77 @@
+[
+  {
+    "id": "sonia",
+    "name": "Sonia",
+    "date": "5 Jul 2025",
+    "rating": 5,
+    "source": "Client Review",
+    "headline": "Agra's Beauty Gem",
+    "quote": "I had the most magical experience at Richa Makeovers in Agra! From the moment I walked in, the team made me feel like royalty. Richa is not only incredibly talented, but she also has the sweetest and most professional nature. She listened patiently to all my preferences and transformed me into an absolute diva. Her makeup was flawless — natural, glowing, and long-lasting. The detailing was perfect, and the products she used were of premium quality.",
+    "screenshot": "/wp-content/uploads/2025/12/PHOTO-2025-12-28-15-53-59-e1766922480103.webp"
+  },
+  {
+    "id": "ishani",
+    "name": "Ishani Chaudhary",
+    "date": "22 Mar 2025",
+    "rating": 5,
+    "source": "Client Review",
+    "tags": [
+      "Quality of Work",
+      "Professionalism",
+      "Natural Makeup"
+    ],
+    "quote": "It was my good luck to choose Richa as my makeup artist for my big day. She is just amazing. I was looking like a princess just because of her.",
+    "screenshot": "/wp-content/uploads/2025/12/PHOTO-2025-12-28-15-55-08.webp"
+  },
+  {
+    "id": "kalpana",
+    "name": "Kalpana Sharma",
+    "date": "24 Nov 2024",
+    "rating": 5,
+    "source": "Client Review",
+    "tags": [
+      "Value for Money",
+      "Quality of Work",
+      "Natural Makeup"
+    ],
+    "quote": "You’re incredibly talented! The makeup looks amazing. I love your work – you have a great eye for detail. You’re a magician with makeup – the transformation is stunning! You’re an integral part of making this wedding day perfect – thank you!",
+    "screenshot": "/wp-content/uploads/2025/12/PHOTO-2025-12-28-15-52-46.webp"
+  },
+  {
+    "id": "poonam",
+    "name": "Poonam Mishra",
+    "date": "17 Nov 2024",
+    "rating": 5,
+    "source": "Client Review",
+    "tags": [
+      "Value for Money",
+      "Professionalism",
+      "Natural Makeup"
+    ],
+    "quote": "You are truly an incredible artist and individual. Not only did you make me feel the most gorgeous I have ever felt, you kept me calm and really coached me for the whole day. I am beyond honored and am so blessed to have you in my life. Thank you so much Richa for your lovely makeup. Highly recommended!",
+    "screenshot": "/wp-content/uploads/2025/12/PHOTO-2025-12-28-17-14-03.webp"
+  },
+  {
+    "id": "prinee",
+    "name": "Prinee Rajput",
+    "date": "17 Sep 2024",
+    "rating": 5,
+    "source": "Client Review",
+    "tags": [
+      "Quality of Work",
+      "Professionalism",
+      "Glam Makeup"
+    ],
+    "quote": "Just wanted to say thank you for my wedding makeup. I was very happy with the makeup and it lasted throughout the day, which was great. Thank you so much Richa!",
+    "screenshot": "/wp-content/uploads/2025/12/PHOTO-2025-12-28-15-54-48.webp"
+  },
+  {
+    "id": "khushi",
+    "name": "Khushi Jain",
+    "date": "Google Review",
+    "rating": 5,
+    "source": "Google Review",
+    "quote": "My personal experience was the best with Richamakeovers! Truly loved how the final look came out to be. Definitely recommendable to friends and family!",
+    "screenshot": "/wp-content/uploads/2025/12/PHOTO-2025-12-28-17-18-08.webp"
+  }
+]

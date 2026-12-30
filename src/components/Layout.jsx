@@ -23,7 +23,7 @@ export default function Layout({ children }) {
       >
         Skip to content
       </a>
-      <Navbar />
+      {!isAdmin && <Navbar />}
       <main id="main-content" className="flex-1">
         {isAdmin ? (
           children
@@ -38,7 +38,7 @@ export default function Layout({ children }) {
           </motion.div>
         )}
       </main>
-      <Footer />
+      {!isAdmin && <Footer />}
       {!isAdmin && <WhatsAppFloat />}
     </div>
   );

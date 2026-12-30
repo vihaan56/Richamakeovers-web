@@ -1,18 +1,18 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import { randomUUID } from 'node:crypto';
 import { requireAdmin } from '../_lib/auth.js';
-import { recordMediaAsset } from '../_lib/db.js';
+import { getDb } from '../_lib/db.js';
 
-const UPLOAD_ROOT = path.resolve(process.cwd(), 'public/uploads');
-const ALLOWED_MIME_TYPES = new Set([
-  'image/jpeg',
-  'image/jpg',
-  'image/png',
-  'image/webp',
-  'image/gif',
-  'image/avif',
-]);
-const MAX_UPLOAD_BYTES = 12 * 1024 * 1024; // 12 MB
+const MAX_UPLOAD_BYTES = 1500 * 1024;
+
+function detectImage(data) {
+  if (data.length < 16) return null;
+  if (data.subarray(0, 3).toString('hex') === 'ffd8ff') return 'jpeg';
+  if (data.subarray(0, 8).toString('hex') === '89504e470d0a1a0a') return 'png';
+  if (data.toString('ascii', 0, 4) === 'RIFF' && data.toString('ascii', 8, 12) === 'WEBP') return 'webp';
+  if (/^GIF8[79]a/.test(data.toString('ascii', 0, 6))) return 'gif';
+  if (data.toString('ascii', 4, 12) === 'ftypavif') return 'avif';
+  return null;
+}
 
 function parseMultipartImage(rawBuffer, contentType) {
   const boundaryMatch = contentType.match(/boundary=(?:"([^"]+)"|([^;\s]+))/i);
@@ -61,7 +61,7 @@ function parseMultipartImage(rawBuffer, contentType) {
 
     if (fieldName === 'folder') {
       const requested = partData.toString('utf-8').trim();
-      if (requested === 'portfolio-images' || requested === 'blog-images') {
+      if (['portfolio-images', 'blog-images', 'review-images'].includes(requested)) {
         folder = requested;
       }
     } else if (fieldName === 'image' && fnameMatch) {
@@ -113,73 +113,28 @@ export default async function handler(req, res) {
   }
 
   if (parsed.data.length > MAX_UPLOAD_BYTES) {
-    return res.status(413).json({ ok: false, error: 'Image must be smaller than 12 MB.' });
+    return res.status(413).json({ ok: false, error: 'Use a smaller image (up to 1,500 KB after compression).' });
   }
+  const format = detectImage(parsed.data);
+  if (!format) return res.status(400).json({ ok: false, error: 'Use a valid JPG, PNG, WebP, GIF or AVIF image.' });
 
-  if (!ALLOWED_MIME_TYPES.has(parsed.mimeType)) {
-    return res.status(400).json({
-      ok: false,
-      error: 'Unsupported image format. Please upload JPG, PNG, WebP, GIF, or AVIF.',
-    });
-  }
-
-  const safeName = path.basename(parsed.filename).replace(/[^a-zA-Z0-9._-]/g, '_');
-  const savedFilename = `${Date.now()}-${safeName}`;
-  const cleanAlt = safeName.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
-
+  const id = randomUUID();
+  const assetUrl = '/api/media?id=' + id;
+  const filename = id + '.' + format;
+  const mime = 'image/' + format;
   try {
-    const targetDir = path.join(UPLOAD_ROOT, parsed.folder);
-    if (!fs.existsSync(targetDir)) {
-      fs.mkdirSync(targetDir, { recursive: true });
-    }
-    const filePath = path.join(targetDir, savedFilename);
-    fs.writeFileSync(filePath, parsed.data);
-
-    const publicUrl = `/uploads/${parsed.folder}/${savedFilename}`;
-    await recordMediaAsset({
-      filename: savedFilename,
-      url: publicUrl,
-      mimeType: parsed.mimeType,
-      sizeBytes: parsed.data.length,
-      alt: cleanAlt,
-      folder: parsed.folder,
-    });
-
-    return res.status(200).json({
-      ok: true,
-      assetId: publicUrl,
-      assetUrl: publicUrl,
-      filename: savedFilename,
-      suggestedAlt: cleanAlt,
-    });
+    const db = await getDb();
+    // Keep bytes out of public JSON and save the media record in the same transaction.
+    await db.batch([
+      { sql: 'INSERT INTO image_files (id, mime_type, content) VALUES (?, ?, ?)', args: [id, mime, parsed.data] },
+      {
+        sql: 'INSERT INTO media_assets (id, filename, url, mime_type, size_bytes, folder, created_at) VALUES (?,?,?,?,?,?,?)',
+        args: [id, filename, assetUrl, mime, parsed.data.length, parsed.folder, new Date().toISOString()],
+      },
+    ], 'write');
+    return res.status(200).json({ ok: true, assetId: id, assetUrl, filename });
   } catch (err) {
-    if (err?.code === 'EROFS' || err?.code === 'EACCES' || err?.code === 'EPERM') {
-      const MAX_INLINE_BYTES = 750 * 1024;
-      if (parsed.data.length <= MAX_INLINE_BYTES) {
-        const dataUrl = `data:${parsed.mimeType};base64,${parsed.data.toString('base64')}`;
-        await recordMediaAsset({
-          filename: savedFilename,
-          url: dataUrl,
-          mimeType: parsed.mimeType,
-          sizeBytes: parsed.data.length,
-          alt: cleanAlt,
-          folder: parsed.folder,
-        });
-        return res.status(200).json({
-          ok: true,
-          assetId: dataUrl,
-          assetUrl: dataUrl,
-          filename: savedFilename,
-          suggestedAlt: cleanAlt,
-        });
-      }
-      return res.status(413).json({
-        ok: false,
-        error:
-          'Serverless disk storage is read-only. Upload an image under 750 KB or paste an external image URL.',
-      });
-    }
-    console.error('Admin upload error:', err);
-    return res.status(500).json({ ok: false, error: err.message || 'Upload failed.' });
+    console.error('Image storage failed', err.message);
+    return res.status(500).json({ ok: false, error: 'Could not store this image. Please try again.' });
   }
 }

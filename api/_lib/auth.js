@@ -4,11 +4,14 @@ const SESSION_COOKIE_NAME = 'admin_session';
 const SESSION_TTL_SECONDS = 8 * 60 * 60; // 8 hours
 
 function getSigningSecret() {
-  return (
-    process.env.ADMIN_SESSION_SECRET ||
-    process.env.ADMIN_PASSWORD ||
-    'richa-makeovers-local-dev-secret'
-  );
+  return process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD || '';
+}
+
+// Vercel sets these headers itself, so a visitor cannot choose the address.
+export function clientId(req) {
+  const address = req?.headers?.['x-real-ip'] ||
+    String(req?.headers?.['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  return signPayload('login:' + address);
 }
 
 function signPayload(payload) {
@@ -50,6 +53,8 @@ export function parseCookies(cookieHeader = '') {
 }
 
 export function isAdminAuthenticated(req) {
+  // Without a secret anyone could sign their own session.
+  if (!getSigningSecret()) return false;
   const cookies = parseCookies(req?.headers?.cookie || '');
   const token = cookies[SESSION_COOKIE_NAME];
   if (!token) return false;

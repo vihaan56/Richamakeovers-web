@@ -1,3 +1,4 @@
+import { saveTestimonials } from '../_lib/reviews.js';
 import { getRequestRoute, parseJsonBody, requireAdmin } from '../_lib/auth.js';
 import {
   deleteInquiry,
@@ -66,7 +67,9 @@ export default async function handler(req, res) {
         if (!key) {
           return res.status(400).json({ ok: false, error: 'Setting key is required.' });
         }
-        const saved = await updateSetting(key, value);
+        const saved = key === 'testimonials'
+          ? await saveTestimonials(value, body.previous)
+          : await updateSetting(key, value);
         return res.status(200).json({ ok: true, key, value: saved });
       }
     }

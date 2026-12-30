@@ -1,3 +1,4 @@
+import imageVariants from '../data/imageVariants.json';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -20,13 +21,13 @@ import {
   staggerContainer,
   VIEWPORT_ONCE,
 } from '../animations/variants';
+import ReviewProof from '../components/ReviewProof';
 import SectionHeading from '../components/SectionHeading';
 import LightboxDialog from '../components/LightboxDialog';
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import {
   PRICING_PACKAGES,
   SERVICES,
-  TESTIMONIALS,
   WHY_CHOOSE,
 } from '../data/siteData';
 import { ABOUT_IMAGES, HERO_IMAGE, PORTFOLIO_ITEMS } from '../data/portfolioData';
@@ -37,7 +38,7 @@ import { useHeroLuxuryMotion } from '../hooks/useLuxuryMotion';
 const HOME_CATEGORIES = ['All', 'Bridal', 'Engagement & Reception', 'Party & Glam'];
 
 export default function HomePage() {
-  const { business } = useStudioSettings();
+  const { business, testimonials } = useStudioSettings();
   const heroRef = useRef(null);
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -65,7 +66,7 @@ export default function HomePage() {
   useEffect(() => {
     let active = true;
     loadPortfolioData().then((items) => {
-      if (active && Array.isArray(items) && items.length > 0) {
+      if (active && Array.isArray(items)) {
         setPortfolioItems(
           items.map((item) => ({
             id: item._id || item.slug?.current || item.title,
@@ -110,11 +111,11 @@ export default function HomePage() {
   const lightboxItems = reviewProof
     ? [
         {
-          title: `${reviewProof.name} — Verified Review`,
+          title: `${reviewProof.name} — Client review`,
           category: reviewProof.date,
           src: reviewProof.screenshot,
           fullSrc: reviewProof.screenshot,
-          alt: `Verified 5-star review screenshot from ${reviewProof.name} for Richa Makeovers`,
+          alt: reviewProof.alt || `Review by ${reviewProof.name} for Richa Makeovers`,
           width: 900,
           height: 900,
         },
@@ -132,14 +133,14 @@ export default function HomePage() {
       >
         <AmbientFloralLayer variant="hero" />
 
-        <div className="relative z-10 mx-auto grid min-h-[82svh] max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:min-h-[88svh] lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-16">
-          <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-6">
+        <div className="relative z-10 mx-auto grid min-h-[82svh] max-w-7xl items-center gap-0 px-4 py-6 sm:px-6 lg:min-h-[88svh] lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-16">
+          <div className="contents lg:order-1 lg:col-span-6 lg:flex lg:flex-col lg:items-start">
             <motion.span
               variants={fadeIn}
               initial={false}
               animate="visible"
               custom={0.05}
-              className="inline-flex items-center gap-2 border border-[#B08D57]/45 bg-[#161412]/60 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.24em] text-[#D9B982] backdrop-blur-xs"
+              className="hidden items-center gap-2 border border-[#B08D57]/45 lg:inline-flex bg-[#161412]/60 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.24em] text-[#D9B982] backdrop-blur-xs"
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Agra&apos;s Bespoke Bridal Atelier
@@ -150,11 +151,11 @@ export default function HomePage() {
               initial={false}
               animate="visible"
               custom={0.12}
-              className="mt-5 font-serif text-4xl leading-[1.06] font-medium tracking-tight text-[#FAF7F2] sm:mt-6 sm:text-6xl lg:text-[4.1rem]"
+              className="font-serif text-4xl leading-[1.06] font-medium tracking-tight text-[#FAF7F2] sm:text-6xl lg:mt-6 lg:text-[4.1rem]"
             >
-              Richamakeovers
+              Richa Makeovers
               <span className="mt-2 block text-2xl font-normal italic text-[#D9B982] sm:text-3xl lg:text-4xl">
-                Bridal &amp; Editorial Makeup Artist in Agra
+                Bridal &amp; Party Makeup Artist in Agra
               </span>
             </motion.h1>
 
@@ -163,12 +164,14 @@ export default function HomePage() {
               initial={false}
               animate="visible"
               custom={0.22}
-              className="mt-5 max-w-xl text-sm leading-relaxed text-[#E6DACB] sm:mt-6 sm:text-base"
+              className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#E6DACB] lg:mt-6"
             >
-              Top-rated bridal makeup artist in Agra providing professional bridal, engagement,
-              and party makeup services. Expert in HD and long-lasting makeup for all skin
-              types — transforming every face into a timeless masterpiece with precision and
-              passion.
+              Richa Chhabra creates bridal, engagement and party looks in Agra to suit your
+              skin tone, outfit and venue lighting.{' '}
+              <Link to="/bridal-makeup-agra/" className="underline underline-offset-4">Bridal makeup starts at ₹18,000</Link>
+              {' '}at the studio. Compare{' '}
+              <Link to="/prices/" className="underline underline-offset-4">packages and prices</Link>
+              {' '}for each celebration.
             </motion.p>
 
             <motion.div
@@ -176,14 +179,14 @@ export default function HomePage() {
               initial={false}
               animate="visible"
               custom={0.32}
-              className="mt-8 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+              className="order-2 mt-6 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
             >
               <Link
                 to="/contact/"
                 className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-[#B08D57] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#161412] transition-colors duration-300 hover:bg-[#D9B982]"
               >
                 <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
-                Book Your Appointment
+                Check Your Wedding Date
               </Link>
               <Link
                 to="/portfolio/"
@@ -199,7 +202,7 @@ export default function HomePage() {
               initial={false}
               animate="visible"
               custom={0.42}
-              className="mt-9 grid w-full max-w-lg grid-cols-3 gap-3 border-t border-[#FAF7F2]/15 pt-6 text-xs sm:mt-10 sm:gap-4"
+              className="order-3 mt-9 grid w-full max-w-lg grid-cols-3 gap-3 border-t border-[#FAF7F2]/15 pt-6 text-xs sm:mt-10 sm:gap-4"
             >
               <div>
                 <p className="font-serif text-lg text-[#D9B982] sm:text-2xl">₹18,000/-</p>
@@ -221,7 +224,7 @@ export default function HomePage() {
             initial={false}
             animate="visible"
             custom={0.1}
-            className="order-1 lg:order-2 lg:col-span-6"
+            className="order-first mb-5 lg:order-2 lg:col-span-6 lg:mb-0"
           >
             <div
               data-hero-portrait
@@ -239,6 +242,8 @@ export default function HomePage() {
             >
               <img
                 src={HERO_IMAGE.src}
+                srcSet={imageVariants[HERO_IMAGE.src]}
+                sizes="(min-width: 1024px) 512px, (min-width: 640px) 448px, min(384px, 100vw - 32px)"
                 alt={HERO_IMAGE.alt}
                 width={HERO_IMAGE.width}
                 height={HERO_IMAGE.height}
@@ -303,17 +308,17 @@ export default function HomePage() {
 
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#4E4842] sm:text-base">
               <p>
-                Richa Makeovers is a professional bridal makeup studio in Agra, known for
-                creating flawless, long-lasting, and natural-looking bridal transformations.
-                Specializing in HD makeup, airbrush makeup, engagement makeup, and party makeup
-                services in Agra, every look is crafted with years of hands-on beauty industry
-                expertise.
+                Bring a photo of your outfit and one detail you love from a wedding look.
+                At her Dushyant Nagar studio in Agra, Richa helps you choose colours and
+                coverage that feel comfortable and work with your jewellery.
               </p>
               <p>
-                Understanding each bride&apos;s unique skin type, facial structure, and personal
-                style is at the heart of our studio. Using high-end, skin-friendly products, we
-                customize every detail—from soft, timeless elegance to bold glamorous
-                makeovers—so you feel confident, radiant, and comfortable on your special day.
+                Planning a morning ceremony and an evening reception? Explore how Richa
+                approaches{' '}
+                <Link to="/bridal-makeup-agra/" className="underline decoration-[#B08D57] underline-offset-4">
+                  bridal makeup in Agra
+                </Link>
+                {' '}and what to share when requesting a venue quote.
               </p>
             </div>
 
@@ -385,14 +390,29 @@ export default function HomePage() {
                   <p className="mt-4 text-sm leading-relaxed text-[#4E4842]">
                     {service.description}
                   </p>
+                  {service.id === 'bridal' && (
+                    <Link className="mt-3 inline-block text-sm underline underline-offset-4" to="/bridal-makeup-agra/">
+                      Plan your bridal look
+                    </Link>
+                  )}
+                  {['engagement', 'party'].includes(service.id) && (
+                    <Link className="mt-3 inline-block text-sm underline underline-offset-4" to="/party-makeup-agra/">
+                      See party and engagement looks
+                    </Link>
+                  )}
+                  {['hd', 'airbrush'].includes(service.id) && (
+                    <Link className="mt-3 inline-block text-sm underline underline-offset-4" to="/blog/hd-vs-airbrush-makeup-agra/">
+                      Compare HD and airbrush makeup
+                    </Link>
+                  )}
                 </div>
 
                 <div className="mt-6 border-t border-[#E6DACB]/70 pt-4">
                   <Link
-                    to="/contact/"
+                    to={`/contact/?service=${encodeURIComponent(service.title)}`}
                     className="inline-flex min-h-11 items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#161412] transition-colors hover:text-[#8A6938]"
                   >
-                    Inquire Now
+                    Check Availability
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
@@ -497,6 +517,8 @@ export default function HomePage() {
               >
                 <img
                   src={item.src}
+                  srcSet={imageVariants[item.src]}
+                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                   alt={item.alt}
                   width={item.width}
                   height={item.height}
@@ -531,7 +553,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="The Studio Standard"
             title="Why Brides Choose Richa Makeovers"
-            subtitle="An unhurried, detail-oriented experience built around skin comfort, authentic listening, and enduring finish."
+            subtitle="Looking for the best makeup artist in Agra for your wedding? Compare real bridal looks, ask what your package includes and discuss how you want to look in daylight and in photos."
           />
 
           <div className="mt-12 grid gap-6 sm:mt-14 md:grid-cols-2 lg:grid-cols-4">
@@ -575,16 +597,17 @@ export default function HomePage() {
       </section>
 
       {/* F. CLIENT TESTIMONIALS */}
+      {testimonials.length > 0 && (
       <section className="bg-[#FAF7F2] py-16 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
-            eyebrow="Verified Reviews"
+            eyebrow="Client Reviews"
             title="Kind Words From Our Brides"
-            subtitle="Authentic 5-star reviews shared by real brides and makeup clients at Richa Makeovers in Agra."
+            subtitle="Brides and makeup clients share their experiences at Richa Makeovers in Agra."
           />
 
           <div className="mt-12 grid gap-6 sm:mt-14 md:grid-cols-2 lg:grid-cols-3">
-            {TESTIMONIALS.map((review, index) => (
+            {testimonials.map((review, index) => (
               <motion.article
                 key={review.id}
                 variants={fadeUp}
@@ -596,7 +619,7 @@ export default function HomePage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-1 text-[#B08D57]" aria-label="5 out of 5 stars">
+                    <div className="flex items-center gap-1 text-[#B08D57]" role="img" aria-label={`${review.rating} out of 5 stars`}>
                       {Array.from({ length: review.rating }).map((_, sIdx) => (
                         <Star key={sIdx} className="h-4 w-4 fill-current" aria-hidden="true" />
                       ))}
@@ -638,19 +661,21 @@ export default function HomePage() {
                       {review.source}
                     </p>
                   </div>
-                  <button
+                  {review.screenshot && <button
                     type="button"
                     onClick={() => setReviewProof(review)}
                     className="inline-flex min-h-11 items-center px-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#8A6938] underline underline-offset-4 hover:text-[#161412]"
                   >
-                    View Proof
-                  </button>
+                    View review
+                  </button>}
                 </div>
               </motion.article>
             ))}
           </div>
+          <ReviewProof className="mt-10 text-center" />
         </div>
       </section>
+      )}
 
       {/* G. LOCATION AND CONTACT */}
       <section className="border-t border-[#E6DACB] bg-[#F3ECE1]/60 py-16 lg:py-28">

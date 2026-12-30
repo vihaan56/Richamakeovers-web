@@ -5,7 +5,7 @@ export const BUSINESS = {
   city: 'Agra',
   state: 'Uttar Pradesh',
   country: 'India',
-  address: '138-Dushyant Nagar, Near Kargil Hospital, Agra',
+  address: '138 Sikandra-Bodla Road, near Kargil Hospital, Dushyant Nagar, Sikandra, Agra 282007',
   phoneDisplay: '+91 8218754368',
   phoneHref: 'tel:+918218754368',
   whatsappNumber: '919927200552',
@@ -15,7 +15,7 @@ export const BUSINESS = {
   email: 'rsdchhabra1@gmail.com',
   emailHref: 'mailto:rsdchhabra1@gmail.com',
   hours: 'All days, 10 AM - 10 PM',
-  promoBanner: 'Book Your Appointment Now And Get 10% Off',
+  promoBanner: 'Book Your Appointment Now and get 5% off',
   mapEmbedHome:
     'https://maps.google.com/maps?q=Richamakeovers%20Makeup%20Studio%20in%20Agra&t=m&z=14&output=embed&iwloc=near',
   mapEmbedContact:
@@ -25,11 +25,26 @@ export const BUSINESS = {
     facebook: 'https://www.facebook.com/richamakeover',
     youtube: 'https://youtube.com/@richamakeovers2281',
   },
+  listings: {
+    wedmegood: 'https://www.wedmegood.com/profile/Richa-Makeover-493110',
+    weddingbazaar: 'https://www.weddingbazaar.com/bridal-makeup-artists/agra/richa-makeover',
+  },
   logo: {
     src: '/wp-content/uploads/2025/12/cropped-cropped-cropped-send-removebg-preview-90x90.webp',
     highRes: '/wp-content/uploads/2025/12/cropped-cropped-send-removebg-preview.webp',
     alt: 'Richa Makeovers bridal studio logo',
   },
+};
+
+// Shown beside prices. Counts read from each listing on 30 December 2026; update all
+// the figures and the month together. Text only: Google does not allow a business to
+// mark up reviews of itself.
+export const REVIEW_PROOF = {
+  checked: 'December 2026',
+  sources: [
+    { name: 'WedMeGood', rating: '4.9', count: 131, url: BUSINESS.listings.wedmegood },
+    { name: 'Google', rating: '4.7', count: 108, url: 'https://www.google.com/search?kgmid=/g/11h3g3rjhb' },
+  ],
 };
 
 export const NAV_LINKS = [
@@ -136,7 +151,7 @@ export const PRICING_PACKAGES = [
       'Starting from ₹11,000/- at the Agra studio',
       'Subtle daytime glow or bold evening glam options',
       'Tailored to ceremony lighting and outfit palette',
-      'Currently eligible for 10% advance booking offer',
+      'Eligible for 5% off when you book now',
     ],
     featured: false,
   },
@@ -205,7 +220,7 @@ export const TESTIMONIALS = [
     source: 'Client Review',
     headline: "Agra's Beauty Gem",
     quote:
-      'I had the most magical experience at Richa Makeovers in Agra! From the moment I walked in, the team made me feel like royalty. Richa listened patiently to all my preferences — her makeup was flawless, natural, glowing, and long-lasting, and the products she used were of premium quality.',
+      'I had the most magical experience at Richa Makeovers in Agra! From the moment I walked in, the team made me feel like royalty. Richa is not only incredibly talented, but she also has the sweetest and most professional nature. She listened patiently to all my preferences and transformed me into an absolute diva. Her makeup was flawless — natural, glowing, and long-lasting. The detailing was perfect, and the products she used were of premium quality.',
     screenshot: '/wp-content/uploads/2025/12/PHOTO-2025-12-28-15-53-59-e1766922480103.webp',
   },
   {
@@ -227,7 +242,7 @@ export const TESTIMONIALS = [
     source: 'Client Review',
     tags: ['Value for Money', 'Quality of Work', 'Natural Makeup'],
     quote:
-      'You are incredibly talented! The makeup looks amazing. You have a great eye for detail and are an integral part of making this wedding day perfect — thank you!',
+      'You’re incredibly talented! The makeup looks amazing. I love your work – you have a great eye for detail. You’re a magician with makeup – the transformation is stunning! You’re an integral part of making this wedding day perfect – thank you!',
     screenshot: '/wp-content/uploads/2025/12/PHOTO-2025-12-28-15-52-46.webp',
   },
   {
@@ -238,7 +253,7 @@ export const TESTIMONIALS = [
     source: 'Client Review',
     tags: ['Value for Money', 'Professionalism', 'Natural Makeup'],
     quote:
-      'You are truly an incredible artist and individual. Not only did you make me feel the most gorgeous I have ever felt, you kept me calm and coached me for the whole day. Highly recommended!',
+      'You are truly an incredible artist and individual. Not only did you make me feel the most gorgeous I have ever felt, you kept me calm and really coached me for the whole day. I am beyond honored and am so blessed to have you in my life. Thank you so much Richa for your lovely makeup. Highly recommended!',
     screenshot: '/wp-content/uploads/2025/12/PHOTO-2025-12-28-17-14-03.webp',
   },
   {
@@ -259,7 +274,7 @@ export const TESTIMONIALS = [
     rating: 5,
     source: 'Google Review',
     quote:
-      'The makeup artist was incredibly professional, skilled, and really listened to what I wanted. They chose shades that matched my skin tone perfectly and created a flawless, natural look that lasted all day without any touch-ups.',
+      'The makeup artist was incredibly professional, skilled, and really listened to what I wanted. They chose shades that matched my skin tone perfectly and created a flawless, natural look that still felt glamorous. The products used were of high quality, and my makeup lasted all day without any touch-ups!',
     screenshot: '/wp-content/uploads/2025/12/52f6e6db-cb4d-4c50-b32c-c538dff509bd.webp',
   },
   {

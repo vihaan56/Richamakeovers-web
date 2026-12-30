@@ -1,7 +1,10 @@
+import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Check, MessageCircle, Sparkles } from 'lucide-react';
 import { fadeUp, VIEWPORT_ONCE } from '../animations/variants';
+import GuideLinks from '../components/GuideLinks';
+import ReviewProof from '../components/ReviewProof';
 import SectionHeading from '../components/SectionHeading';
 import { useStudioSettings } from '../hooks/useStudioSettings';
 import {
@@ -9,24 +12,34 @@ import {
   PRICING_PACKAGES,
 } from '../data/siteData';
 
+const guides = [
+  ['bridal-makeup-packages-agra-price', 'Bridal makeup packages with a reception look: compare the cost'],
+  ['party-makeup-price-agra-wedding-guests', 'Party makeup price in Agra for wedding guests'],
+  ['reception-makeup-artist-agra', 'Reception makeup: touch-up or a new look?'],
+  ['agra-makeup-artist-reviews-prices', 'How to compare Agra makeup artists on reviews and prices'],
+];
+
 export default function PricesPage() {
   const { business } = useStudioSettings();
   return (
     <>
-      <section className="border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
+      <section className="relative isolate overflow-hidden border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
+        <AmbientFloralLayer variant="light" />
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-10">
           <motion.div variants={fadeUp} initial={false} animate="visible">
             <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#8A6938]">
-              Priced Beauty Solutions
+              Agra Studio Rates
             </span>
             <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#161412] sm:text-5xl lg:text-6xl">
-              PRICING
+              Bridal &amp; Party Makeup Prices in Agra
             </h1>
             <p className="mt-5 text-sm leading-relaxed text-[#4E4842] sm:text-base">
-              Published starting studio rates for bridal, engagement, and party makeup in Agra.
-              For customized HD, airbrush, or out-of-studio venue requirements, connect with our
-              team for an accurate personalized quote.
+              These are starting prices at our Agra studio. For a venue quote, share your date,
+              location and ready-by time. Ask about hair styling, draping and travel when you
+              compare packages. See our{' '}
+              <Link to="/portfolio/" className="underline underline-offset-4">bridal and engagement looks</Link>.
             </p>
+            <ReviewProof className="mt-4 text-[#4E4842]" />
           </motion.div>
         </div>
       </section>
@@ -101,6 +114,16 @@ export default function PricesPage() {
                       </li>
                     ))}
                   </ul>
+                  {pkg.id === 'bridal-studio' && (
+                    <Link to="/bridal-makeup-agra/" className="mt-5 inline-block text-sm text-[#D9B982] underline underline-offset-4">
+                      Bridal makeup and venue booking details
+                    </Link>
+                  )}
+                  {pkg.id !== 'bridal-studio' && (
+                    <Link to="/party-makeup-agra/" className="mt-5 inline-block text-sm text-[#8A6938] underline underline-offset-4">
+                      See party and engagement looks
+                    </Link>
+                  )}
                 </div>
 
                 <div className="mt-9 space-y-2.5">
@@ -186,7 +209,7 @@ export default function PricesPage() {
                   Explore Bridal Portfolio
                 </Link>
                 <Link
-                  to="/blog/hd-vs-airbrush-makeup/"
+                  to="/blog/hd-vs-airbrush-makeup-agra/"
                   className="inline-flex min-h-11 items-center gap-2 border border-[#E6DACB] bg-[#FAF7F2] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#8A6938] hover:border-[#8A6938]"
                 >
                   HD vs Airbrush Guide
@@ -202,6 +225,39 @@ export default function PricesPage() {
           </div>
         </div>
       </section>
+
+      <section className="border-t border-[#E6DACB] bg-[#F3ECE1]/50">
+        <div className="mx-auto max-w-4xl px-5 py-14 sm:px-8 lg:py-20">
+          <h2 className="font-serif text-4xl font-medium">Makeup price list in Agra</h2>
+          <table className="mt-6 w-full text-left text-[#4E4842]">
+            <thead>
+              <tr className="border-b border-[#B08D57] text-sm text-[#161412]">
+                <th scope="col" className="py-3 pr-4">Makeup</th>
+                <th scope="col" className="py-3">Starting price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PRICING_PACKAGES.map(pkg => (
+                <tr key={pkg.id} className="border-b border-[#D6C6AF]">
+                  <th scope="row" className="py-4 pr-4 font-normal">{pkg.name}</th>
+                  <td className="py-4 font-medium text-[#161412]">{pkg.price.replace('/-', '')}</td>
+                </tr>
+              ))}
+              {CONSULTATION_SERVICES.map(item => (
+                <tr key={item.name} className="border-b border-[#D6C6AF]">
+                  <th scope="row" className="py-4 pr-4 font-normal">{item.name}</th>
+                  <td className="py-4">By quote</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-4 text-sm leading-relaxed text-[#4E4842]">
+            Venue bookings are quoted separately because travel and start time change the cost.
+          </p>
+        </div>
+      </section>
+
+      <GuideLinks title="Compare costs before you book" guides={guides} />
     </>
   );
 }

@@ -3,16 +3,19 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getDb, listPosts } from './db.js';
 
-export const SITE_ORIGIN = 'https://richamakeovers.com';
+import { SITE_ORIGIN, articleCanonical } from '../../src/lib/publicUrls.js';
+export { SITE_ORIGIN };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FALLBACK_SNAPSHOT_PATH = path.resolve(__dirname, '../../src/data/publishedPosts.json');
 
 const CORE_ROUTE_BASELINES = {
+  bridal: '2026-12-31T00:00:00+00:00',
+  party: '2026-12-31T00:00:00+00:00',
   home: '2026-12-11T00:00:00+00:00',
   about: '2026-12-11T00:00:00+00:00',
-  contact: '2026-12-11T00:00:00+00:00',
-  prices: '2026-12-11T00:00:00+00:00',
+  contact: '2026-12-31T00:00:00+00:00',
+  prices: '2026-12-31T00:00:00+00:00',
   portfolio: '2026-12-07T19:50:49+00:00',
   blog: '2026-12-07T20:20:08+00:00',
 };
@@ -47,14 +50,6 @@ function pickLatestDate(...candidates) {
   return bestIso;
 }
 
-function normalizeBlogCanonicalUrl(post) {
-  const rawCanonical = String(post?.seo?.canonicalUrl || '').trim();
-  if (rawCanonical.startsWith(`${SITE_ORIGIN}/blog/`)) {
-    return rawCanonical.endsWith('/') ? rawCanonical : `${rawCanonical}/`;
-  }
-  return `${SITE_ORIGIN}/blog/${encodeURIComponent(post.slug)}/`;
-}
-
 export function buildSitemapEntries({
   posts = [],
   portfolioLatestDate = '',
@@ -73,11 +68,20 @@ export function buildSitemapEntries({
     settingsLatestDate,
     latestPortfolioDate,
     latestPostDate,
+    CORE_ROUTE_BASELINES.bridal,
     CORE_ROUTE_BASELINES.home
   );
 
   const entries = [
     { loc: `${SITE_ORIGIN}/`, lastmod: latestHomeDate },
+    {
+      loc: `${SITE_ORIGIN}/bridal-makeup-agra/`,
+      lastmod: pickLatestDate(settingsLatestDate, CORE_ROUTE_BASELINES.bridal),
+    },
+    {
+      loc: `${SITE_ORIGIN}/party-makeup-agra/`,
+      lastmod: pickLatestDate(settingsLatestDate, CORE_ROUTE_BASELINES.party),
+    },
     {
       loc: `${SITE_ORIGIN}/about/`,
       lastmod: pickLatestDate(settingsLatestDate, CORE_ROUTE_BASELINES.about),
@@ -97,7 +101,8 @@ export function buildSitemapEntries({
   const seenLocs = new Set(entries.map((e) => e.loc));
 
   for (const post of validPosts) {
-    const loc = normalizeBlogCanonicalUrl(post);
+    const loc = articleCanonical(post);
+    if (!loc.startsWith(SITE_ORIGIN + '/blog/')) continue;
     if (seenLocs.has(loc)) continue;
     seenLocs.add(loc);
     entries.push({

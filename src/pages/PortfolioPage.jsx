@@ -1,3 +1,4 @@
+import imageVariants from '../data/imageVariants.json';
 import { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -58,7 +59,7 @@ export default function PortfolioPage() {
               Real Brides &amp; Editorial Transformations
             </span>
             <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#161412] sm:text-5xl lg:text-6xl">
-              PORTFOLIO
+              Bridal &amp; Occasion Makeup in Agra
             </h1>
             <p className="mt-5 text-sm leading-relaxed text-[#4E4842] sm:text-base">
               Explore bridal, engagement, reception, and party makeovers crafted by Richa
@@ -69,7 +70,9 @@ export default function PortfolioPage() {
               >
                 studio packages &amp; pricing
               </Link>{' '}
-              or select any portrait below for full-resolution detail.
+              or <Link to="/bridal-makeup-agra/" className="underline underline-offset-4">plan your wedding look with Richa</Link>.
+              Going as a guest? See <Link to="/party-makeup-agra/" className="underline underline-offset-4">party makeup</Link>.
+              Select any portrait below for a closer look.
             </p>
           </motion.div>
 
@@ -115,7 +118,7 @@ export default function PortfolioPage() {
                 key={item.id}
                 type="button"
                 variants={fadeUp}
-                initial="hidden"
+                initial={idx < 3 ? false : 'hidden'}
                 whileInView="visible"
                 viewport={VIEWPORT_ONCE}
                 custom={(idx % 3) * 0.06}
@@ -126,6 +129,8 @@ export default function PortfolioPage() {
                 <div className="relative aspect-[3/4] w-full overflow-hidden">
                   <img
                     src={item.src}
+                    srcSet={imageVariants[item.src]}
+                    sizes="(min-width: 1280px) 384px, (min-width: 1024px) calc((100vw - 128px) / 3), (min-width: 640px) calc(50vw - 36px), calc(100vw - 32px)"
                     alt={item.alt}
                     width={item.width}
                     height={item.height}

@@ -27,6 +27,26 @@ function safeJsonParse(raw, fallback) {
   }
 }
 
+function parsePostBody(raw) {
+  if (!raw) return [];
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (!trimmed) return [];
+    if (trimmed.startsWith('[') || trimmed.startsWith('"')) {
+      const parsed = safeJsonParse(trimmed, null);
+      if (Array.isArray(parsed) || typeof parsed === 'string') return parsed;
+    }
+    return raw;
+  }
+  return Array.isArray(raw) ? raw : [];
+}
+
+function serializePostBody(body) {
+  if (typeof body === 'string') return JSON.stringify(body);
+  if (Array.isArray(body)) return JSON.stringify(body);
+  return '[]';
+}
+
 export function slugify(text) {
   return String(text || '')
     .toLowerCase()
@@ -181,6 +201,11 @@ export const SCHEMA_STATEMENTS = [
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS image_files (
+    id TEXT PRIMARY KEY,
+    mime_type TEXT NOT NULL,
+    content BLOB NOT NULL
+  )`,
   `CREATE TABLE IF NOT EXISTS media_assets (
     id TEXT PRIMARY KEY,
     filename TEXT NOT NULL,
@@ -195,6 +220,11 @@ export const SCHEMA_STATEMENTS = [
     key TEXT PRIMARY KEY,
     value_json TEXT NOT NULL,
     updated_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS login_attempts (
+    client TEXT PRIMARY KEY,
+    attempts INTEGER NOT NULL,
+    reset_at INTEGER NOT NULL
   )`,
   'CREATE INDEX IF NOT EXISTS idx_posts_published_date ON posts(is_published, published_at DESC)',
   'CREATE INDEX IF NOT EXISTS idx_posts_category ON posts(category_slug)',
@@ -214,13 +244,20 @@ async function seedInitialData(client) {
     client.execute('SELECT COUNT(*) AS count FROM categories'),
     client.execute('SELECT COUNT(*) AS count FROM posts'),
     client.execute('SELECT COUNT(*) AS count FROM portfolio_items'),
-    client.execute('SELECT COUNT(*) AS count FROM site_settings'),
+    client.execute("SELECT COUNT(*) AS count, COUNT(CASE WHEN key = 'testimonials' THEN 1 END) AS reviews FROM site_settings"),
   ]);
 
   const catCount = Number(catRes.rows[0]?.count || 0);
   const postCount = Number(postRes.rows[0]?.count || 0);
   const portfolioCount = Number(portRes.rows[0]?.count || 0);
   const settingsCount = Number(setRes.rows[0]?.count || 0);
+
+  if (settingsCount && !Number(setRes.rows[0].reviews)) {
+    await client.execute({
+      sql: "INSERT OR IGNORE INTO site_settings (key, value_json, updated_at) VALUES ('testimonials', ?, ?)",
+      args: [JSON.stringify(TESTIMONIALS), now],
+    });
+  }
 
   if (catCount > 0 && postCount > 0 && portfolioCount > 0 && settingsCount > 0) {
     return;
@@ -442,7 +479,7 @@ function formatPostRow(row, categoriesBySlug) {
           }
         : null,
     },
-    body: safeJsonParse(row.body_json, []),
+    body: parsePostBody(row.body_json),
     isPublished: Boolean(row.is_published),
     isFeatured: Boolean(row.is_featured),
     isPopular: Boolean(row.is_popular),
@@ -509,7 +546,7 @@ function formatMediaAssetRow(row) {
     url: row.url,
     mime_type: row.mime_type,
     size_bytes: Number(row.size_bytes ?? 0),
-    alt: row.alt,
+    alt: row.current_alt ?? row.alt,
     folder: row.folder,
     created_at: row.created_at,
   };
@@ -705,7 +742,7 @@ export async function createPost(input) {
         input.author?.bio || 'Founder of Richa Makeovers in Agra, specializing in personalized bridal, HD, airbrush, and party makeup.',
         input.author?.instagram || 'https://www.instagram.com/richa_makeovers_/',
         input.author?.image?.asset?.url || '/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-03-at-16.04.20.webp',
-        JSON.stringify(Array.isArray(input.body) ? input.body : []),
+        serializePostBody(input.body),
         input.isPublished !== false ? 1 : 0,
         input.isFeatured === true ? 1 : 0,
         input.isPopular === true ? 1 : 0,
@@ -808,7 +845,7 @@ export async function updatePost(id, patch) {
         patch.author?.instagram ?? existing.author_instagram,
         patch.author?.image?.asset?.url ?? existing.author_image_url,
         patch.body !== undefined
-          ? JSON.stringify(Array.isArray(patch.body) ? patch.body : [])
+          ? serializePostBody(patch.body)
           : existing.body_json,
         patch.isPublished !== undefined ? (patch.isPublished ? 1 : 0) : existing.is_published,
         patch.isFeatured !== undefined ? (patch.isFeatured ? 1 : 0) : existing.is_featured,
@@ -935,7 +972,7 @@ export async function updatePortfolioItem(id, patch) {
   }
 
   const nextImageUrl = patch.imageUrl ? String(patch.imageUrl).trim() : existing.image_url;
-  const nextFullImageUrl = patch.imageUrl ? String(patch.imageUrl).trim() : existing.full_image_url;
+  const nextFullImageUrl = nextImageUrl === existing.image_url ? existing.full_image_url : nextImageUrl;
   const now = new Date().toISOString();
 
   await db.execute({
@@ -945,6 +982,7 @@ export async function updatePortfolioItem(id, patch) {
       category = ?,
       image_url = ?,
       full_image_url = ?,
+      width = ?, height = ?,
       alt = ?,
       sort_order = ?,
       is_published = ?,
@@ -956,6 +994,7 @@ export async function updatePortfolioItem(id, patch) {
       patch.category !== undefined ? patch.category : existing.category,
       nextImageUrl,
       nextFullImageUrl,
+      Number(patch.width) || existing.width, Number(patch.height) || existing.height,
       patch.alt !== undefined ? String(patch.alt) : existing.alt,
       patch.order !== undefined ? Number(patch.order) : Number(existing.sort_order),
       patch.isPublished !== undefined ? (patch.isPublished ? 1 : 0) : existing.is_published,
@@ -974,6 +1013,27 @@ export async function deletePortfolioItem(id) {
   if (res.rowsAffected === 0) {
     throw Object.assign(new Error('Portfolio item not found.'), { statusCode: 404 });
   }
+}
+
+// ---------- Admin sign-in limit ----------
+
+// Counts the attempt before the password is checked, so parallel guesses cannot slip through.
+export async function countLoginAttempt(client, windowMs) {
+  const db = await getDb();
+  const now = Date.now();
+  await db.execute({ sql: 'DELETE FROM login_attempts WHERE reset_at <= ?', args: [now] });
+  const res = await db.execute({
+    sql: `INSERT INTO login_attempts (client, attempts, reset_at) VALUES (?, 1, ?)
+          ON CONFLICT(client) DO UPDATE SET attempts = attempts + 1
+          RETURNING attempts, reset_at`,
+    args: [client, now + windowMs],
+  });
+  return { attempts: Number(res.rows[0].attempts), waitMs: Number(res.rows[0].reset_at) - now };
+}
+
+export async function clearLoginAttempts(client) {
+  const db = await getDb();
+  await db.execute({ sql: 'DELETE FROM login_attempts WHERE client = ?', args: [client] });
 }
 
 // ---------- Inquiries CRUD ----------
@@ -1040,7 +1100,13 @@ export async function deleteInquiry(id) {
 
 export async function listMediaAssets() {
   const db = await getDb();
-  const res = await db.execute('SELECT * FROM media_assets ORDER BY created_at DESC');
+  const res = await db.execute(`SELECT m.*,
+    COALESCE((SELECT alt FROM portfolio_items WHERE image_url = m.url LIMIT 1),
+      (SELECT main_image_alt FROM posts WHERE main_image_url = m.url LIMIT 1),
+      (SELECT json_extract(j.value, '$.alt') FROM site_settings s, json_each(s.value_json) j
+       WHERE s.key = 'testimonials' AND json_extract(j.value, '$.screenshot') = m.url LIMIT 1),
+      m.alt) AS current_alt
+    FROM media_assets m ORDER BY m.created_at DESC`);
   return res.rows.map(formatMediaAssetRow);
 }
 

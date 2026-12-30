@@ -42,7 +42,7 @@ export default function AdminLogin({ onLogin }) {
             Studio Access
           </h2>
           <p className="mt-3 text-sm text-[#4E4842]">
-            Enter the owner password to manage the bridal portfolio and blog.
+            Enter the owner password to manage enquiries, photos, reviews and articles.
           </p>
         </div>
 
@@ -53,11 +53,11 @@ export default function AdminLogin({ onLogin }) {
         )}
 
         <div className="mb-6">
-          <label className="block text-[11px] uppercase tracking-[0.2em] text-[#8A6938] mb-2">
+          <label htmlFor="studio-password" className="block text-[11px] uppercase tracking-[0.2em] text-[#8A6938] mb-2">
             Password
           </label>
           <input
-            type="password"
+            id="studio-password" type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="current-password"

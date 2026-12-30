@@ -1,6 +1,4 @@
-import publishedSnapshot from '../data/publishedPosts.json';
-import localPostsData from '../data/posts.json';
-import localCategoriesData from '../data/categories.json';
+import { publicPosts } from './publicUrls.js';
 import { PORTFOLIO_ITEMS } from '../data/portfolioData';
 
 const PROJECT_ID = import.meta.env?.VITE_SANITY_PROJECT_ID || '';
@@ -196,33 +194,7 @@ export async function loadPortfolioData() {
   return fallback;
 }
 
-export function getStaticBlogSnapshot() {
-  const snapPosts = Array.isArray(publishedSnapshot?.posts) ? publishedSnapshot.posts : [];
-  const rawPosts = snapPosts.length > 0
-    ? snapPosts
-    : Array.isArray(localPostsData?.posts)
-      ? localPostsData.posts
-      : [];
-
-  const posts = rawPosts.filter(
-    (p) => p && p.slug && p.isPublished !== false && !String(p._id || '').startsWith('drafts.')
-  );
-
-  const snapCategories = Array.isArray(publishedSnapshot?.categories)
-    ? publishedSnapshot.categories
-    : [];
-  const categories =
-    snapCategories.length > 0
-      ? snapCategories
-      : Array.isArray(localCategoriesData?.categories)
-        ? localCategoriesData.categories
-        : [];
-
-  return { posts, categories };
-}
-
-export async function loadBlogData() {
-  const fallback = getStaticBlogSnapshot();
+export async function loadBlogData(fallback) {
 
   if (typeof window !== 'undefined') {
     try {
@@ -234,7 +206,8 @@ export async function loadBlogData() {
         const json = await res.json();
         if (json?.ok && Array.isArray(json.posts)) {
           return {
-            posts: json.posts,
+            live: true,
+            posts: publicPosts(json.posts),
             categories: Array.isArray(json.categories) ? json.categories : fallback.categories,
           };
         }
@@ -251,7 +224,7 @@ export async function loadBlogData() {
         fetchSanityGroq(CATEGORIES_QUERY),
       ]);
       return {
-        posts: Array.isArray(posts) ? posts : fallback.posts,
+        posts: Array.isArray(posts) ? publicPosts(posts) : fallback.posts,
         categories: Array.isArray(categories) ? categories : fallback.categories,
       };
     } catch {

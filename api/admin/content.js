@@ -1,3 +1,4 @@
+import { imageDescriptionError } from '../../src/lib/studioImages.js';
 import { getRequestRoute, parseJsonBody, requireAdmin } from '../_lib/auth.js';
 import {
   createCategory,
@@ -30,6 +31,14 @@ export default async function handler(req, res) {
   try {
     const body = req.method === 'GET' ? {} : await parseJsonBody(req);
 
+    if (req.method === 'POST' || req.method === 'PATCH') {
+      const portfolioImage = route === 'portfolio' && (req.method === 'POST' || body.imageUrl || body.alt !== undefined);
+      if (portfolioImage || (route === 'blog' && body.mainImage)) {
+        const alt = portfolioImage ? body.alt : body.mainImage.alt;
+        const problem = imageDescriptionError(typeof alt === 'string' ? alt : '');
+        if (problem) return res.status(400).json({ ok: false, error: problem });
+      }
+    }
     if (route === 'blog') {
       if (req.method === 'GET') {
         const [posts, categories] = await Promise.all([

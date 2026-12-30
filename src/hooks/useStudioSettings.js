@@ -4,9 +4,9 @@ import {
   CONSULTATION_SERVICES,
   PRICING_PACKAGES,
   SERVICES,
-  TESTIMONIALS,
   WHY_CHOOSE,
 } from '../data/siteData';
+import publishedReviews from '../data/publishedReviews.json';
 import { loadSiteSettings } from '../lib/sanityClient';
 
 const DEFAULT_SETTINGS = {
@@ -15,11 +15,12 @@ const DEFAULT_SETTINGS = {
   pricing: PRICING_PACKAGES,
   consultationServices: CONSULTATION_SERVICES,
   whyChoose: WHY_CHOOSE,
-  testimonials: TESTIMONIALS,
+  testimonials: publishedReviews,
 };
 
 let cachedSettings = DEFAULT_SETTINGS;
 let inflightPromise = null;
+let lastRefresh = 0;
 const listeners = new Set();
 
 function mergeSettings(raw) {
@@ -56,6 +57,7 @@ export async function refreshStudioSettings() {
       .then((raw) => {
         if (raw) {
           const merged = mergeSettings(raw);
+          lastRefresh = Date.now();
           notifyListeners(merged);
           return merged;
         }
@@ -73,7 +75,8 @@ export function useStudioSettings() {
 
   useEffect(() => {
     listeners.add(setSettings);
-    refreshStudioSettings();
+    setSettings(cachedSettings);
+    if (Date.now() - lastRefresh > 60000) refreshStudioSettings();
     return () => {
       listeners.delete(setSettings);
     };

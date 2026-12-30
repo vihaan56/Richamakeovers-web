@@ -1,3 +1,4 @@
+import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Mail, Phone, Sparkles } from 'lucide-react';
@@ -10,7 +11,8 @@ export default function AboutPage() {
   const { business } = useStudioSettings();
   return (
     <>
-      <section className="border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
+      <section className="relative isolate overflow-hidden border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
+        <AmbientFloralLayer variant="light" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <motion.div
             variants={fadeUp}
@@ -35,7 +37,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
           <motion.div
             variants={imageReveal}
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={VIEWPORT_ONCE}
             className="lg:col-span-5"
@@ -85,7 +87,7 @@ export default function AboutPage() {
 
             <div className="space-y-5 text-sm leading-relaxed text-[#4E4842] sm:text-base">
               <p>
-                My journey as a makeup artist began with a deep love for beauty, creativity, and
+                I have worked as a makeup artist since 2010. My journey began with a deep love for beauty, creativity, and
                 self-expression. What started as a heartfelt passion naturally evolved into a
                 profession the moment I saw how transformative thoughtful artistry can be—makeup
                 does not mask who you are, it illuminates what already exists.
@@ -163,11 +165,11 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-7">
             <h2 className="font-serif text-3xl font-medium text-[#161412] sm:text-4xl">
-              Looking for the Best Bridal Makeup Artist in Agra?
+              Planning your wedding in Agra?
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#4E4842] sm:text-base">
-              Reserve your wedding, engagement, or family celebration dates in advance at our
-              Agra studio near Kargil Hospital, open all days from 10 AM to 10 PM.
+              Explore <Link to="/bridal-makeup-agra/" className="underline underline-offset-4">bridal makeup with Richa</Link>
+              {' '}or visit the Agra studio near Kargil Hospital, open daily from 10 AM to 10 PM.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <Link

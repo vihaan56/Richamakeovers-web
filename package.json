@@ -10,7 +10,7 @@
     "dev": "vite",
     "sync:sanity": "node scripts/sync-sanity.mjs",
     "migrate:turso": "node scripts/migrate-sqlite-to-turso.mjs",
-    "build": "node scripts/sync-sanity.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.mjs",
+    "build": "node scripts/sync-sanity.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.mjs && node scripts/check-live-article.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -20,7 +20,9 @@
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
     "react-router-dom": "^7.2.0",
+    "remark-gfm": "^4.0.1",
     "three": "^0.187.0"
   },
   "devDependencies": {

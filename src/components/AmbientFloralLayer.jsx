@@ -1,3 +1,4 @@
+import { deferDecoration } from '../lib/deferDecoration';
 import { Suspense, lazy, useEffect, useState } from 'react';
 
 const LazyFloralCanvas = lazy(() => import('./LuxuryFloralCanvas'));
@@ -11,14 +12,21 @@ export default function AmbientFloralLayer({ variant = 'hero' }) {
     const desktopQuery = window.matchMedia('(min-width: 768px) and (pointer: fine)');
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+    let cancel;
     const evaluate = () => {
-      setEnable3D(desktopQuery.matches && !motionQuery.matches);
+      cancel?.();
+      if (desktopQuery.matches && !motionQuery.matches) {
+        cancel = deferDecoration(() => setEnable3D(true));
+      } else {
+        setEnable3D(false);
+      }
     };
 
     evaluate();
     desktopQuery.addEventListener?.('change', evaluate);
     motionQuery.addEventListener?.('change', evaluate);
     return () => {
+      cancel?.();
       desktopQuery.removeEventListener?.('change', evaluate);
       motionQuery.removeEventListener?.('change', evaluate);
     };
@@ -27,7 +35,7 @@ export default function AmbientFloralLayer({ variant = 'hero' }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
       {/* Lightweight CSS champagne depth glow (always rendered, zero JS cost on mobile) */}
       <div
@@ -44,6 +52,12 @@ export default function AmbientFloralLayer({ variant = 'hero' }) {
             : 'bg-[#8A6938]/12'
         }`}
       />
+
+      {!enable3D && (
+        <div className={variant === 'light' ? 'touch-petals text-[#896437]' : 'touch-petals text-[#E9C998]'}>
+          <i /><i /><i /><i /><i />
+        </div>
+      )}
 
       {enable3D && (
         <Suspense fallback={null}>

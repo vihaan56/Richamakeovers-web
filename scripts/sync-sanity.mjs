@@ -1,7 +1,9 @@
+import { publicPosts } from '../src/lib/publicUrls.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { listCategories, listPosts } from '../api/_lib/db.js';
+import { publicTestimonials } from '../src/lib/publicSettings.js';
+import { getAllSettings, listCategories, listPosts } from '../api/_lib/db.js';
 import { buildSitemapEntries } from '../api/_lib/sitemap.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -105,6 +107,14 @@ async function querySanity(groq) {
 }
 
 async function readLocalJsonFallback() {
+  // Retain published guides when an offline build has no CMS credentials.
+  const snapshot = JSON.parse(await fs.readFile(snapshotPath, 'utf8').catch(() => '{}'));
+  if (snapshot.posts?.length && Array.isArray(snapshot.categories)) {
+    return {
+      posts: snapshot.posts.filter(p => p?.slug && p.isPublished !== false && !String(p._id || '').startsWith('drafts.')),
+      categories: snapshot.categories,
+    };
+  }
   const postsRaw = await fs.readFile(path.join(rootDir, 'src/data/posts.json'), 'utf-8').catch(() => '{}');
   const catsRaw = await fs.readFile(path.join(rootDir, 'src/data/categories.json'), 'utf-8').catch(() => '{}');
   const parsedPosts = JSON.parse(postsRaw);
@@ -119,16 +129,21 @@ async function readLocalJsonFallback() {
 async function sync() {
   let posts = [];
   let categories = [];
+  let reviews = null;
   let sourceLabel = 'local JSON fallback';
 
   if (process.env.TURSO_DATABASE_URL?.trim()) {
     try {
-      [posts, categories] = await Promise.all([
+      let settings;
+      [posts, categories, settings] = await Promise.all([
         listPosts({ publishedOnly: true }),
         listCategories(),
+        getAllSettings(),
       ]);
+      if (Array.isArray(settings.testimonials)) reviews = publicTestimonials(settings.testimonials);
       sourceLabel = 'Turso database';
     } catch (err) {
+      if (process.env.VERCEL_ENV === 'production') throw err;
       console.warn('Turso sync skipped (falling back to local JSON):', err.message);
       ({ posts, categories } = await readLocalJsonFallback());
     }
@@ -158,11 +173,16 @@ async function sync() {
     );
   }
 
+  posts = publicPosts(posts);
   await fs.writeFile(
     snapshotPath,
     JSON.stringify({ generatedAt: new Date().toISOString(), categories, posts }, null, 2) + '\n',
     'utf-8'
   );
+  if (reviews) {
+    await fs.writeFile(path.join(rootDir, 'src/data/publishedReviews.json'), JSON.stringify(reviews, null, 2) + '\n');
+    console.log(`Synced ${reviews.length} published review(s).`);
+  }
   const sitemapEntries = buildSitemapEntries({ posts });
   console.log(
     `Validated dynamic sitemap entries for /sitemap_index.xml -> /page-sitemap.xml (${sitemapEntries.length} URLs).`
