@@ -100,6 +100,34 @@ try {
   const notes = (await request(manage, 'inquiries')).inquiries.map(item => item.notes).sort();
   assert.deepEqual(notes, ['', ALERT_FAILED_NOTE, ALERT_FAILED_NOTE]);
 
+  // The Brand Buddies relay sends each saved enquiry with its id, retries once and flags a failure.
+  process.env.BB_CRM_URL = 'https://crm.test/enquiries';
+  process.env.BB_CRM_KEY = 'crm-test';
+  try {
+    for (const [statuses, forwarded] of [[[200], true], [[500, 200], true], [[500, 500], false]]) {
+      const calls = [];
+      globalThis.fetch = async (url, options) => {
+        if (url !== process.env.BB_CRM_URL) return new Response('{}', { status: 200 });
+        calls.push(options);
+        return new Response('{}', { status: statuses[calls.length - 1] });
+      };
+      const result = await request(contact, '', 'POST', { ...enquiry, eventDate: '2027-02-01' });
+      assert.equal(result.notified, true);
+      assert.equal(calls.length, statuses.length);
+      const sent = JSON.parse(calls[0].body);
+      assert.equal(calls[0].headers.Authorization, 'Bearer crm-test');
+      assert.equal(sent.submission_id, result.inquiryId);
+      assert.equal(sent.phone, enquiry.phone);
+      assert.match(sent.notes, /Preferred date: 2027-02-01/);
+      const saved = (await request(manage, 'inquiries')).inquiries.find(item => item._id === result.inquiryId);
+      assert.equal(saved.notes, forwarded ? '' : 'CRM sync failed. Check the website enquiry.');
+    }
+  } finally {
+    globalThis.fetch = realFetch;
+    delete process.env.BB_CRM_URL;
+    delete process.env.BB_CRM_KEY;
+  }
+
   // Five wrong passwords block that address, even with the right one, and nobody else.
   const signIn = (password, ip, status) =>
     request(auth, 'login', 'POST', { password }, status, { headers: { 'x-real-ip': ip } });
@@ -110,7 +138,7 @@ try {
   await db.execute('UPDATE login_attempts SET reset_at = 0');
   await signIn(process.env.ADMIN_PASSWORD, '192.0.2.1', 200);
   assert.equal((await db.execute('SELECT * FROM login_attempts')).rows.length, 0);
-  console.log('Studio checks passed: sign-in, upload, image retrieval, review visibility, editing, deletion, alt text and full-size photos.');
+  console.log('Studio checks passed: sign-in, upload, image retrieval, review visibility, enquiry relay, editing, deletion, alt text and full-size photos.');
 } finally {
   (await getDb()).close();
   rmSync(dir, { recursive: true, force: true });
