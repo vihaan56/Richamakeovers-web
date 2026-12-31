@@ -38,6 +38,17 @@ for (const { loc } of entries) {
   for (const target of [...servicePaths, '/prices/']) {
     assert(html.match(/<header\b[\s\S]*?<\/header>/)[0].includes('href="' + target + '"'), 'Missing menu link ' + target + ' on ' + path);
   }
+  // Every main page links to every service page in its content, not only in the menu.
+  if (!path.startsWith('/blog/') || path === '/blog/') {
+    for (const target of servicePaths) {
+      assert(target === path || main.includes('href="' + target + '"'), 'Missing link to ' + target + ' on ' + path);
+    }
+  }
+  // Internal links must lead to a page in the sitemap. Newer articles may be missing from this build.
+  for (const [, href] of main.matchAll(/href="(\/(?!\/)[^"#?]*)/g)) {
+    if (/^\/(wp-content|blog)\//.test(href)) continue;
+    assert(entries.some(entry => entry.loc === SITE_ORIGIN + href), 'Broken link ' + href + ' on ' + path);
+  }
   if (path === '/') {
     const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
     assert.equal(title, 'Best Makeup Artist in Agra | Richa Makeovers');

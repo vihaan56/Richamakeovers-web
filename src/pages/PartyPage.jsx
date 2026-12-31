@@ -7,6 +7,7 @@ const guest = startingPrice('party-guest');
 export default function PartyPage() {
   return (
     <ServicePageLayout
+      path="/party-makeup-agra/"
       name="Party Makeup"
       heading="Party Makeup Artist in Agra"
       intro={<>

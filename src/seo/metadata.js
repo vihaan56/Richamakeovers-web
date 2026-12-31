@@ -274,9 +274,9 @@ export const PAGE_SEO = {
     pageType: 'WebPage',
   },
   '/about/': {
-    title: 'About Richa Chhabra | Professional Makeup Artist in Agra',
+    title: 'Richa Chhabra | Makeup Artist in Agra Since 2010',
     description:
-      'Learn more about Richa Chhabra, a makeup artist in Agra since 2010. See how she plans bridal, party and HD looks around you.',
+      'Meet Richa Chhabra of Richa Makeovers, a makeup artist in Agra since 2010. See how she plans bridal, engagement and party looks at her Sikandra studio.',
     canonical: `${SITE_URL}/about/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',
@@ -290,9 +290,9 @@ export const PAGE_SEO = {
     pageType: 'AboutPage',
   },
   '/portfolio/': {
-    title: 'Bridal Makeup Photos in Agra | Richa Makeovers',
+    title: 'Bridal & Party Makeup Photos in Agra | Richa Makeovers',
     description:
-      'Browse bridal, engagement and party looks by Richa Chhabra in Agra. Choose a reference for your wedding and ask about availability.',
+      'See bridal, engagement, reception and party makeup photos by Richa Chhabra in Agra, with before and after looks. Pick a reference and check your date.',
     canonical: `${SITE_URL}/portfolio/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',
@@ -308,7 +308,7 @@ export const PAGE_SEO = {
   '/prices/': {
     title: 'Bridal & Party Makeup Prices in Agra | Richa Makeovers',
     description:
-      'Explore bridal makeup packages starting from ₹18,000/-, engagement makeup from ₹11,000/-, and party makeup from ₹4,000/- at Richa Makeovers in Agra.',
+      'Makeup prices in Agra at Richa Makeovers: bridal from ₹18,000, engagement, haldi and sangeet from ₹11,000, party from ₹4,000. Ask for a full quote.',
     canonical: `${SITE_URL}/prices/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',
@@ -341,7 +341,7 @@ export const PAGE_SEO = {
   '/contact/': {
     title: 'Makeup Artist in Sikandra, Agra | Richa Makeovers',
     description:
-      'Visit Richa Makeovers on Sikandra-Bodla Road, near Kargil Hospital. Get directions, check your date for bridal or party makeup, or call +91 8218754368.',
+      'Visit Richa Makeovers on Sikandra-Bodla Road, near Kargil Hospital. Get directions, check your bridal or party makeup date, or call +91 8218754368.',
     canonical: `${SITE_URL}/contact/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',

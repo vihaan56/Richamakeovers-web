@@ -1,4 +1,5 @@
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
+import ServiceLinks from '../components/ServiceLinks';
 import { useContext, useEffect, useMemo, useState } from 'react';
 import { BlogContext } from '../lib/articleContext';
 import { Link, useSearchParams, useNavigate, useParams, useLocation } from 'react-router-dom';
@@ -532,6 +533,8 @@ export default function BlogIndexPage() {
           </div>
         </div>
       </section>
+
+      <ServiceLinks />
     </>
   );
 }

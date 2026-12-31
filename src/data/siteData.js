@@ -49,10 +49,10 @@ export const REVIEW_PROOF = {
 
 // Add a new service page here and it appears in the menu and the footer.
 export const SERVICE_LINKS = [
-  { label: 'Bridal Makeup', to: '/bridal-makeup-agra/' },
-  { label: 'Engagement Makeup', to: '/engagement-makeup-agra/' },
-  { label: 'Haldi & Sangeet Makeup', to: '/haldi-sangeet-makeup-agra/' },
-  { label: 'Party Makeup', to: '/party-makeup-agra/' },
+  { label: 'Bridal Makeup', to: '/bridal-makeup-agra/', priceId: 'bridal-studio' },
+  { label: 'Engagement Makeup', to: '/engagement-makeup-agra/', priceId: 'engagement-studio' },
+  { label: 'Haldi & Sangeet Makeup', to: '/haldi-sangeet-makeup-agra/', priceId: 'engagement-studio' },
+  { label: 'Party Makeup', to: '/party-makeup-agra/', priceId: 'party-guest' },
 ];
 
 export const NAV_LINKS = [
@@ -124,7 +124,7 @@ export const SERVICES = [
     id: 'hair',
     title: 'Hair Styling',
     subtitle: 'Bridal Buns, Floral Adornments & Waves',
-    startingPrice: 'Included in Studio Consultation',
+    startingPrice: 'Available on Request — Custom Quote',
     icon: '/wp-content/uploads/2020/05/Hot-stones-free-img.png',
     description:
       'Structured bridal chignons, fresh-flower floral buns, sculpted waves, and dupatta or veil pinning tailored to complement your jewellery, matha patti, and outfit.',

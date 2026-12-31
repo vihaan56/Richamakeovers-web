@@ -10,10 +10,13 @@ import { useStudioSettings } from '../hooks/useStudioSettings';
 import {
   CONSULTATION_SERVICES,
   PRICING_PACKAGES,
+  SERVICE_LINKS,
+  startingPrice,
 } from '../data/siteData';
 
 const guides = [
   ['bridal-makeup-packages-agra-price', 'Bridal makeup packages with a reception look: compare the cost'],
+  ['engagement-makeup-packages-agra', 'Engagement packages: are hair and draping included?'],
   ['party-makeup-price-agra-wedding-guests', 'Party makeup price in Agra for wedding guests'],
   ['reception-makeup-artist-agra', 'Reception makeup: touch-up or a new look?'],
   ['agra-makeup-artist-reviews-prices', 'How to compare Agra makeup artists on reviews and prices'],
@@ -245,10 +248,12 @@ export default function PricesPage() {
               </tr>
             </thead>
             <tbody>
-              {PRICING_PACKAGES.map(pkg => (
-                <tr key={pkg.id} className="border-b border-[#D6C6AF]">
-                  <th scope="row" className="py-4 pr-4 font-normal">{pkg.name}</th>
-                  <td className="py-4 font-medium text-[#161412]">{pkg.price.replace('/-', '')}</td>
+              {SERVICE_LINKS.map(service => (
+                <tr key={service.to} className="border-b border-[#D6C6AF]">
+                  <th scope="row" className="py-4 pr-4 font-normal">
+                    <Link to={service.to} className="underline decoration-[#B08D57] underline-offset-4">{service.label}</Link>
+                  </th>
+                  <td className="py-4 font-medium text-[#161412]">{startingPrice(service.priceId)}</td>
                 </tr>
               ))}
               {CONSULTATION_SERVICES.map(item => (

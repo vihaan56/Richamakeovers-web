@@ -7,6 +7,7 @@ const price = startingPrice('engagement-studio');
 export default function EngagementPage() {
   return (
     <ServicePageLayout
+      path="/engagement-makeup-agra/"
       name="Engagement Makeup"
       heading="Engagement Makeup Artist in Agra"
       intro={<>

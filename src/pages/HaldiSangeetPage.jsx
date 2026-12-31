@@ -7,6 +7,7 @@ const price = startingPrice('engagement-studio');
 export default function HaldiSangeetPage() {
   return (
     <ServicePageLayout
+      path="/haldi-sangeet-makeup-agra/"
       name="Haldi & Sangeet Makeup"
       heading="Haldi & Sangeet Makeup in Agra"
       intro={<>

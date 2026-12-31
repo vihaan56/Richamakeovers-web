@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Maximize2 } from 'lucide-react';
 import { fadeUp, VIEWPORT_ONCE } from '../animations/variants';
+import ServiceLinks from '../components/ServiceLinks';
 import SectionHeading from '../components/SectionHeading';
 import LightboxDialog from '../components/LightboxDialog';
 import BeforeAfterSlider from '../components/BeforeAfterSlider';
@@ -59,7 +60,7 @@ export default function PortfolioPage() {
               Real Brides &amp; Editorial Transformations
             </span>
             <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#161412] sm:text-5xl lg:text-6xl">
-              Bridal &amp; Occasion Makeup in Agra
+              Bridal, Engagement &amp; Party Makeup Photos
             </h1>
             <p className="mt-5 text-sm leading-relaxed text-[#4E4842] sm:text-base">
               Explore bridal, engagement, reception, and party makeovers crafted by Richa
@@ -71,7 +72,8 @@ export default function PortfolioPage() {
                 studio packages &amp; pricing
               </Link>{' '}
               or <Link to="/bridal-makeup-agra/" className="underline underline-offset-4">plan your wedding look with Richa</Link>.
-              Going as a guest? See <Link to="/party-makeup-agra/" className="underline underline-offset-4">party makeup</Link>.
+              Looking for ideas? Read about{' '}
+              <Link to="/blog/indian-wedding-makeup-trends-2026/" className="underline underline-offset-4">bridal makeup trends for 2026</Link>.
               Select any portrait below for a closer look.
             </p>
           </motion.div>
@@ -174,6 +176,8 @@ export default function PortfolioPage() {
           </div>
         </div>
       </section>
+
+      <ServiceLinks title="Plan your look" />
 
       {/* Offer CTA */}
       <section className="bg-[#161412] py-16 text-[#FAF7F2]">

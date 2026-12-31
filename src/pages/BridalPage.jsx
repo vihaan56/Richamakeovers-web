@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import GuideLinks from '../components/GuideLinks';
 import ReviewProof from '../components/ReviewProof';
+import ServiceLinks from '../components/ServiceLinks';
 import { ABOUT_IMAGES, PORTFOLIO_ITEMS } from '../data/portfolioData';
 import imageVariants from '../data/imageVariants.json';
 import { startingPrice } from '../data/siteData';
@@ -18,6 +19,8 @@ const guides = [
   ['hd-bridal-makeup-agra-close-ups', 'HD bridal makeup: a camera check for close-up photos'],
   ['bridal-hairstyle-double-dupatta-agra', 'Bridal hairstyles that work with a double dupatta'],
   ['destination-wedding-makeup-artist-agra', 'Booking a makeup artist for a destination wedding in Agra'],
+  ['indian-wedding-makeup-trends-2026', 'Bridal makeup trends for 2026'],
+  ['pre-bridal-skincare-glow-plan', 'Pre-bridal skincare: a six-week plan'],
 ];
 const price = startingPrice('bridal-studio');
 const engagementPrice = startingPrice('engagement-studio');
@@ -228,6 +231,10 @@ export default function BridalPage() {
           </div>
         </div>
       </section>
+
+      <ServiceLinks title="Makeup for your other functions" except="/bridal-makeup-agra/" />
+
+      <div className="border-t border-[#E6DACB]" />
 
       <GuideLinks title="Plan your bridal look" guides={guides} />
 

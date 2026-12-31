@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import GuideLinks from './GuideLinks';
 import ReviewProof from './ReviewProof';
+import ServiceLinks from './ServiceLinks';
 import { PORTFOLIO_ITEMS } from '../data/portfolioData';
 import imageVariants from '../data/imageVariants.json';
 import { useStudioSettings } from '../hooks/useStudioSettings';
@@ -30,7 +31,7 @@ export function TwoColumns({ title, items }) {
 
 // Shared layout of the party, engagement, and haldi and sangeet pages.
 export default function ServicePageLayout({
-  name, heading, intro, priceLine, heroId, children, looksTitle, lookIds, questions,
+  path, name, heading, intro, priceLine, heroId, children, looksTitle, lookIds, questions,
   guidesTitle, guides, closing, service, whatsapp,
 }) {
   const { business } = useStudioSettings();
@@ -102,6 +103,10 @@ export default function ServicePageLayout({
           </div>
         </div>
       </section>
+
+      <ServiceLinks title="Planning other functions?" except={path} />
+
+      <div className="border-t border-[#E6DACB]" />
 
       <GuideLinks title={guidesTitle} guides={guides} />
 
