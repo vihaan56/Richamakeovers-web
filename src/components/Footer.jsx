@@ -40,29 +40,16 @@ export default function Footer() {
               Quick Links
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {NAV_LINKS.map((link) => (
+              {NAV_LINKS.flatMap((link) => link.children || link).map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
                     className="text-[#C8B49E] transition-colors duration-200 hover:text-[#FAF7F2]"
                   >
-                    {link.label === 'About'
-                      ? 'About Me'
-                      : link.label === 'Bridal'
-                        ? 'Bridal Makeup'
-                      : link.label === 'Prices'
-                        ? 'Pricing'
-                        : link.label === 'Contact'
-                          ? 'Contact Us'
-                          : link.label}
+                    {link.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link to="/party-makeup-agra/" className="text-[#C8B49E] hover:text-[#FAF7F2]">
-                  Party Makeup
-                </Link>
-              </li>
             </ul>
           </div>
 

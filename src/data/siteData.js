@@ -47,12 +47,18 @@ export const REVIEW_PROOF = {
   ],
 };
 
+// Add a new service page here and it appears in the menu and the footer.
+export const SERVICE_LINKS = [
+  { label: 'Bridal Makeup', to: '/bridal-makeup-agra/' },
+  { label: 'Party Makeup', to: '/party-makeup-agra/' },
+  { label: 'All Prices', to: '/prices/' },
+];
+
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Bridal', to: '/bridal-makeup-agra/' },
-  { label: 'About', to: '/about/' },
+  { label: 'Services & Prices', children: SERVICE_LINKS },
   { label: 'Portfolio', to: '/portfolio/' },
-  { label: 'Prices', to: '/prices/' },
+  { label: 'About', to: '/about/' },
   { label: 'Blog', to: '/blog/' },
   { label: 'Contact', to: '/contact/' },
 ];

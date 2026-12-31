@@ -31,6 +31,9 @@ for (const { loc } of entries) {
   titles.add(title);
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert(main, path);
+  for (const target of [bridalPath, '/party-makeup-agra/', '/prices/']) {
+    assert(html.match(/<header\b[\s\S]*?<\/header>/)[0].includes('href="' + target + '"'), 'Missing menu link ' + target + ' on ' + path);
+  }
   if (path === '/') {
     const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
     assert.equal(title, 'Best Makeup Artist in Agra | Richa Makeovers');
