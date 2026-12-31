@@ -183,7 +183,7 @@ export const PAGE_SEO = {
   '/': {
     title: 'Best Makeup Artist in Agra | Richa Makeovers',
     description:
-      'Looking for the best makeup artist in Agra? Explore HD and airbrush looks by bridal makeup artist Richa Chhabra, compare prices and check your wedding date.',
+      'Looking for the best makeup artist in Agra? Richa Chhabra has been a bridal makeup artist since 2010. Bridal from ₹18,000, party from ₹4,000. Check your date.',
     canonical: `${SITE_URL}/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',
@@ -195,9 +195,9 @@ export const PAGE_SEO = {
     includeServices: true,
   },
   '/bridal-makeup-agra/': {
-    title: 'Bridal Makeup Artist in Agra | Richa Chhabra',
+    title: 'Best Bridal Makeup Artist in Agra | Richa Makeovers',
     description:
-      'Plan your bridal makeup with Richa Chhabra in Agra. Studio rates start at ₹18,000. Explore wedding looks, request a venue quote and check your date.',
+      'Bridal makeup by Richa Chhabra, a makeup artist in Agra since 2010. From ₹18,000 at her Sikandra studio. See bridal looks, reviews and prices.',
     canonical: `${SITE_URL}/bridal-makeup-agra/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',

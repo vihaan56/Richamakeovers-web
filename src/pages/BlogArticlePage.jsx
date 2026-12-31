@@ -477,7 +477,7 @@ export default function BlogArticlePage() {
                 Explore Portfolio
               </Link>
               <Link to="/bridal-makeup-agra/" className="inline-flex min-h-11 items-center px-3 text-sm text-[#D9B982] underline underline-offset-4">
-                Plan your bridal makeup in Agra
+                Bridal makeup artist in Agra
               </Link>
               <Link
                 to="/contact/"
