@@ -48,6 +48,8 @@ export default function Footer() {
                   >
                     {link.label === 'About'
                       ? 'About Me'
+                      : link.label === 'Bridal'
+                        ? 'Bridal Makeup'
                       : link.label === 'Prices'
                         ? 'Pricing'
                         : link.label === 'Contact'
@@ -56,11 +58,6 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link to="/bridal-makeup-agra/" className="text-[#C8B49E] hover:text-[#FAF7F2]">
-                  Bridal Makeup
-                </Link>
-              </li>
               <li>
                 <Link to="/party-makeup-agra/" className="text-[#C8B49E] hover:text-[#FAF7F2]">
                   Party Makeup

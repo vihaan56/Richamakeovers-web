@@ -9,17 +9,34 @@ import { PRICING_PACKAGES } from '../data/siteData';
 import { useStudioSettings } from '../hooks/useStudioSettings';
 
 const portrait = ABOUT_IMAGES.secondary;
-const looks = ['img-4113', 'img-4241', 'img-4120', 'img-7096', 'img-7094', 'img-4122']
+const looks = ['img-4113', 'img-4241', 'img-7096', 'img-4122', 'img-7094', 'img-4245', 'img-7090', 'img-8043', 'img-4120']
   .map(id => PORTFOLIO_ITEMS.find(item => item.id === id));
 const guides = [
-  ['bridal-makeup-packages-agra-price', 'Bridal makeup packages in Agra: prices and a quote worksheet'],
-  ['bridal-makeup-trial-agra', 'What to bring and check at your bridal makeup trial'],
+  ['bridal-makeup-ready-time-agra', 'What time to start bridal makeup for an evening wedding'],
+  ['reception-makeup-artist-agra', 'Reception makeup: touch-up or a new look?'],
   ['natural-bridal-makeup-agra', 'Natural bridal makeup for a day wedding'],
   ['hd-bridal-makeup-agra-close-ups', 'HD bridal makeup: a camera check for close-up photos'],
   ['bridal-hairstyle-double-dupatta-agra', 'Bridal hairstyles that work with a double dupatta'],
   ['destination-wedding-makeup-artist-agra', 'Booking a makeup artist for a destination wedding in Agra'],
 ];
-const price = PRICING_PACKAGES.find(pkg => pkg.id === 'bridal-studio').price.replace('/-', '');
+const priceOf = id => PRICING_PACKAGES.find(pkg => pkg.id === id).price.replace('/-', '');
+const price = priceOf('bridal-studio');
+const engagementPrice = priceOf('engagement-studio');
+const partyPrice = priceOf('party-guest');
+const amount = text => Number(text.replace(/\D/g, ''));
+const familyTotal = '₹' + (amount(price) + amount(engagementPrice) + 2 * amount(partyPrice)).toLocaleString('en-IN');
+const PRICE_ROWS = [
+  ['Bridal makeup at the studio', price],
+  ['Engagement, haldi, sangeet or cocktail', engagementPrice],
+  ['Family and guest makeup, per person', partyPrice],
+  ['HD or airbrush bridal makeup', 'By quote'],
+  ['Makeup at your venue', 'By quote'],
+];
+const STEPS = [
+  ['Send your date', 'Share your wedding date, studio or venue, and the time you need to be ready. Add your other functions if you want one quote for everything.'],
+  ['Agree the look and quote', 'Send photos of your outfit and jewellery, with a look you like. Ask for hair, draping and any extras as separate lines.'],
+  ['Get your booking confirmed', 'Your date is booked only once the studio confirms availability and the arrangements with you.'],
+];
 const enquiry = '/contact/?service=Bridal%20Makeup';
 const inlineLink = 'font-medium underline decoration-[#B08D57] underline-offset-4 hover:decoration-current';
 const action = 'inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.13em]';
@@ -42,10 +59,10 @@ export default function BridalPage() {
               Bridal Makeup Artist in Agra
             </h1>
             <p className="mt-5 leading-relaxed text-[#4E4842]">
-              What do you want to recognise first in your wedding photos? Your favourite
-              kohl liner, the freckles you love, or the red lip you always wear?{' '}
-              <Link to="/about/" className={inlineLink}>Richa Chhabra</Link> plans your
-              bridal look around those details, your outfit and the light at your ceremony.
+              <Link to="/about/" className={inlineLink}>Richa Chhabra</Link> has been a makeup
+              artist in Agra since 2010. She plans your bridal look around your outfit, your
+              jewellery and the light at your ceremony, and keeps the details you love, from
+              your kohl liner to your favourite red lip.
             </p>
             <p className="mt-6 font-serif text-2xl font-semibold">Studio bridal makeup from {price}</p>
             <ReviewProof className="mt-2 text-[#62574D]" />
@@ -64,6 +81,60 @@ export default function BridalPage() {
             sizes="(min-width: 1152px) 470px, (min-width: 768px) 43vw, 95vw"
             alt={portrait.alt} width={portrait.width} height={portrait.height} fetchPriority="high"
             className="aspect-[4/5] w-full object-cover object-top" />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+        <h2 className="font-serif text-4xl font-medium sm:text-5xl">Bridal makeup looks by Richa</h2>
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3">
+          {looks.map(look => (
+            <figure key={look.id} className="max-md:last:hidden">
+              <img src={look.src} srcSet={imageVariants[look.src]}
+                sizes="(min-width: 1152px) 350px, (min-width: 768px) 30vw, 46vw"
+                alt={look.alt} width={look.width} height={look.height} loading="lazy"
+                className="aspect-[3/4] w-full object-cover object-top" />
+              <figcaption className="mt-2 text-sm text-[#4E4842]">{look.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <Link to="/portfolio/" className={inlineLink + ' mt-6 inline-block py-2 text-sm'}>See the full makeup portfolio</Link>
+      </section>
+
+      <section className="border-y border-[#E6DACB] bg-[#F3ECE1]/50">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+          <h2 className="font-serif text-4xl font-medium sm:text-5xl">Bridal makeup price in Agra</h2>
+          <div className="mt-8 grid gap-8 text-[#4E4842] md:grid-cols-2 lg:gap-16">
+            <table className="w-full self-start text-left">
+              <thead>
+                <tr className="border-b border-[#B08D57] text-sm text-[#161412]">
+                  <th scope="col" className="py-3 pr-4">Makeup</th>
+                  <th scope="col" className="py-3 text-right">Starting price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PRICE_ROWS.map(([label, amount]) => (
+                  <tr key={label} className="border-b border-[#D6C6AF]">
+                    <th scope="row" className="py-4 pr-4 font-normal">{label}</th>
+                    <td className="py-4 text-right font-medium text-[#161412]">{amount}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="space-y-4 leading-relaxed">
+              <p>
+                Planning for the family too? One bridal look, one sangeet look and two guests
+                start at {familyTotal} together: {price} + {engagementPrice} + 2 × {partyPrice}.
+              </p>
+              <p>
+                These are starting prices. Hair styling, draping, lashes, airbrush, a change of
+                look and travel to your venue can change the total, so ask for each one on the quote.
+              </p>
+              <p>
+                <Link to="/prices/" className={inlineLink}>Compare all makeup prices</Link> or read{' '}
+                <Link to="/blog/bridal-makeup-packages-agra-price/" className={inlineLink}>what a reception look adds to the cost</Link>.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -90,22 +161,6 @@ export default function BridalPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 lg:pb-20">
-        <h2 className="font-serif text-4xl font-medium sm:text-5xl">Bridal looks by Richa</h2>
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3">
-          {looks.map(look => (
-            <figure key={look.id}>
-              <img src={look.src} srcSet={imageVariants[look.src]}
-                sizes="(min-width: 1152px) 350px, (min-width: 768px) 30vw, 46vw"
-                alt={look.alt} width={look.width} height={look.height} loading="lazy"
-                className="aspect-[3/4] w-full object-cover object-top" />
-              <figcaption className="mt-2 text-sm text-[#4E4842]">{look.title}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <Link to="/portfolio/" className={inlineLink + ' mt-6 inline-block py-2 text-sm'}>See the full makeup portfolio</Link>
-      </section>
-
       {testimonials.length > 0 && (
         <section className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 lg:pb-20">
           <h2 className="font-serif text-4xl font-medium">What brides say</h2>
@@ -121,6 +176,22 @@ export default function BridalPage() {
             className={inlineLink + ' mt-6 inline-block py-2 text-sm'}>Read more reviews on WedMeGood</a>
         </section>
       )}
+
+      <section className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 lg:pb-20">
+        <h2 className="font-serif text-4xl font-medium sm:text-5xl">How to book your bridal makeup</h2>
+        <ol className="mt-8 grid gap-8 text-[#4E4842] md:grid-cols-3">
+          {STEPS.map(([title, text], index) => (
+            <li key={title} className="border-t border-[#B08D57] pt-5">
+              <h3 className="font-serif text-2xl font-semibold text-[#161412]">{index + 1}. {title}</h3>
+              <p className="mt-3 leading-relaxed">{text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-6 leading-relaxed text-[#4E4842]">
+          Want to try the look first? Ask Richa about a trial, and read{' '}
+          <Link to="/blog/bridal-makeup-trial-agra/" className={inlineLink}>what to check at a bridal makeup trial</Link>.
+        </p>
+      </section>
 
       <section className="border-y border-[#E6DACB] bg-[#F3ECE1]/50">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 py-14 sm:px-8 md:grid-cols-[1fr_2fr] lg:py-20">

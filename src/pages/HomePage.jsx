@@ -27,6 +27,7 @@ import LightboxDialog from '../components/LightboxDialog';
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import {
   PRICING_PACKAGES,
+  REVIEW_PROOF,
   SERVICES,
   WHY_CHOOSE,
 } from '../data/siteData';
@@ -35,6 +36,7 @@ import { loadPortfolioData } from '../lib/sanityClient';
 import { useStudioSettings } from '../hooks/useStudioSettings';
 import { useHeroLuxuryMotion } from '../hooks/useLuxuryMotion';
 
+const wedmegood = REVIEW_PROOF.sources.find(source => source.name === 'WedMeGood');
 const HOME_CATEGORIES = ['All', 'Bridal', 'Engagement & Reception', 'Party & Glam'];
 
 export default function HomePage() {
@@ -166,12 +168,13 @@ export default function HomePage() {
               custom={0.22}
               className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#E6DACB] lg:mt-6"
             >
-              Richa Chhabra creates bridal, engagement and party looks in Agra to suit your
-              skin tone, outfit and venue lighting.{' '}
-              <Link to="/bridal-makeup-agra/" className="underline underline-offset-4">Bridal makeup starts at ₹18,000</Link>
-              {' '}at the studio. Compare{' '}
-              <Link to="/prices/" className="underline underline-offset-4">packages and prices</Link>
-              {' '}for each celebration.
+              Richa Chhabra has been a makeup artist in Agra since 2010, with a {wedmegood.rating} rating from{' '}
+              {wedmegood.count} reviews on WedMeGood.{' '}
+              <Link to="/bridal-makeup-agra/" className="underline underline-offset-4">Bridal makeup</Link>
+              {' '}starts at ₹18,000 and{' '}
+              <Link to="/party-makeup-agra/" className="underline underline-offset-4">party makeup</Link>
+              {' '}at ₹4,000.{' '}
+              <Link to="/prices/" className="underline underline-offset-4">Compare all prices</Link>.
             </motion.p>
 
             <motion.div

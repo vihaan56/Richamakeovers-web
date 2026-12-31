@@ -49,6 +49,7 @@ export const REVIEW_PROOF = {
 
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
+  { label: 'Bridal', to: '/bridal-makeup-agra/' },
   { label: 'About', to: '/about/' },
   { label: 'Portfolio', to: '/portfolio/' },
   { label: 'Prices', to: '/prices/' },
