@@ -121,10 +121,29 @@ const SERVICE_ENTITIES = [
   {
     '@type': 'Service',
     '@id': `${SITE_URL}/#service-engagement-makeup`,
-    name: 'Engagement, Cocktail, Haldi & Sangeet Makeup',
+    name: 'Engagement Makeup in Agra',
+    url: `${SITE_URL}/engagement-makeup-agra/`,
     serviceType: 'Engagement Makeup',
-    description:
-      'Radiant soft-glam and editorial makeup looks for engagement, Haldi, Sangeet, and evening cocktail celebrations in Agra.',
+    description: 'Engagement, ring ceremony and cocktail makeup at the Agra studio.',
+    provider: { '@id': `${SITE_URL}/#organization` },
+    areaServed: { '@type': 'City', name: 'Agra' },
+    offers: {
+      '@type': 'Offer',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: 'INR',
+        minPrice: 11000,
+      },
+      url: `${SITE_URL}/prices/`,
+    },
+  },
+  {
+    '@type': 'Service',
+    '@id': `${SITE_URL}/#service-haldi-sangeet-makeup`,
+    name: 'Haldi and Sangeet Makeup in Agra',
+    url: `${SITE_URL}/haldi-sangeet-makeup-agra/`,
+    serviceType: 'Haldi and Sangeet Makeup',
+    description: 'Makeup for haldi and sangeet functions at the Agra studio.',
     provider: { '@id': `${SITE_URL}/#organization` },
     areaServed: { '@type': 'City', name: 'Agra' },
     offers: {
@@ -209,15 +228,45 @@ export const PAGE_SEO = {
     ],
     pageType: 'WebPage',
   },
+  '/engagement-makeup-agra/': {
+    title: 'Engagement Makeup Artist in Agra | Richa Makeovers',
+    description:
+      'Engagement and ring ceremony makeup in Agra from ₹11,000 at the Sikandra studio. See looks by Richa Chhabra, compare prices and check your date.',
+    canonical: `${SITE_URL}/engagement-makeup-agra/`,
+    robots: INDEX_ROBOTS,
+    ogType: 'website',
+    ogImage: `${SITE_URL}/wp-content/uploads/2025/12/IMG_8048.webp`,
+    keywords: 'engagement makeup artist in Agra, ring ceremony makeup Agra',
+    breadcrumbs: [
+      { name: 'Home', url: `${SITE_URL}/` },
+      { name: 'Engagement Makeup', url: `${SITE_URL}/engagement-makeup-agra/` },
+    ],
+    pageType: 'WebPage',
+  },
+  '/haldi-sangeet-makeup-agra/': {
+    title: 'Haldi & Sangeet Makeup in Agra | Richa Makeovers',
+    description:
+      'Haldi and sangeet makeup in Agra from ₹11,000 at the Sikandra studio. Plan a light haldi look and a sangeet look for dancing with Richa Chhabra.',
+    canonical: `${SITE_URL}/haldi-sangeet-makeup-agra/`,
+    robots: INDEX_ROBOTS,
+    ogType: 'website',
+    ogImage: `${SITE_URL}/wp-content/uploads/2025/12/IMG_4249.jpg`,
+    keywords: 'haldi makeup Agra, sangeet makeup artist in Agra',
+    breadcrumbs: [
+      { name: 'Home', url: `${SITE_URL}/` },
+      { name: 'Haldi & Sangeet Makeup', url: `${SITE_URL}/haldi-sangeet-makeup-agra/` },
+    ],
+    pageType: 'WebPage',
+  },
   '/party-makeup-agra/': {
     title: 'Party Makeup Artist in Agra from ₹4,000 | Richa Makeovers',
     description:
-      'Party and wedding guest makeup in Agra from ₹4,000, engagement and sangeet looks from ₹11,000. See photos by Richa Chhabra and check your date.',
+      'Party and wedding guest makeup in Agra from ₹4,000 per person. See party looks by Richa Chhabra, plan for a group and check your date.',
     canonical: `${SITE_URL}/party-makeup-agra/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',
     ogImage: `${SITE_URL}/wp-content/uploads/2025/12/IMG_4252.jpg`,
-    keywords: 'party makeup artist in Agra, wedding guest makeup Agra, engagement makeup Agra',
+    keywords: 'party makeup artist in Agra, wedding guest makeup Agra',
     breadcrumbs: [
       { name: 'Home', url: `${SITE_URL}/` },
       { name: 'Party Makeup', url: `${SITE_URL}/party-makeup-agra/` },
@@ -225,9 +274,9 @@ export const PAGE_SEO = {
     pageType: 'WebPage',
   },
   '/about/': {
-    title: 'About Richa Chhabra | Professional Makeup Artist in Agra',
+    title: 'Richa Chhabra | Makeup Artist in Agra Since 2010',
     description:
-      'Learn more about Richa Chhabra, a makeup artist in Agra since 2010. See how she plans bridal, party and HD looks around you.',
+      'Meet Richa Chhabra of Richa Makeovers, a makeup artist in Agra since 2010. See how she plans bridal, engagement and party looks at her Sikandra studio.',
     canonical: `${SITE_URL}/about/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',
@@ -241,9 +290,9 @@ export const PAGE_SEO = {
     pageType: 'AboutPage',
   },
   '/portfolio/': {
-    title: 'Bridal Makeup Photos in Agra | Richa Makeovers',
+    title: 'Bridal & Party Makeup Photos in Agra | Richa Makeovers',
     description:
-      'Browse bridal, engagement and party looks by Richa Chhabra in Agra. Choose a reference for your wedding and ask about availability.',
+      'See bridal, engagement, reception and party makeup photos by Richa Chhabra in Agra, with before and after looks. Pick a reference and check your date.',
     canonical: `${SITE_URL}/portfolio/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',
@@ -259,7 +308,7 @@ export const PAGE_SEO = {
   '/prices/': {
     title: 'Bridal & Party Makeup Prices in Agra | Richa Makeovers',
     description:
-      'Explore bridal makeup packages starting from ₹18,000/-, engagement makeup from ₹11,000/-, and party makeup from ₹4,000/- at Richa Makeovers in Agra.',
+      'Makeup prices in Agra at Richa Makeovers: bridal from ₹18,000, engagement, haldi and sangeet from ₹11,000, party from ₹4,000. Ask for a full quote.',
     canonical: `${SITE_URL}/prices/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',
@@ -292,7 +341,7 @@ export const PAGE_SEO = {
   '/contact/': {
     title: 'Makeup Artist in Sikandra, Agra | Richa Makeovers',
     description:
-      'Visit Richa Makeovers on Sikandra-Bodla Road, near Kargil Hospital. Get directions, check your date for bridal or party makeup, or call +91 8218754368.',
+      'Visit Richa Makeovers on Sikandra-Bodla Road, near Kargil Hospital. Get directions, check your bridal or party makeup date, or call +91 8218754368.',
     canonical: `${SITE_URL}/contact/`,
     robots: INDEX_ROBOTS,
     ogType: 'website',

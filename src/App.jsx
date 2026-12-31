@@ -25,6 +25,8 @@ const PricesPage = page('PricesPage');
 const ContactPage = page('ContactPage');
 const AboutPage = page('AboutPage');
 const PartyPage = page('PartyPage');
+const EngagementPage = page('EngagementPage');
+const HaldiSangeetPage = page('HaldiSangeetPage');
 
 function ScrollToTop() {
   const { pathname, state } = useLocation();
@@ -89,6 +91,8 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/bridal-makeup-agra/" element={<BridalPage />} />
             <Route path="/party-makeup-agra/" element={<PartyPage />} />
+            <Route path="/engagement-makeup-agra/" element={<EngagementPage />} />
+            <Route path="/haldi-sangeet-makeup-agra/" element={<HaldiSangeetPage />} />
             <Route path="/about/" element={<AboutPage />} />
             <Route path="/about" element={<Navigate to="/about/" replace />} />
             <Route path="/portfolio/" element={<PortfolioPage />} />

@@ -47,11 +47,19 @@ export const REVIEW_PROOF = {
   ],
 };
 
+// Add a new service page here and it appears in the menu and the footer.
+export const SERVICE_LINKS = [
+  { label: 'Bridal Makeup', to: '/bridal-makeup-agra/', priceId: 'bridal-studio' },
+  { label: 'Engagement Makeup', to: '/engagement-makeup-agra/', priceId: 'engagement-studio' },
+  { label: 'Haldi & Sangeet Makeup', to: '/haldi-sangeet-makeup-agra/', priceId: 'engagement-studio' },
+  { label: 'Party Makeup', to: '/party-makeup-agra/', priceId: 'party-guest' },
+];
+
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Bridal', to: '/bridal-makeup-agra/' },
-  { label: 'About', to: '/about/' },
+  { label: 'Services', children: SERVICE_LINKS },
   { label: 'Portfolio', to: '/portfolio/' },
+  { label: 'About', to: '/about/' },
   { label: 'Prices', to: '/prices/' },
   { label: 'Blog', to: '/blog/' },
   { label: 'Contact', to: '/contact/' },
@@ -116,7 +124,7 @@ export const SERVICES = [
     id: 'hair',
     title: 'Hair Styling',
     subtitle: 'Bridal Buns, Floral Adornments & Waves',
-    startingPrice: 'Included in Studio Consultation',
+    startingPrice: 'Available on Request — Custom Quote',
     icon: '/wp-content/uploads/2020/05/Hot-stones-free-img.png',
     description:
       'Structured bridal chignons, fresh-flower floral buns, sculpted waves, and dupatta or veil pinning tailored to complement your jewellery, matha patti, and outfit.',
@@ -173,6 +181,9 @@ export const PRICING_PACKAGES = [
     featured: false,
   },
 ];
+
+export const startingPrice = id =>
+  PRICING_PACKAGES.find(pkg => pkg.id === id).price.replace('/-', '');
 
 export const CONSULTATION_SERVICES = [
   {
@@ -296,5 +307,6 @@ export const FORM_SERVICES = [
   'H.D. Makeup',
   'Party Makeup',
   'Engagement Makeup',
+  'Haldi & Sangeet Makeup',
   'Air-Brush Makeup',
 ];

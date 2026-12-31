@@ -31,6 +31,16 @@
       "permanent": true
     },
     {
+      "source": "/engagement-makeup-agra",
+      "destination": "/engagement-makeup-agra/",
+      "permanent": true
+    },
+    {
+      "source": "/haldi-sangeet-makeup-agra",
+      "destination": "/haldi-sangeet-makeup-agra/",
+      "permanent": true
+    },
+    {
       "source": "/party-makeup-agra",
       "destination": "/party-makeup-agra/",
       "permanent": true

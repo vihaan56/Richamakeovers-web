@@ -10,7 +10,11 @@ const { redirects } = JSON.parse(read('vercel.json'));
 const entries = buildSitemapEntries({ posts });
 const titles = new Set();
 const bridalPath = '/bridal-makeup-agra/';
-assert(entries.some(entry => entry.loc === SITE_ORIGIN + '/party-makeup-agra/'));
+const servicePaths = [bridalPath, '/engagement-makeup-agra/', '/haldi-sangeet-makeup-agra/', '/party-makeup-agra/'];
+for (const path of servicePaths) {
+  assert(entries.some(entry => entry.loc === SITE_ORIGIN + path), path);
+  assert(redirects.some(r => r.source === path.slice(0, -1) && r.destination === path && r.permanent), path);
+}
 assert(entries.some(entry => entry.loc === SITE_ORIGIN + bridalPath));
 assert(redirects.some(r => r.source === bridalPath.slice(0, -1) && r.destination === bridalPath && r.permanent));
 assert(read('public/robots.txt').includes(SITE_ORIGIN + '/sitemap_index.xml'));
@@ -31,6 +35,20 @@ for (const { loc } of entries) {
   titles.add(title);
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert(main, path);
+  for (const target of [...servicePaths, '/prices/']) {
+    assert(html.match(/<header\b[\s\S]*?<\/header>/)[0].includes('href="' + target + '"'), 'Missing menu link ' + target + ' on ' + path);
+  }
+  // Every main page links to every service page in its content, not only in the menu.
+  if (!path.startsWith('/blog/') || path === '/blog/') {
+    for (const target of servicePaths) {
+      assert(target === path || main.includes('href="' + target + '"'), 'Missing link to ' + target + ' on ' + path);
+    }
+  }
+  // Internal links must lead to a page in the sitemap. Newer articles may be missing from this build.
+  for (const [, href] of main.matchAll(/href="(\/(?!\/)[^"#?]*)/g)) {
+    if (/^\/(wp-content|blog)\//.test(href)) continue;
+    assert(entries.some(entry => entry.loc === SITE_ORIGIN + href), 'Broken link ' + href + ' on ' + path);
+  }
   if (path === '/') {
     const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
     assert.equal(title, 'Best Makeup Artist in Agra | Richa Makeovers');
@@ -48,10 +66,10 @@ for (const { loc } of entries) {
   if (['/', bridalPath, '/prices/', '/contact/', '/portfolio/'].includes(path)) {
     assert(main.includes('href="/party-makeup-agra/"'), 'Missing party link on ' + path);
   }
-  if ([bridalPath, '/party-makeup-agra/', '/prices/', '/contact/'].includes(path)) {
+  if ([...servicePaths, '/prices/', '/contact/'].includes(path)) {
     assert(main.includes('reviews on'), 'Missing review proof on ' + path);
   }
-  if (path === '/party-makeup-agra/') {
+  if (servicePaths.includes(path)) {
     const { '@graph': graph } = JSON.parse(html.match(/<script id="structured-data"[^>]*>([\s\S]*?)<\/script>/)[1]);
     const service = graph.find(item => item['@type'] === 'Service');
     assert.equal(service.url, loc);

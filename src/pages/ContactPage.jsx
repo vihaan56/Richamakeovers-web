@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { fadeUp } from '../animations/variants';
 import ReviewProof from '../components/ReviewProof';
+import ServiceLinks from '../components/ServiceLinks';
 import { FORM_SERVICES } from '../data/siteData';
 import { useStudioSettings } from '../hooks/useStudioSettings';
 
@@ -33,7 +34,7 @@ export default function ContactPage() {
     name: '',
     phone: '',
     email: '',
-    service: initialService,
+    service: '',
     eventDate: '',
     message: '',
   });
@@ -46,11 +47,10 @@ export default function ContactPage() {
   const formRef = useRef(null);
   const baseId = useId();
 
+  // Set after load: the prerendered form has no service, and hydration keeps its value.
   useEffect(() => {
-    if (initialService && !formState.service) {
-      setFormState((prev) => ({ ...prev, service: initialService }));
-    }
-  }, [initialService, formState.service]);
+    if (initialService) setFormState((prev) => ({ ...prev, service: initialService }));
+  }, [initialService]);
 
   const validateField = (field, value) => {
     const trimmed = String(value || '').trim();
@@ -595,14 +595,14 @@ export default function ContactPage() {
               <p>
                 Getting several people ready? Read{' '}
                 <Link to="/blog/makeup-artist-near-kargil-hospital-agra/" className="font-medium underline decoration-[#B08D57] underline-offset-4">how to choose between the studio and your venue</Link>.
-                You can also see <Link to="/bridal-makeup-agra/" className="font-medium underline decoration-[#B08D57] underline-offset-4">bridal makeup</Link>
-                {' '}and <Link to="/party-makeup-agra/" className="font-medium underline decoration-[#B08D57] underline-offset-4">party makeup</Link> before you enquire.
               </p>
               <ReviewProof className="mt-4" />
             </div>
           </div>
         </div>
       </section>
+
+      <ServiceLinks />
     </>
   );
 }

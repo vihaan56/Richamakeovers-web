@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Mail, Phone, Sparkles } from 'lucide-react';
 import { fadeUp, imageReveal, VIEWPORT_ONCE } from '../animations/variants';
+import ServiceLinks from '../components/ServiceLinks';
 import SectionHeading from '../components/SectionHeading';
 import { ABOUT_IMAGES } from '../data/portfolioData';
 import { useStudioSettings } from '../hooks/useStudioSettings';
@@ -24,10 +25,10 @@ export default function AboutPage() {
               It&apos;s All About My Story
             </span>
             <h1 className="mt-4 font-serif text-4xl leading-[1.1] font-medium text-[#161412] sm:text-5xl lg:text-6xl">
-              About Richa Chhabra | Professional Makeup Artist
+              Richa Chhabra, Makeup Artist in Agra
             </h1>
             <p className="mt-5 font-serif text-xl italic text-[#4E4842] sm:text-2xl">
-              I Have Been A Passionate Make Up Artist.
+              Bridal, engagement and party makeup since 2010.
             </p>
           </motion.div>
         </div>
@@ -129,7 +130,7 @@ export default function AboutPage() {
                   Studio Base
                 </p>
                 <p className="mt-2 font-serif text-xl text-[#161412]">
-                  Dushyant Nagar, Agra
+                  Sikandra, Agra
                 </p>
               </div>
               <div>
@@ -207,6 +208,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <ServiceLinks />
     </>
   );
 }
