@@ -26,9 +26,18 @@ import { getStaticBlogSnapshot } from '../lib/blogSnapshot';
 import { loadBlogData } from '../lib/sanityClient';
 import { SITE_URL } from '../seo/metadata';
 
+// Send readers to the service their article is about.
+function servicePageFor(slug = '') {
+  if (/haldi|sangeet/.test(slug)) return { to: '/haldi-sangeet-makeup-agra/', label: 'Haldi and sangeet makeup in Agra' };
+  if (slug.includes('engagement')) return { to: '/engagement-makeup-agra/', label: 'Engagement makeup artist in Agra' };
+  if (slug.includes('party')) return { to: '/party-makeup-agra/', label: 'Party makeup artist in Agra' };
+  return { to: '/bridal-makeup-agra/', label: 'Bridal makeup artist in Agra' };
+}
+
 export default function BlogArticlePage() {
   const { business } = useStudioSettings();
   const { slug } = useParams();
+  const servicePage = servicePageFor(slug);
   const initial = useContext(ArticleContext);
   const [posts, setPosts] = useState(() => initial?.slug === slug ? [initial] : getStaticBlogSnapshot().posts);
   const [resolvedSlug, setResolvedSlug] = useState(null);
@@ -476,8 +485,8 @@ export default function BlogArticlePage() {
               >
                 Explore Portfolio
               </Link>
-              <Link to="/bridal-makeup-agra/" className="inline-flex min-h-11 items-center px-3 text-sm text-[#D9B982] underline underline-offset-4">
-                Bridal makeup artist in Agra
+              <Link to={servicePage.to} className="inline-flex min-h-11 items-center px-3 text-sm text-[#D9B982] underline underline-offset-4">
+                {servicePage.label}
               </Link>
               <Link
                 to="/contact/"

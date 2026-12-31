@@ -398,9 +398,16 @@ export default function HomePage() {
                       Plan your bridal look
                     </Link>
                   )}
-                  {['engagement', 'party'].includes(service.id) && (
+                  {service.id === 'engagement' && (
+                    <p className="mt-3 text-sm">
+                      <Link className="underline underline-offset-4" to="/engagement-makeup-agra/">Engagement makeup</Link>
+                      {' '}and{' '}
+                      <Link className="underline underline-offset-4" to="/haldi-sangeet-makeup-agra/">haldi and sangeet makeup</Link>
+                    </p>
+                  )}
+                  {service.id === 'party' && (
                     <Link className="mt-3 inline-block text-sm underline underline-offset-4" to="/party-makeup-agra/">
-                      See party and engagement looks
+                      Party makeup in Agra
                     </Link>
                   )}
                   {['hd', 'airbrush'].includes(service.id) && (

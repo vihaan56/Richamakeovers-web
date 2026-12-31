@@ -5,7 +5,7 @@ import GuideLinks from '../components/GuideLinks';
 import ReviewProof from '../components/ReviewProof';
 import { ABOUT_IMAGES, PORTFOLIO_ITEMS } from '../data/portfolioData';
 import imageVariants from '../data/imageVariants.json';
-import { PRICING_PACKAGES } from '../data/siteData';
+import { startingPrice } from '../data/siteData';
 import { useStudioSettings } from '../hooks/useStudioSettings';
 
 const portrait = ABOUT_IMAGES.secondary;
@@ -19,16 +19,16 @@ const guides = [
   ['bridal-hairstyle-double-dupatta-agra', 'Bridal hairstyles that work with a double dupatta'],
   ['destination-wedding-makeup-artist-agra', 'Booking a makeup artist for a destination wedding in Agra'],
 ];
-const priceOf = id => PRICING_PACKAGES.find(pkg => pkg.id === id).price.replace('/-', '');
-const price = priceOf('bridal-studio');
-const engagementPrice = priceOf('engagement-studio');
-const partyPrice = priceOf('party-guest');
+const price = startingPrice('bridal-studio');
+const engagementPrice = startingPrice('engagement-studio');
+const partyPrice = startingPrice('party-guest');
 const amount = text => Number(text.replace(/\D/g, ''));
 const familyTotal = '₹' + (amount(price) + amount(engagementPrice) + 2 * amount(partyPrice)).toLocaleString('en-IN');
 const PRICE_ROWS = [
   ['Bridal makeup at the studio', price],
-  ['Engagement, haldi, sangeet or cocktail', engagementPrice],
-  ['Family and guest makeup, per person', partyPrice],
+  ['Engagement makeup', engagementPrice, '/engagement-makeup-agra/'],
+  ['Haldi, sangeet or cocktail makeup', engagementPrice, '/haldi-sangeet-makeup-agra/'],
+  ['Family and guest makeup, per person', partyPrice, '/party-makeup-agra/'],
   ['HD or airbrush bridal makeup', 'By quote'],
   ['Makeup at your venue', 'By quote'],
 ];
@@ -112,9 +112,9 @@ export default function BridalPage() {
                 </tr>
               </thead>
               <tbody>
-                {PRICE_ROWS.map(([label, amount]) => (
+                {PRICE_ROWS.map(([label, amount, to]) => (
                   <tr key={label} className="border-b border-[#D6C6AF]">
-                    <th scope="row" className="py-4 pr-4 font-normal">{label}</th>
+                    <th scope="row" className="py-4 pr-4 font-normal">{to ? <Link to={to} className={inlineLink}>{label}</Link> : label}</th>
                     <td className="py-4 text-right font-medium text-[#161412]">{amount}</td>
                   </tr>
                 ))}
@@ -203,7 +203,7 @@ export default function BridalPage() {
                 The {price} starting rate is for bridal makeup at our Agra studio, with shade
                 matching and a look tailored to your outfit. Ask for an itemised quote for
                 hair styling, draping, lashes or a change of look. You can also{' '}
-                <Link className={inlineLink} to="/party-makeup-agra/">see engagement and guest makeup</Link>
+                <Link className={inlineLink} to="/party-makeup-agra/">see guest makeup</Link>
                 {' '}or <Link className={inlineLink} to="/prices/">compare all prices</Link>.
               </p>
             </details>

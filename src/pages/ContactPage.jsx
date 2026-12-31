@@ -33,7 +33,7 @@ export default function ContactPage() {
     name: '',
     phone: '',
     email: '',
-    service: initialService,
+    service: '',
     eventDate: '',
     message: '',
   });
@@ -46,11 +46,10 @@ export default function ContactPage() {
   const formRef = useRef(null);
   const baseId = useId();
 
+  // Set after load: the prerendered form has no service, and hydration keeps its value.
   useEffect(() => {
-    if (initialService && !formState.service) {
-      setFormState((prev) => ({ ...prev, service: initialService }));
-    }
-  }, [initialService, formState.service]);
+    if (initialService) setFormState((prev) => ({ ...prev, service: initialService }));
+  }, [initialService]);
 
   const validateField = (field, value) => {
     const trimmed = String(value || '').trim();

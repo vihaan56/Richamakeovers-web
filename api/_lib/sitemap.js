@@ -83,6 +83,14 @@ export function buildSitemapEntries({
       lastmod: pickLatestDate(settingsLatestDate, CORE_ROUTE_BASELINES.party),
     },
     {
+      loc: `${SITE_ORIGIN}/engagement-makeup-agra/`,
+      lastmod: pickLatestDate(settingsLatestDate, CORE_ROUTE_BASELINES.party),
+    },
+    {
+      loc: `${SITE_ORIGIN}/haldi-sangeet-makeup-agra/`,
+      lastmod: pickLatestDate(settingsLatestDate, CORE_ROUTE_BASELINES.party),
+    },
+    {
       loc: `${SITE_ORIGIN}/about/`,
       lastmod: pickLatestDate(settingsLatestDate, CORE_ROUTE_BASELINES.about),
     },

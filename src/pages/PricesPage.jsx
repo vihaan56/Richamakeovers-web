@@ -19,6 +19,14 @@ const guides = [
   ['agra-makeup-artist-reviews-prices', 'How to compare Agra makeup artists on reviews and prices'],
 ];
 
+const PACKAGE_LINKS = {
+  'engagement-studio': [
+    ['/engagement-makeup-agra/', 'Engagement makeup details'],
+    ['/haldi-sangeet-makeup-agra/', 'Haldi and sangeet makeup details'],
+  ],
+  'party-guest': [['/party-makeup-agra/', 'Party and guest makeup details']],
+};
+
 export default function PricesPage() {
   const { business } = useStudioSettings();
   return (
@@ -119,11 +127,11 @@ export default function PricesPage() {
                       Bridal makeup and venue booking details
                     </Link>
                   )}
-                  {pkg.id !== 'bridal-studio' && (
-                    <Link to="/party-makeup-agra/" className="mt-5 inline-block text-sm text-[#8A6938] underline underline-offset-4">
-                      See party and engagement looks
+                  {(PACKAGE_LINKS[pkg.id] || []).map(([to, label]) => (
+                    <Link key={to} to={to} className="mt-4 block text-sm text-[#8A6938] underline underline-offset-4">
+                      {label}
                     </Link>
-                  )}
+                  ))}
                 </div>
 
                 <div className="mt-9 space-y-2.5">

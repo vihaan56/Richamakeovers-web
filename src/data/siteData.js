@@ -50,15 +50,17 @@ export const REVIEW_PROOF = {
 // Add a new service page here and it appears in the menu and the footer.
 export const SERVICE_LINKS = [
   { label: 'Bridal Makeup', to: '/bridal-makeup-agra/' },
+  { label: 'Engagement Makeup', to: '/engagement-makeup-agra/' },
+  { label: 'Haldi & Sangeet Makeup', to: '/haldi-sangeet-makeup-agra/' },
   { label: 'Party Makeup', to: '/party-makeup-agra/' },
-  { label: 'All Prices', to: '/prices/' },
 ];
 
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Services & Prices', children: SERVICE_LINKS },
+  { label: 'Services', children: SERVICE_LINKS },
   { label: 'Portfolio', to: '/portfolio/' },
   { label: 'About', to: '/about/' },
+  { label: 'Prices', to: '/prices/' },
   { label: 'Blog', to: '/blog/' },
   { label: 'Contact', to: '/contact/' },
 ];
@@ -179,6 +181,9 @@ export const PRICING_PACKAGES = [
     featured: false,
   },
 ];
+
+export const startingPrice = id =>
+  PRICING_PACKAGES.find(pkg => pkg.id === id).price.replace('/-', '');
 
 export const CONSULTATION_SERVICES = [
   {
@@ -302,5 +307,6 @@ export const FORM_SERVICES = [
   'H.D. Makeup',
   'Party Makeup',
   'Engagement Makeup',
+  'Haldi & Sangeet Makeup',
   'Air-Brush Makeup',
 ];
