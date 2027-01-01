@@ -484,57 +484,57 @@ export default function ContactPage() {
                 Studio Details
               </h2>
               <dl className="mt-6 space-y-5 text-sm">
-                <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
-                  <div>
-                    <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">Address</dt>
-                    <dd className="mt-1 text-[#161412]">{business.address}</dd>
-                  </div>
+                <div className="relative pl-8">
+                  <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">
+                    <MapPin className="absolute left-0 top-0.5 h-5 w-5 text-[#8A6938]" aria-hidden="true" />
+                    Address
+                  </dt>
+                  <dd className="mt-1 text-[#161412]">{business.address}</dd>
                 </div>
-                <div className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
-                  <div>
-                    <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">Call</dt>
-                    <dd className="mt-1">
-                      <a href={business.phoneHref} className="font-medium text-[#161412] hover:text-[#8A6938]">
-                        {business.phoneDisplay}
-                      </a>
-                    </dd>
-                  </div>
+                <div className="relative pl-8">
+                  <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">
+                    <Phone className="absolute left-0 top-0.5 h-5 w-5 text-[#8A6938]" aria-hidden="true" />
+                    Call
+                  </dt>
+                  <dd className="mt-1">
+                    <a href={business.phoneHref} className="font-medium text-[#161412] hover:text-[#8A6938]">
+                      {business.phoneDisplay}
+                    </a>
+                  </dd>
                 </div>
-                <div className="flex items-start gap-3">
-                  <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
-                  <div>
-                    <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">WhatsApp</dt>
-                    <dd className="mt-1">
-                      <a
-                        href={business.whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-medium text-[#161412] hover:text-[#8A6938]"
-                      >
-                        {business.whatsappDisplay}
-                      </a>
-                    </dd>
-                  </div>
+                <div className="relative pl-8">
+                  <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">
+                    <MessageCircle className="absolute left-0 top-0.5 h-5 w-5 text-[#8A6938]" aria-hidden="true" />
+                    WhatsApp
+                  </dt>
+                  <dd className="mt-1">
+                    <a
+                      href={business.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[#161412] hover:text-[#8A6938]"
+                    >
+                      {business.whatsappDisplay}
+                    </a>
+                  </dd>
                 </div>
-                <div className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
-                  <div>
-                    <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">Email</dt>
-                    <dd className="mt-1">
-                      <a href={business.emailHref} className="text-[#161412] hover:text-[#8A6938]">
-                        {business.email}
-                      </a>
-                    </dd>
-                  </div>
+                <div className="relative pl-8">
+                  <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">
+                    <Mail className="absolute left-0 top-0.5 h-5 w-5 text-[#8A6938]" aria-hidden="true" />
+                    Email
+                  </dt>
+                  <dd className="mt-1">
+                    <a href={business.emailHref} className="text-[#161412] hover:text-[#8A6938]">
+                      {business.email}
+                    </a>
+                  </dd>
                 </div>
-                <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
-                  <div>
-                    <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">Hours</dt>
-                    <dd className="mt-1 text-[#161412]">{business.hours}</dd>
-                  </div>
+                <div className="relative pl-8">
+                  <dt className="text-[11px] uppercase tracking-[0.18em] text-[#787068]">
+                    <Clock className="absolute left-0 top-0.5 h-5 w-5 text-[#8A6938]" aria-hidden="true" />
+                    Hours
+                  </dt>
+                  <dd className="mt-1 text-[#161412]">{business.hours}</dd>
                 </div>
               </dl>
 

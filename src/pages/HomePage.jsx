@@ -701,52 +701,44 @@ export default function HomePage() {
               <div aria-hidden="true" className="mt-5 h-px w-14 bg-[#B08D57]" />
 
               <dl className="mt-8 space-y-5 text-sm">
-                <div className="flex items-start gap-3.5">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
-                  <div>
-                    <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
-                      Find Us Here
-                    </dt>
-                    <dd className="mt-1 text-[#161412]">{business.address}</dd>
-                  </div>
+                <div className="relative pl-[34px]">
+                  <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
+                    <MapPin className="absolute left-0 top-0.5 h-5 w-5 text-[#8A6938]" aria-hidden="true" />
+                    Find Us Here
+                  </dt>
+                  <dd className="mt-1 text-[#161412]">{business.address}</dd>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
-                  <div>
-                    <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
-                      Give Us a Call
-                    </dt>
-                    <dd className="mt-1">
-                      <a href={business.phoneHref} className="inline-flex min-h-11 items-center font-medium text-[#161412] hover:text-[#8A6938]">
-                        {business.phoneDisplay}
-                      </a>
-                    </dd>
-                  </div>
+                <div className="relative pl-[34px]">
+                  <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
+                    <Phone className="absolute left-0 top-0.5 h-5 w-5 text-[#8A6938]" aria-hidden="true" />
+                    Give Us a Call
+                  </dt>
+                  <dd className="mt-1">
+                    <a href={business.phoneHref} className="inline-flex min-h-11 items-center font-medium text-[#161412] hover:text-[#8A6938]">
+                      {business.phoneDisplay}
+                    </a>
+                  </dd>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
-                  <div>
-                    <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
-                      Drop Us an Email
-                    </dt>
-                    <dd className="mt-1">
-                      <a href={business.emailHref} className="inline-flex min-h-11 items-center text-[#161412] hover:text-[#8A6938]">
-                        {business.email}
-                      </a>
-                    </dd>
-                  </div>
+                <div className="relative pl-[34px]">
+                  <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
+                    <Mail className="absolute left-0 top-0.5 h-5 w-5 text-[#8A6938]" aria-hidden="true" />
+                    Drop Us an Email
+                  </dt>
+                  <dd className="mt-1">
+                    <a href={business.emailHref} className="inline-flex min-h-11 items-center text-[#161412] hover:text-[#8A6938]">
+                      {business.email}
+                    </a>
+                  </dd>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#8A6938]" aria-hidden="true" />
-                  <div>
-                    <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
-                      Our Hours
-                    </dt>
-                    <dd className="mt-1 text-[#161412]">{business.hours}</dd>
-                  </div>
+                <div className="relative pl-[34px]">
+                  <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#787068]">
+                    <Clock className="absolute left-0 top-0.5 h-5 w-5 text-[#8A6938]" aria-hidden="true" />
+                    Our Hours
+                  </dt>
+                  <dd className="mt-1 text-[#161412]">{business.hours}</dd>
                 </div>
               </dl>
             </div>
