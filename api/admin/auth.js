@@ -7,7 +7,7 @@ import {
   isAdminAuthenticated,
   parseJsonBody,
 } from '../_lib/auth.js';
-import { clearLoginAttempts, countLoginAttempt } from '../_lib/db.js';
+import { clearLoginAttempts, countAttempt } from '../_lib/db.js';
 
 const MAX_ATTEMPTS = 5;
 const WINDOW_MS = 15 * 60 * 1000;
@@ -54,7 +54,7 @@ export default async function handler(req, res) {
     const client = clientId(req);
     let attempt;
     try {
-      attempt = await countLoginAttempt(client, WINDOW_MS);
+      attempt = await countAttempt(client, WINDOW_MS);
     } catch (err) {
       console.error('Sign-in limit unavailable:', err.message);
       return res.status(503).json({ ok: false, error: 'Sign-in is unavailable right now. Please try again shortly.' });

@@ -138,7 +138,22 @@ try {
   await db.execute('UPDATE login_attempts SET reset_at = 0');
   await signIn(process.env.ADMIN_PASSWORD, '192.0.2.1', 200);
   assert.equal((await db.execute('SELECT * FROM login_attempts')).rows.length, 0);
-  console.log('Studio checks passed: sign-in, upload, image retrieval, review visibility, enquiry relay, editing, deletion, alt text and full-size photos.');
+
+  // Ten enquiries an hour per address. Typing mistakes do not count, and other visitors are unaffected.
+  const enquire = (ip, status, extra = {}) =>
+    request(contact, '', 'POST', { ...enquiry, ...extra }, status, { headers: { 'x-real-ip': ip } });
+  delete process.env.RESEND_API_KEY;
+  await enquire('192.0.2.3', 400, { message: 'x'.repeat(4001) });
+  await enquire('192.0.2.3', 400, { phone: '123' });
+  for (let i = 0; i < 10; i++) await enquire('192.0.2.3', 200);
+  const before = (await request(manage, 'inquiries')).inquiries.length;
+  await enquire('192.0.2.3', 429);
+  assert.equal((await request(manage, 'inquiries')).inquiries.length, before);
+  await enquire('192.0.2.4', 200);
+  await signIn(process.env.ADMIN_PASSWORD, '192.0.2.3', 200);
+  await db.execute('UPDATE login_attempts SET reset_at = 0');
+  await enquire('192.0.2.3', 200);
+  console.log('Studio checks passed: enquiry limit, sign-in, upload, image retrieval, review visibility, enquiry relay, editing, deletion, alt text and full-size photos.');
 } finally {
   (await getDb()).close();
   rmSync(dir, { recursive: true, force: true });

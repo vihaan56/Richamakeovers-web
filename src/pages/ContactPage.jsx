@@ -247,6 +247,7 @@ export default function ContactPage() {
                 <input
                   id={`${baseId}-name`}
                   name="name"
+                  maxLength={120}
                   type="text"
                   required
                   autoComplete="name"
@@ -283,6 +284,7 @@ export default function ContactPage() {
                   <input
                     id={`${baseId}-phone`}
                     name="phone"
+                    maxLength={30}
                     type="tel"
                     inputMode="tel"
                     required
@@ -319,6 +321,7 @@ export default function ContactPage() {
                   <input
                     id={`${baseId}-email`}
                     name="email"
+                    maxLength={254}
                     type="email"
                     inputMode="email"
                     required
@@ -401,6 +404,7 @@ export default function ContactPage() {
                 <textarea
                   id={`${baseId}-message`}
                   name="message"
+                  maxLength={4000}
                   rows={4}
                   placeholder="Share your venue in Agra, event timing, or makeup preferences"
                   value={formState.message}

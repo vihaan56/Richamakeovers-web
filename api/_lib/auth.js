@@ -8,10 +8,10 @@ function getSigningSecret() {
 }
 
 // Vercel sets these headers itself, so a visitor cannot choose the address.
-export function clientId(req) {
+export function clientId(req, action = 'login') {
   const address = req?.headers?.['x-real-ip'] ||
     String(req?.headers?.['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
-  return signPayload('login:' + address);
+  return signPayload(action + ':' + address);
 }
 
 function signPayload(payload) {

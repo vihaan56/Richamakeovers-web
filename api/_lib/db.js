@@ -1015,10 +1015,10 @@ export async function deletePortfolioItem(id) {
   }
 }
 
-// ---------- Admin sign-in limit ----------
+// ---------- Sign-in and contact form limits ----------
 
-// Counts the attempt before the password is checked, so parallel guesses cannot slip through.
-export async function countLoginAttempt(client, windowMs) {
+// Counts the attempt before it is acted on, so parallel requests cannot slip through.
+export async function countAttempt(client, windowMs) {
   const db = await getDb();
   const now = Date.now();
   await db.execute({ sql: 'DELETE FROM login_attempts WHERE reset_at <= ?', args: [now] });

@@ -1,6 +1,12 @@
-import { createInquiry, updateInquiry } from './_lib/db.js';
+import { clientId } from './_lib/auth.js';
+import { countAttempt, createInquiry, updateInquiry } from './_lib/db.js';
 
 export const ALERT_FAILED_NOTE = 'Alert not sent. No email went out for this enquiry.';
+
+// Generous, because many phones can share one mobile network address.
+const MAX_ENQUIRIES = 10;
+const WINDOW_MS = 60 * 60 * 1000;
+const MAX_LENGTHS = { name: 120, phone: 30, email: 254, service: 120, eventDate: 30, message: 4000 };
 
 async function post(label, url, headers, body) {
   try {
@@ -93,10 +99,23 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
   }
 
+  const enquiry = { name, phone, email, service, eventDate, message };
+  if (Object.entries(MAX_LENGTHS).some(([field, max]) => enquiry[field].length > max)) {
+    return res.status(400).json({ ok: false, error: 'Your enquiry is too long. Please shorten it and try again.' });
+  }
+
   // Always save inquiry into the website database first
   let savedInquiry = null;
   try {
-    savedInquiry = await createInquiry({ name, phone, email, service, eventDate, message });
+    const { attempts, waitMs } = await countAttempt(clientId(req, 'contact'), WINDOW_MS);
+    if (attempts > MAX_ENQUIRIES) {
+      res.setHeader('Retry-After', String(Math.max(1, Math.ceil(waitMs / 1000))));
+      return res.status(429).json({
+        ok: false,
+        error: 'Too many enquiries were sent from this connection. Please use WhatsApp or Email below.',
+      });
+    }
+    savedInquiry = await createInquiry(enquiry);
   } catch (err) {
     console.error('Failed to store contact inquiry:', err);
     return res.status(500).json({
@@ -105,7 +124,6 @@ export default async function handler(req, res) {
     });
   }
 
-  const enquiry = { name, phone, email, service, eventDate, message };
   const [forwarded, alerted] = await Promise.all([
     forwardToCRM(savedInquiry, enquiry),
     process.env.RESEND_API_KEY || process.env.CONTACT_WEBHOOK_URL ? notifyStudio(enquiry) : false,
