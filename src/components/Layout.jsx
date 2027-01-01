@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -28,14 +28,14 @@ export default function Layout({ children }) {
         {isAdmin ? (
           children
         ) : (
-          <motion.div
+          <m.div
             key={pathname}
             initial={hasMounted.current ? { opacity: 0.72, y: 8 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, ease: EASE_LUXURY }}
           >
             {children}
-          </motion.div>
+          </m.div>
         )}
       </main>
       {!isAdmin && <Footer />}

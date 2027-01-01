@@ -1,10 +1,11 @@
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, Mail, Phone, Sparkles } from 'lucide-react';
 import { fadeUp, imageReveal, VIEWPORT_ONCE } from '../animations/variants';
 import ServiceLinks from '../components/ServiceLinks';
 import SectionHeading from '../components/SectionHeading';
+import imageVariants from '../data/imageVariants.json';
 import { ABOUT_IMAGES } from '../data/portfolioData';
 import { useStudioSettings } from '../hooks/useStudioSettings';
 
@@ -15,7 +16,7 @@ export default function AboutPage() {
       <section className="relative isolate overflow-hidden border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
         <AmbientFloralLayer variant="light" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <motion.div
+          <m.div
             variants={fadeUp}
             initial={false}
             animate="visible"
@@ -30,13 +31,13 @@ export default function AboutPage() {
             <p className="mt-5 font-serif text-xl italic text-[#4E4842] sm:text-2xl">
               Bridal, engagement and party makeup since 2010.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       <section className="bg-[#FAF7F2] py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
-          <motion.div
+          <m.div
             variants={imageReveal}
             initial={false}
             whileInView="visible"
@@ -46,6 +47,8 @@ export default function AboutPage() {
             <div className="border border-[#E6DACB] bg-[#F3ECE1] p-3">
               <img
                 src={ABOUT_IMAGES.primary.src}
+                srcSet={imageVariants[ABOUT_IMAGES.primary.src]}
+                sizes="(min-width: 1280px) 437px, (min-width: 1024px) 35vw, calc(100vw - 58px)"
                 alt={ABOUT_IMAGES.primary.alt}
                 width={ABOUT_IMAGES.primary.width}
                 height={ABOUT_IMAGES.primary.height}
@@ -71,9 +74,9 @@ export default function AboutPage() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
@@ -158,7 +161,7 @@ export default function AboutPage() {
                 View Bridal Portfolio
               </Link>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

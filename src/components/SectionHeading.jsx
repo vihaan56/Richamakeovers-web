@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { fadeUp, VIEWPORT_ONCE } from '../animations/variants';
 
 export default function SectionHeading({
@@ -12,7 +12,7 @@ export default function SectionHeading({
   const alignment = align === 'left' ? 'text-left items-start' : 'text-center items-center mx-auto';
 
   return (
-    <motion.div
+    <m.div
       variants={fadeUp}
       initial="hidden"
       whileInView="visible"
@@ -36,6 +36,6 @@ export default function SectionHeading({
           {subtitle}
         </p>
       )}
-    </motion.div>
+    </m.div>
   );
 }

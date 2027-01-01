@@ -1,10 +1,11 @@
 // Optional maintenance step on macOS with WebP tools installed. Commit outputs with the photos.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, extname } from 'node:path';
 import { HERO_IMAGE, PORTFOLIO_ITEMS } from '../src/data/portfolioData.js';
 
-const variants = {};
+// Start from the saved list so photos resized by hand, such as Richa's portrait, are kept.
+const variants = JSON.parse(readFileSync('src/data/imageVariants.json', 'utf8'));
 mkdirSync('public/looks', { recursive: true });
 for (const src of new Set([HERO_IMAGE.src, ...PORTFOLIO_ITEMS.map(item => item.src)])) {
   if (!src.startsWith('/wp-content/') || !/\.jpe?g$/i.test(src)) continue;

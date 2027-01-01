@@ -1,6 +1,6 @@
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, Check, MessageCircle, Sparkles } from 'lucide-react';
 import { fadeUp, VIEWPORT_ONCE } from '../animations/variants';
 import GuideLinks from '../components/GuideLinks';
@@ -37,7 +37,7 @@ export default function PricesPage() {
       <section className="relative isolate overflow-hidden border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
         <AmbientFloralLayer variant="light" />
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-10">
-          <motion.div variants={fadeUp} initial={false} animate="visible">
+          <m.div variants={fadeUp} initial={false} animate="visible">
             <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#8A6938]">
               Agra Studio Rates
             </span>
@@ -51,7 +51,7 @@ export default function PricesPage() {
               <Link to="/portfolio/" className="underline underline-offset-4">bridal and engagement looks</Link>.
             </p>
             <ReviewProof className="mt-4 text-[#4E4842]" />
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -59,7 +59,7 @@ export default function PricesPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid gap-8 lg:grid-cols-3">
             {PRICING_PACKAGES.map((pkg, idx) => (
-              <motion.article
+              <m.article
                 key={pkg.id}
                 variants={fadeUp}
                 initial="hidden"
@@ -171,7 +171,7 @@ export default function PricesPage() {
                     Inquire on WhatsApp
                   </a>
                 </div>
-              </motion.article>
+              </m.article>
             ))}
           </div>
 

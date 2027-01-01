@@ -2,7 +2,7 @@ import { savedEnquiry } from '../lib/measurement';
 import AmbientFloralLayer from '../components/AmbientFloralLayer';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   AlertCircle,
   CheckCircle2,
@@ -198,7 +198,7 @@ export default function ContactPage() {
       <section className="relative isolate overflow-hidden border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
         <AmbientFloralLayer variant="light" />
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-10">
-          <motion.div variants={fadeUp} initial={false} animate="visible">
+          <m.div variants={fadeUp} initial={false} animate="visible">
             <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#8A6938]">
               Reservations &amp; Inquiries
             </span>
@@ -211,7 +211,7 @@ export default function ContactPage() {
               below or message the studio on WhatsApp. Your booking is confirmed
               only after the studio confirms availability and arrangements with you.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

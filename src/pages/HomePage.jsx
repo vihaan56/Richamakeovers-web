@@ -1,7 +1,7 @@
 import imageVariants from '../data/imageVariants.json';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   ArrowRight,
   Calendar,
@@ -137,7 +137,7 @@ export default function HomePage() {
 
         <div className="relative z-10 mx-auto grid min-h-[82svh] max-w-7xl items-center gap-0 px-4 py-6 sm:px-6 lg:min-h-[88svh] lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-16">
           <div className="contents lg:order-1 lg:col-span-6 lg:flex lg:flex-col lg:items-start">
-            <motion.span
+            <m.span
               variants={fadeIn}
               initial={false}
               animate="visible"
@@ -146,9 +146,9 @@ export default function HomePage() {
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Agra&apos;s Bespoke Bridal Atelier
-            </motion.span>
+            </m.span>
 
-            <motion.h1
+            <m.h1
               variants={fadeUp}
               initial={false}
               animate="visible"
@@ -159,9 +159,9 @@ export default function HomePage() {
               <span className="mt-2 block text-2xl font-normal italic text-[#D9B982] sm:text-3xl lg:text-4xl">
                 Bridal &amp; Party Makeup Artist in Agra
               </span>
-            </motion.h1>
+            </m.h1>
 
-            <motion.p
+            <m.p
               variants={fadeUp}
               initial={false}
               animate="visible"
@@ -175,9 +175,9 @@ export default function HomePage() {
               <Link to="/party-makeup-agra/" className="underline underline-offset-4">party makeup</Link>
               {' '}at ₹4,000.{' '}
               <Link to="/prices/" className="underline underline-offset-4">Compare all prices</Link>.
-            </motion.p>
+            </m.p>
 
-            <motion.div
+            <m.div
               variants={fadeUp}
               initial={false}
               animate="visible"
@@ -198,9 +198,9 @@ export default function HomePage() {
                 Explore Portfolio
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               variants={fadeIn}
               initial={false}
               animate="visible"
@@ -219,10 +219,10 @@ export default function HomePage() {
                 <p className="font-serif text-lg text-[#D9B982] sm:text-2xl">10 AM – 10 PM</p>
                 <p className="mt-0.5 text-[11px] text-[#C8B49E] sm:text-xs">Open All Days</p>
               </div>
-            </motion.div>
+            </m.div>
           </div>
 
-          <motion.div
+          <m.div
             variants={imageReveal}
             initial={false}
             animate="visible"
@@ -268,14 +268,14 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* B. ABOUT RICHA */}
       <section className="bg-[#FAF7F2] py-16 lg:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
-          <motion.div
+          <m.div
             variants={imageReveal}
             initial="hidden"
             whileInView="visible"
@@ -285,6 +285,8 @@ export default function HomePage() {
             <div className="editorial-photo-wrap relative aspect-[3/4] overflow-hidden border border-[#E6DACB] bg-[#F3ECE1] p-3">
               <img
                 src={ABOUT_IMAGES.primary.src}
+                srcSet={imageVariants[ABOUT_IMAGES.primary.src]}
+                sizes="(min-width: 1280px) 437px, (min-width: 1024px) 35vw, calc(100vw - 58px)"
                 alt={ABOUT_IMAGES.primary.alt}
                 width={ABOUT_IMAGES.primary.width}
                 height={ABOUT_IMAGES.primary.height}
@@ -292,9 +294,9 @@ export default function HomePage() {
                 className="h-full w-full object-cover object-top"
               />
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
@@ -340,7 +342,7 @@ export default function HomePage() {
                 Schedule a Studio Consultation
               </Link>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -353,7 +355,7 @@ export default function HomePage() {
             subtitle="Thoughtfully designed bridal, pre-wedding, and occasion services tailored to Indian skin tones, lighting, and multi-hour celebrations."
           />
 
-          <motion.div
+          <m.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
@@ -361,7 +363,7 @@ export default function HomePage() {
             className="mt-12 grid gap-6 sm:mt-14 md:grid-cols-2 lg:grid-cols-3"
           >
             {SERVICES.map((service) => (
-              <motion.article
+              <m.article
                 key={service.id}
                 variants={fadeUp}
                 className="luxury-card group relative flex flex-col justify-between border border-[#E6DACB] bg-[#FAF7F2] p-7 sm:p-8 hover:border-[#B08D57]"
@@ -426,12 +428,12 @@ export default function HomePage() {
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
-              </motion.article>
+              </m.article>
             ))}
-          </motion.div>
+          </m.div>
 
           {/* Priced Beauty Solutions Highlight Strip */}
-          <motion.div
+          <m.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
@@ -474,7 +476,7 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -510,7 +512,7 @@ export default function HomePage() {
 
           <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 lg:grid-cols-4">
             {featuredPortfolio.map((item, idx) => (
-              <motion.button
+              <m.button
                 key={item.id}
                 type="button"
                 variants={fadeUp}
@@ -541,7 +543,7 @@ export default function HomePage() {
                   </p>
                   <p className="mt-0.5 font-serif text-sm text-[#FAF7F2] sm:text-lg">{item.title}</p>
                 </div>
-              </motion.button>
+              </m.button>
             ))}
           </div>
 
@@ -568,7 +570,7 @@ export default function HomePage() {
 
           <div className="mt-12 grid gap-6 sm:mt-14 md:grid-cols-2 lg:grid-cols-4">
             {WHY_CHOOSE.map((reason, index) => (
-              <motion.div
+              <m.div
                 key={reason.title}
                 variants={fadeUp}
                 initial="hidden"
@@ -582,7 +584,7 @@ export default function HomePage() {
                   {reason.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#4E4842]">{reason.detail}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
 
@@ -618,7 +620,7 @@ export default function HomePage() {
 
           <div className="mt-12 grid gap-6 sm:mt-14 md:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((review, index) => (
-              <motion.article
+              <m.article
                 key={review.id}
                 variants={fadeUp}
                 initial="hidden"
@@ -679,7 +681,7 @@ export default function HomePage() {
                     View review
                   </button>}
                 </div>
-              </motion.article>
+              </m.article>
             ))}
           </div>
           <ReviewProof className="mt-10 text-center" />

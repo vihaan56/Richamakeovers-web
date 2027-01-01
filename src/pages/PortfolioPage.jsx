@@ -1,7 +1,7 @@
 import imageVariants from '../data/imageVariants.json';
 import { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, Maximize2 } from 'lucide-react';
 import { fadeUp, VIEWPORT_ONCE } from '../animations/variants';
 import ServiceLinks from '../components/ServiceLinks';
@@ -55,7 +55,7 @@ export default function PortfolioPage() {
       <section className="relative isolate overflow-hidden border-b border-[#E6DACB] bg-[#F3ECE1]/55 py-16 lg:py-24">
         <AmbientFloralLayer variant="light" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-10">
-          <motion.div variants={fadeUp} initial={false} animate="visible" className="mx-auto max-w-3xl">
+          <m.div variants={fadeUp} initial={false} animate="visible" className="mx-auto max-w-3xl">
             <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#8A6938]">
               Real Brides &amp; Editorial Transformations
             </span>
@@ -76,7 +76,7 @@ export default function PortfolioPage() {
               <Link to="/blog/indian-wedding-makeup-trends-2026/" className="underline underline-offset-4">bridal makeup trends for 2026</Link>.
               Select any portrait below for a closer look.
             </p>
-          </motion.div>
+          </m.div>
 
           <div
             className="mt-10 flex flex-wrap items-center justify-center gap-2.5"
@@ -116,7 +116,7 @@ export default function PortfolioPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredItems.map((item, idx) => (
-              <motion.button
+              <m.button
                 key={item.id}
                 type="button"
                 variants={fadeUp}
@@ -154,7 +154,7 @@ export default function PortfolioPage() {
                     </h2>
                   </div>
                 </div>
-              </motion.button>
+              </m.button>
             ))}
           </div>
         </div>

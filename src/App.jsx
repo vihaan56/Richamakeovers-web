@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
+import { LazyMotion, MotionConfig } from 'framer-motion';
 import Layout from './components/Layout';
 import BridalPage from './pages/BridalPage';
 import HomePage from './pages/HomePage';
 import AdminLogin from './pages/AdminLogin';
 import { usePageSeo } from './hooks/usePageSeo';
+
+const loadAnimations = () => import('./animations/features').then((mod) => mod.default);
 
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 // Prerender complete HTML on the server. In the browser, request only the current route.
@@ -83,6 +85,7 @@ export default function App() {
   }, [isAdmin]);
 
   return (
+    <LazyMotion features={loadAnimations} strict>
     <MotionConfig reducedMotion="user">
       <ScrollToTop />
       <Layout>
@@ -124,5 +127,6 @@ export default function App() {
         </Suspense>
       </Layout>
     </MotionConfig>
+    </LazyMotion>
   );
 }

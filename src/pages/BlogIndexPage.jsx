@@ -3,7 +3,7 @@ import ServiceLinks from '../components/ServiceLinks';
 import { useContext, useEffect, useMemo, useState } from 'react';
 import { BlogContext } from '../lib/articleContext';
 import { Link, useSearchParams, useNavigate, useParams, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   ArrowRight,
   BookOpen,
@@ -120,7 +120,7 @@ export default function BlogIndexPage() {
       <section className="relative isolate overflow-hidden border-b border-[#E6DACB] bg-[#201914] py-10 text-[#FAF7F2] lg:py-14">
         <AmbientFloralLayer variant="hero" />
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-10">
-          <motion.div variants={fadeUp} initial={false} animate="visible" className="mx-auto max-w-3xl">
+          <m.div variants={fadeUp} initial={false} animate="visible" className="mx-auto max-w-3xl">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.26em] text-[#D9B982]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               The Bridal Beauty Journal
@@ -132,7 +132,7 @@ export default function BlogIndexPage() {
               Bridal makeup insights, pre-bridal skincare preparation, HD vs. airbrush guidance,
               and seasonal Indian wedding inspiration from our Agra studio.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

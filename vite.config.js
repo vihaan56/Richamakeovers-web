@@ -216,7 +216,6 @@ export default defineConfig(({ isSsrBuild }) => ({
           output: {
             manualChunks: {
               vendor: ['react', 'react-dom', 'react-router-dom'],
-              motion: ['framer-motion'],
               icons: ['lucide-react'],
               three: ['three'],
             },
